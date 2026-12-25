@@ -14,6 +14,12 @@ A local 3D engine in Rust for the Model Context Protocol (MCP). Create a scene, 
 | [Kilofield](media/kilofield.png) | A grid of 1,000 linked boxes. Every column shares one mesh and has its own transform. | [Project](demos/Kilofield.vela) · [GLB](demos/Kilofield.glb) |
 | [Slipstream](media/slipstream.jpg) | A browser game that reads both the jet and the ten gate positions from a Vela export. | [Game file](demos/Slipstream.html) · [Project](demos/Slipstream.vela) · [GLB](demos/Slipstream.glb) |
 
+## Demo Samples
+
+| [3D Villa Booking Website (Villa Soleil)](https://github.com/rajannishad1015/3D-Villa-Booking-Website-Advanced) | [Solar System — Interactive 3D Observatory](https://github.com/rajannishad1015/Solar-System) |
+| :---: | :---: |
+| [![Villa Soleil 3D Demo](https://raw.githubusercontent.com/rajannishad1015/3D-Villa-Booking-Website-Advanced/main/assets/demo.gif)](https://github.com/rajannishad1015/3D-Villa-Booking-Website-Advanced) | [![Solar System 3D Demo](https://raw.githubusercontent.com/rajannishad1015/Solar-System/main/demo.gif)](https://github.com/rajannishad1015/Solar-System) |
+
 ## Build
 
 Use Rust 1.90 or newer. The default build produces the headless MCP executable. Run from the repository root and use a new, local directory for outputs.
