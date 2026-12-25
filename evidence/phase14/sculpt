@@ -1,0 +1,2 @@
+PASS nine brushes, local split and collapse, winding, mirror, dry-run, undo, atomic failures, UV guards, checkpoint, schema 8 and GLB replay
+PASS 64 successive strokes, atomic stack limit, replacement and replay

@@ -1,0 +1,33 @@
+09:39:21 | INFO: Data are loaded, start creating Blender stuff
+09:39:21 | INFO: Blender create Mesh node mesh-0
+09:39:21 | INFO: Blender create Mesh node mesh-1
+09:39:21 | INFO: Blender create Mesh node mesh-2
+09:39:21 | INFO: Blender create Mesh node mesh-3
+09:39:21 | INFO: Blender create Mesh node mesh-4
+09:39:21 | INFO: Blender create Mesh node mesh-5
+09:39:21 | INFO: Blender create Mesh node plane-6
+09:39:21 | INFO: Blender create Mesh node box-7
+09:39:21 | INFO: glTF import finished in 0.06s
+Atlas glb 3424 vertices, max nearest position error in m 1.1930346772714984e-06
+PASS glb hierarchy, groups and evaluated deformation
+Atlas blend 3424 vertices, max nearest position error in m 7.539457556049456e-07
+PASS blend hierarchy, groups and evaluated deformation
+09:39:21 | INFO: Data are loaded, start creating Blender stuff
+09:39:21 | INFO: Blender create Mesh node mesh-0
+09:39:21 | INFO: Blender create Mesh node mesh-1
+09:39:21 | INFO: Blender create Mesh node mesh-2
+09:39:21 | INFO: Blender create Mesh node mesh-3
+09:39:21 | INFO: Blender create Mesh node mesh-4
+09:39:21 | INFO: Blender create Mesh node mesh-5
+09:39:21 | INFO: Blender create Mesh node plane-6
+09:39:21 | INFO: Blender create Mesh node box-7
+09:39:21 | INFO: glTF import finished in 0.05s
+AtlasAuto glb 3424 vertices, max nearest position error in m 1.33354990339285e-06
+PASS glb hierarchy, groups and evaluated deformation
+AtlasAuto blend 3424 vertices, max nearest position error in m 8.596304041930125e-07
+PASS blend hierarchy, groups and evaluated deformation
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "<source>/studio-output/Atlas.blend"
+Read blend: "<source>/studio-output/AtlasAuto.blend"
+
+Blender quit

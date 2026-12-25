@@ -1,0 +1,14 @@
+target/x86_64-pc-windows-gnu/release/vela-mcp.exe
+	DLL Name: api-ms-win-core-synch-l1-2-0.dll
+	DLL Name: bcryptprimitives.dll
+	DLL Name: KERNEL32.dll
+	DLL Name: msvcrt.dll
+	DLL Name: ntdll.dll
+target/x86_64-pc-windows-gnu/release/vela-view.exe
+	DLL Name: kernel32.dll
+	DLL Name: api-ms-win-core-synch-l1-2-0.dll
+	DLL Name: bcryptprimitives.dll
+	DLL Name: SDL2.dll
+	DLL Name: KERNEL32.dll
+	DLL Name: msvcrt.dll
+	DLL Name: ntdll.dll

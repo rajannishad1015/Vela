@@ -1,0 +1,29 @@
+10:00:22 | INFO: Data are loaded, start creating Blender stuff
+10:00:22 | INFO: Blender create Mesh node mesh-0
+10:00:22 | INFO: Blender create Mesh node mesh-1
+10:00:22 | INFO: Blender create Mesh node mesh-2
+10:00:22 | INFO: Blender create Mesh node mesh-3
+10:00:22 | INFO: Blender create Mesh node mesh-4
+10:00:22 | INFO: Blender create Mesh node mesh-5
+10:00:22 | INFO: Blender create Mesh node mesh-6
+10:00:22 | INFO: Blender create Mesh node mesh-7
+10:00:22 | INFO: Blender create Mesh node plane-8
+10:00:22 | INFO: Blender create Mesh node box-9
+10:00:22 | INFO: glTF import finished in 0.20s
+PASS SolisHigh 18242 36480 4.104310218994371
+10:00:22 | INFO: Data are loaded, start creating Blender stuff
+10:00:22 | INFO: Blender create Mesh node mesh-0
+10:00:22 | INFO: Blender create Mesh node mesh-1
+10:00:22 | INFO: Blender create Mesh node mesh-2
+10:00:22 | INFO: Blender create Mesh node mesh-3
+10:00:22 | INFO: Blender create Mesh node mesh-4
+10:00:22 | INFO: Blender create Mesh node mesh-5
+10:00:22 | INFO: Blender create Mesh node mesh-6
+10:00:22 | INFO: Blender create Mesh node mesh-7
+10:00:22 | INFO: Blender create Mesh node plane-8
+10:00:22 | INFO: Blender create Mesh node box-9
+10:00:22 | INFO: glTF import finished in 0.07s
+PASS Solis 744 1484 4.053494110219144
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit

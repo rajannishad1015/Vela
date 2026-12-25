@@ -1,0 +1,12 @@
+PASS invalid inputs rejected before renderer startup
+Solstice 6090c130fd93cbdd8e9a89a0a9e03c87341fab7fb373d9320b8a273186af4e05 {'ao': 1.0, 'gi': 1.0, 'hdr_uploaded': True, 'hdr_width': 256, 'hdri': 'builtin', 'method': 'RGB16F IBL, filtered shadow map, SSAO, screen reflection and one diffuse bounce', 'rotation_deg': -147.0, 'softness': 1.25, 'ssr': 1.0, 'strength': 0.8600000143051147}
+PASS NoAO db94abda923fc289ad588a6d16d61fb30a038f87eec71fdb6e9d5054a71a010d
+PASS NoSSR 5bdb8fc5bb309ac673fa5ab01cc1d62e42b65fca063932df065d40af18bbe6c8
+PASS NoBounce 40b3a2b23539e974760a8ec182caf6428e20788c8b555e1e87906668eee50d27
+PASS Hard 5e46aaa16ad8221685bf49110abbea1111a34436101749097dfcc7c9f0ed66b9
+PASS Rotate 59d8dad0011128141f973842f79f408caeb9807fca93bb3ef90848f8cc9e8536
+PASS Dark ea26b27d9e44fb6635376409db91e7eaa0672e06595e23ab833b2d69448e1711
+PASS exact restoration, external RGBE, replacement, cache and revision
+PASS immutable custom Studio sky after source removal
+PASS material board 176f1122b57780f628df76288e7694b3799c1d50bc954a36ed41f722129fec69
+PASS shadow reuse and invalidation for opaque/transmissive transitions

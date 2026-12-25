@@ -1,0 +1,49 @@
+{
+  "bytes": 741680,
+  "elapsed_ms": 961.588106,
+  "job_id": "j1",
+  "project": "p1",
+  "report": {
+    "adapter": "0.8.0",
+    "blender": "4.3.2",
+    "camera": "n13",
+    "conversion_ms": 152.1,
+    "exposure": 0,
+    "lighting": null,
+    "linked_meshes": 5,
+    "losses": [
+      "One-way copy. Vela pivots are baked into local translation and stored as metadata.",
+      "Profile modifiers are baked with recipe metadata. Primitive UVs are rebuilt. Free meshes use smooth shading.",
+      "Light energy and preset materials are approximations. No undo history is transferred."
+    ],
+    "materials": 3,
+    "objects": 8,
+    "output_ms": 4.29,
+    "packed_maps": 1,
+    "preset": "product",
+    "seed": 41
+  },
+  "revision": 62,
+  "settings": {
+    "camera": "n13",
+    "crop": null,
+    "denoise": true,
+    "filename": "Reef.blend",
+    "format": "blend",
+    "height": 720,
+    "preset": "product",
+    "samples": 12,
+    "timeout_s": 900,
+    "width": 1280
+  },
+  "staging_ms": 2.927855,
+  "state": "succeeded",
+  "client_ms": 977.03,
+  "first_process_seen_ms": 42.3940840000796,
+  "peak_worker_rss_bytes": 249458688,
+  "backend": "Cycles CPU",
+  "vram": null,
+  "source": "Reef.vela",
+  "source_sha256": "ea62d2cdb772db1a4b7c91e28b6100219990b671bad65ea8e874577e237d503f",
+  "binary_sha256": "02e0ba5ceafb0625b0420a3bbb3f2984a6ef0cb4c86c676917d44f23220cc7fa"
+}

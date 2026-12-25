@@ -1,0 +1,62 @@
+    Blocking waiting for file lock on build directory
+   Compiling cfg-if v1.0.5
+   Compiling simd-adler32 v0.3.10
+   Compiling libc v0.2.192
+   Compiling bytemuck v1.25.2
+   Compiling smallvec v1.16.7
+   Compiling scopeguard v1.2.0
+   Compiling ttf-parser v0.25.1
+   Compiling zerocopy v0.8.66
+   Compiling serde_core v1.0.230
+   Compiling ab_glyph_rasterizer v0.1.10
+   Compiling lock_api v0.4.14
+   Compiling emath v0.31.1
+   Compiling adler2 v2.0.1
+   Compiling once_cell v1.21.4
+   Compiling profiling v1.0.18
+   Compiling nohash-hasher v0.2.0
+   Compiling epaint_default_fonts v0.31.1
+   Compiling zmij v1.0.23
+   Compiling crc32fast v1.5.6
+   Compiling miniz_oxide v0.9.1
+   Compiling itoa v1.0.19
+   Compiling ecolor v0.31.1
+   Compiling bitflags v1.3.2
+   Compiling bitflags v2.13.2
+   Compiling memchr v2.8.4
+   Compiling memoffset v0.9.1
+   Compiling miniz_oxide v0.8.9
+   Compiling flate2 v1.1.11
+   Compiling fdeflate v0.3.7
+   Compiling base64 v0.22.1
+   Compiling log v0.4.35
+   Compiling glow v0.16.0
+   Compiling parking_lot_core v0.9.12
+   Compiling sdl2-sys v0.38.1
+   Compiling lazy_static v1.5.1
+   Compiling png v0.17.16
+   Compiling parking_lot v0.12.5
+   Compiling jpeg-encoder v0.6.1
+   Compiling sdl2 v0.38.1
+   Compiling serde v1.0.230
+   Compiling glam v0.30.9
+   Compiling serde_json v1.0.157
+   Compiling owned_ttf_parser v0.25.3
+   Compiling ab_glyph v0.2.33
+   Compiling ahash v0.8.17
+   Compiling epaint v0.31.1
+   Compiling egui v0.31.1
+   Compiling vela-mcp v0.5.0 (<build>/vela5)
+   Compiling egui_glow v0.31.1
+   Compiling vela-view v0.5.0 (<build>/vela5/modules/preview)
+    Finished `release` profile [optimized] target(s) in 50.76s
+     Running unittests src/main.rs (target/release/deps/vela_view-c5ec61f7b7dfbbc4)
+
+running 1 test
+Motion resolution (640, 360)
+Raw ms [12.275867, 11.853340000000001, 11.392895, 10.897328, 11.048845, 10.510614, 10.775092, 10.945941000000001, 10.610915, 11.826178, 11.783704, 13.253350000000001, 10.930456999999999, 11.047163000000001, 11.160915000000001, 11.393595, 11.446436, 11.967461, 11.092051, 10.525757, 10.476763, 10.582823, 11.478355, 10.116479, 11.532716, 13.863561, 11.725006, 11.653538, 11.328327, 12.101303000000001, 11.101505, 10.995106, 11.951998, 10.470263000000001, 11.106644000000001, 15.451886, 11.836074, 11.697825, 12.504581, 11.589181, 12.658193, 12.062285000000001, 11.680899, 11.791786, 14.105867, 36.012394, 18.943763999999998, 11.188437, 11.365002, 11.604353, 11.086327, 11.089537, 11.724365, 11.980851000000001, 11.298100999999999, 11.477262, 11.813849, 11.130384, 11.944522000000001, 10.87894, 11.315903, 11.559916, 11.370541, 11.587398, 12.636861, 21.342457, 16.470774000000002, 12.497581, 14.30354, 12.817112, 12.745994999999999, 12.947906, 13.668556, 13.129133, 13.559503000000001, 12.986298999999999, 23.589681000000002, 14.188742000000001, 22.000064, 11.965036999999999, 12.349127, 11.052810999999998, 11.240195, 12.415807, 11.842703, 12.064056, 11.812018, 11.758937000000001, 14.468483, 11.822132000000002, 11.045670000000001, 11.240765, 11.947151, 12.936823, 25.22592, 14.852653, 13.252609999999999, 15.107267, 15.945091000000001, 16.296171]
+Orbit median 11.802 ms, p95 18.944 ms, max 36.012 ms
+test orbit_and_pick ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.55s
+

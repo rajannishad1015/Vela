@@ -1,0 +1,62 @@
+{
+  "bytes": 3509190,
+  "elapsed_ms": 84002.51760400001,
+  "job_id": "j1",
+  "project": "p1",
+  "report": {
+    "adapter": "0.8.0",
+    "blender": "4.3.2",
+    "camera": "n583",
+    "conversion_ms": 543.69,
+    "exposure": 0,
+    "lighting": {
+      "bounces": 4,
+      "hdri": "builtin",
+      "rotation_deg": -147.0,
+      "softness": 1.25,
+      "strength": 0.86
+    },
+    "linked_meshes": 158,
+    "losses": [
+      "One-way copy. Vela pivots are baked into local translation and stored as metadata.",
+      "Profile modifiers are baked with recipe metadata. Primitive UVs are rebuilt. Free meshes use smooth shading.",
+      "Light energy and preset materials are approximations. No undo history is transferred."
+    ],
+    "materials": 18,
+    "objects": 667,
+    "output_ms": 82941.26,
+    "packed_maps": 12,
+    "preset": "blue_hour",
+    "seed": 41
+  },
+  "revision": 4,
+  "settings": {
+    "camera": "n583",
+    "crop": null,
+    "denoise": true,
+    "filename": "Solstice.png",
+    "format": "png",
+    "height": 1260,
+    "lighting": {
+      "bounces": 4,
+      "hdri": "builtin",
+      "rotation_deg": -147.0,
+      "softness": 1.25,
+      "strength": 0.86
+    },
+    "preset": "blue_hour",
+    "samples": 16,
+    "timeout_s": 900,
+    "width": 2400
+  },
+  "staging_ms": 14.097619,
+  "state": "succeeded",
+  "client_ms": 84022.0,
+  "first_process_seen_ms": 41.40607599993018,
+  "peak_worker_rss_bytes": 2926059520,
+  "backend": "Cycles CPU",
+  "vram": null,
+  "source": "Solstice.vela",
+  "source_sha256": "5158a47a508fc1a8fed309674813ce80dd781e1c6b13f3dc35f7c1e8faad0d66",
+  "binary_sha256": "a3894e2ba9b98682a6473f5ca8a168a33ad3a969c2fda555a3d79616d7c11e0d"
+}

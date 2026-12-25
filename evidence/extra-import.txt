@@ -1,0 +1,39 @@
+08:03:53 | INFO: Data are loaded, start creating Blender stuff
+08:03:53 | INFO: Blender create Mesh node box-0
+08:03:53 | INFO: Blender create Mesh node box-1
+08:03:53 | INFO: Blender create Mesh node box-2
+08:03:53 | INFO: Blender create Mesh node box-3
+08:03:53 | INFO: Blender create Mesh node box-4
+08:03:53 | INFO: Blender create Mesh node box-5
+08:03:53 | INFO: Blender create Mesh node box-6
+08:03:53 | INFO: Blender create Mesh node box-7
+08:03:53 | INFO: Blender create Mesh node box-11
+08:03:53 | INFO: Blender create Mesh node sphere-8
+08:03:53 | INFO: Blender create Mesh node box-12
+08:03:53 | INFO: Blender create Mesh node box-9
+08:03:53 | INFO: Blender create Mesh node box-10
+08:03:53 | INFO: Blender create Mesh node box-13
+08:03:53 | INFO: Blender create Mesh node mesh-14
+08:03:53 | INFO: Blender create Mesh node mesh-15
+08:03:53 | INFO: Blender create Mesh node mesh-16
+08:03:53 | INFO: glTF import finished in 0.22s
+PASS GLB Terrace 663 nodes
+08:03:54 | INFO: Data are loaded, start creating Blender stuff
+08:03:54 | INFO: Blender create Mesh node cylinder-0
+08:03:54 | INFO: Blender create Mesh node cylinder-1
+08:03:54 | INFO: Blender create Mesh node cylinder-2
+08:03:54 | INFO: Blender create Mesh node box-3
+08:03:54 | INFO: Blender create Mesh node sphere-4
+08:03:54 | INFO: Blender create Mesh node mesh-5
+08:03:54 | INFO: Blender create Mesh node mesh-6
+08:03:54 | INFO: Blender create Mesh node mesh-12
+08:03:54 | INFO: Blender create Mesh node box-7
+08:03:54 | INFO: Blender create Mesh node box-8
+08:03:54 | INFO: Blender create Mesh node box-9
+08:03:54 | INFO: Blender create Mesh node box-10
+08:03:54 | INFO: Blender create Mesh node plane-11
+08:03:54 | INFO: glTF import finished in 0.09s
+PASS GLB Aster 57 nodes
+Blender 4.3.2
+
+Blender quit

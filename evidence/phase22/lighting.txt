@@ -1,0 +1,13 @@
+host Linux-6.18.64-x86_64-with-glibc2.41
+binary 9e5adeba2ac11ed06a38e89f67b6b351ddfb92f9cb8a3732617824fd2507e94c
+worker a65d141889f98ac861b351604ed57a9b7a646d4ae2836ada7d74ea5a9600e507
+fixture 5158a47a508fc1a8fed309674813ce80dd781e1c6b13f3dc35f7c1e8faad0d66
+lock 13a079a8b6b7dd9eda42b7ac7434986e9fe4362e8da8f0ed5ffd2956542b29e1
+failures 0
+method 105 alternating cedar UV edits, first 5 discarded per series. Includes stdio and JPEG decoding from base64. Default shader cache.
+edit_only {'n': 100, 'median_ms': 0.410655, 'p95_ms': 8.729436, 'max_ms': 47.274525}
+first_ms 3663.059794
+initial {'camera': 'n583', 'changed_nodes': 685, 'draw_batches': 15, 'elapsed_ms': 3660.511055, 'height': 540, 'lighting': {'ao': 1.0, 'gi': 1.0, 'hdr_uploaded': True, 'hdr_width': 256, 'hdri': 'builtin', 'method': 'RGB16F IBL, filtered shadow map, SSAO, screen reflection and one diffuse bounce', 'rotation_deg': -147.0, 'softness': 1.25, 'ssr': 1.0, 'strength': 0.8600000143051147}, 'lights': 4, 'mime': 'image/jpeg', 'objects': 657, 'preset': 'dusk', 'project': 'p1', 'redraw_pixels': 518400, 'renderer': 'llvmpipe (LLVM 19.1.7, 256 bits)', 'revision': 109, 'scene_renders': 1, 'selected': None, 'sent_geometry': 158, 'sent_hdr_bytes': 0, 'sent_maps': 12, 'shadow_updates': 1, 'texture_bytes': 786432, 'texture_count': 12, 'texture_uploads': 12, 'triangles': 82220, 'width': 960, 'worker_ms': 2031.5646570000001}
+edit_and_snapshot {'n': 100, 'median_ms': 363.0318075, 'p95_ms': 611.442625, 'max_ms': 1000.368119}
+warm {'camera': 'n583', 'changed_nodes': 1, 'draw_batches': 15, 'elapsed_ms': 109.28674600000001, 'height': 540, 'lighting': {'ao': 1.0, 'gi': 1.0, 'hdr_uploaded': False, 'hdr_width': 256, 'hdri': 'builtin', 'method': 'RGB16F IBL, filtered shadow map, SSAO, screen reflection and one diffuse bounce', 'rotation_deg': -147.0, 'softness': 1.25, 'ssr': 1.0, 'strength': 0.8600000143051147}, 'lights': 4, 'mime': 'image/jpeg', 'objects': 657, 'preset': 'dusk', 'project': 'p1', 'redraw_pixels': 518400, 'renderer': 'llvmpipe (LLVM 19.1.7, 256 bits)', 'revision': 214, 'scene_renders': 106, 'selected': None, 'sent_geometry': 0, 'sent_hdr_bytes': 0, 'sent_maps': 0, 'shadow_updates': 1, 'texture_bytes': 786432, 'texture_count': 12, 'texture_uploads': 0, 'triangles': 82220, 'width': 960, 'worker_ms': 108.525959}
+peak_KiB_core_then_worker [8284, 136860]

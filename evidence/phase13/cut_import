@@ -1,0 +1,7 @@
+15:59:41 | INFO: Data are loaded, start creating Blender stuff
+15:59:41 | INFO: Blender create Mesh node mesh-0
+15:59:41 | INFO: glTF import finished in 0.00s
+PASS CutBlock Blender import, continuous manifold edges, positive face areas, 2 x 2 x 2.25 m and 9 m3 volume
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit

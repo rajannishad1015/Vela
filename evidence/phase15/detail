@@ -1,0 +1,2 @@
+PASS multires displacement and reversible levels, mask protection, blur, invert, fill, erase, clear and recovery
+PASS closed voxel and reduced mesh 4072 2648 atomic rejection, UV guard, schema 9, undo and 69632-triangle replay

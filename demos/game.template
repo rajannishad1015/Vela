@@ -1,0 +1,83 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Slipstream · Vela</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071620;color:#fff6dc;font-family:Arial,sans-serif;display:grid;place-items:center;height:100dvh;overflow:hidden}
+main{width:min(100vw,177.77778dvh);aspect-ratio:16/9;position:relative;container-type:inline-size;overflow:hidden;touch-action:none;background:linear-gradient(#15578a,#82c7ca 16%,#ffd3a1 32%,#f69066 54%,#ffc77e)}
+.sun{position:absolute;top:11%;left:42%;width:16%;height:28.44%;background:linear-gradient(#fffee0,#ffe2ae);border-radius:100%;box-shadow:0 0 7cqw #ffedb2}
+canvas{position:absolute;width:100%;height:100%;top:0}
+header{position:absolute;inset:5% 4% auto;display:flex;justify-content:space-between;font:bold 1.65cqw monospace;text-shadow:0 1px 6px #164456;letter-spacing:.08em}
+section{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#041e32a8}
+h1{font:italic 950 10cqw/.9 Arial;letter-spacing:-.08em;margin:2cqw}
+p{font:1.9cqw/1.45 Arial}button{color:#09202b;background:#ffde84;padding:1.4cqw 4cqw;font:bold 1.65cqw monospace;letter-spacing:.08em;border:0;margin:1cqw auto;cursor:pointer}
+#progress{height:.52cqw;background:#ffdb66;position:absolute;bottom:0}
+</style>
+<main><div class=sun></div><canvas width=1280 height=720></canvas><header><span>SLIPSTREAM</span><span id=count></span></header><div id=progress></div>
+<section><h1>Slipstream</h1><p>Fly through 10 rings. Use ← → or tap either side to change lanes.<br>Three misses end your flight. P pauses the run.</p><button>LAUNCH &nbsp; / &nbsp; SPACE</button></section></main>
+<script>
+const canvas=document.querySelector('canvas'),gl=canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true}),panel=document.querySelector('section'),count=document.querySelector('#count'),progress=document.querySelector('#progress');
+if(!gl){panel.innerText='Enable WebGL 2 to fly.';throw Error('WebGL 2 required')}
+const data=Uint8Array.from(atob('GLBDATA'),c=>c.charCodeAt(0)).buffer, lengthJSON=new DataView(data).getUint32(12,true),scene=JSON.parse(new TextDecoder().decode(new Uint8Array(data,20,lengthJSON)));
+function read(i){
+ const a=scene.accessors[i],b=scene.bufferViews[a.bufferView],T=({5126:Float32Array,5123:Uint16Array,5125:Uint32Array})[a.componentType];
+ return new T(data,28+lengthJSON+(b.byteOffset||0)+(a.byteOffset||0),a.count*(a.type==='VEC3'?3:1))
+}
+const verts=[],gates=[];
+for(const n of scene.nodes){
+ if(n.mesh===undefined)continue;
+ const p=scene.meshes[n.mesh].primitives[0], pos=read(p.attributes.POSITION),ind=read(p.indices),c=scene.materials[p.material].pbrMetallicRoughness.baseColorFactor.slice(0,3).map(x=>x**.45);
+ let [a,b,h,w]=n.rotation;
+ function at(i){
+  const x=pos[3*i]*n.scale[0],y=pos[3*i+1]*n.scale[1],z=pos[3*i+2]*n.scale[2],t=2*(b*z-h*y),u=2*(h*x-a*z),v=2*(a*y-b*x);
+  return [x+w*t+b*v-h*u+n.translation[0],y+w*u+h*t-a*v+n.translation[1],z+w*v+a*u-b*t+n.translation[2]]
+ }
+ if(n.name.startsWith('Gate ')){
+  let k=Number(n.name.slice(5)),g=gates[k]??={x:0,z:-n.translation[2],count:0};g.x+=n.translation[0];g.count++;
+ }
+ for(let i=0;i<ind.length;i+=3){
+  let A=at(ind[i]),B=at(ind[i+1]),C=at(ind[i+2]),[x,y,z]=B.map((v,k)=>v-A[k]),[X,Y,Z]=C.map((v,k)=>v-A[k]),l=y*Z-z*Y,m=z*X-x*Z,r=x*Y-y*X;
+  let f=.55+.56*Math.max(0,(-.55*l+.78*m+.31*r)/(Math.hypot(l,m,r)||1));
+  if(n.name.startsWith('Gate')||n.name==='Band'||n.name==='Streak')f+=.31;
+  if(n.name==='Jet')f+=.22;
+  for(let P of [A,B,C])verts.push(...P,...c.map(v=>v*f),n.name==='Jet'?1:n.name.startsWith('Gate')?-1:0)
+ }
+}
+gates.forEach(g=>g.x/=g.count);
+const program=gl.createProgram();
+function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(program,s)}
+shader(gl.VERTEX_SHADER,`#version 300 es
+layout(location=0) in vec3 p; layout(location=1) in vec3 color; layout(location=2) in float jet;
+uniform vec3 move; out vec3 rgb;
+void main(){
+ vec3 q=p;
+ if(jet>.5){float a=move.z; q.xy=mat2(cos(a),sin(a),-sin(a),cos(a))*q.xy; q.x+=move.x;}
+ else q.z+=move.y; if(jet<-.5&&q.z>1.5){gl_Position=vec4(2.,2.,2.,1.);return;}
+ q.x-=move.x*.58;
+ float dist=8.-q.z;
+ float y=q.y-2.65+.115*dist;
+ gl_Position=vec4(q.x*1.37,y*2.435,dist*1.002-.22,dist);
+ float mist=smoothstep(7.,82.,dist);
+ rgb=mix(color,vec3(1.,.776,.568),mist);
+}`);
+shader(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;in vec3 rgb;out vec4 frag;void main(){frag=vec4(rgb,1.);}`);
+gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.STATIC_DRAW);
+[3,3,1].forEach((s,i)=>{gl.vertexAttribPointer(i,s,gl.FLOAT,false,28,12*i);gl.enableVertexAttribArray(i)});
+gl.enable(gl.DEPTH_TEST);const move=gl.getUniformLocation(program,'move');
+let x=0,d=0,lane=0,next=0,score=0,misses=0,mode='ready',last=0;
+function draw(roll=0){
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform3f(move,x,d,roll);gl.drawArrays(gl.TRIANGLES,0,verts.length/7);
+ count.textContent=String(score).padStart(2,'0')+' / 10     '+('◆'.repeat(3-misses));progress.style.width=Math.min(100,d/177*100)+'%';
+}
+function play(){if(mode!=='paused'){x=d=lane=next=score=misses=0}mode='fly';last=performance.now();panel.style.display='none'}
+function stop(paused){mode=paused?'paused':'done';panel.style.display='grid';panel.querySelector('h1').textContent=paused?'Paused':misses===3?'Flight over':'Finish';panel.querySelector('p').textContent=score+' of 10 rings cleared';panel.querySelector('button').textContent=paused?'RESUME':'FLY AGAIN'}
+function steer(a){lane=Math.max(-1,Math.min(1,lane+a))}
+function step(dt){
+ x+=(lane*4-x)*(1-Math.exp(-8*dt));d+=dt*12;
+ if(next<10&&d>=gates[next].z){if(Math.abs(x-gates[next].x)<1.6)score++;else misses++;next++;if(misses===3||next===10)stop(false)}
+ draw((x-lane*4)*.15)
+}
+function frame(now){if(mode==='fly')step(Math.max(0,Math.min(.05,(now-last)/1000)));last=now;requestAnimationFrame(frame)}
+document.querySelector('button').onclick=play;canvas.onpointerdown=e=>steer(e.offsetX<canvas.clientWidth/2?-1:1);
+onkeydown=e=>{if(e.repeat)return;if(e.code==='Space'){e.preventDefault();if(mode!=='fly')play()}if(e.code==='KeyP'){if(mode==='fly')stop(true);else if(mode==='paused')play()}if(mode==='fly'){if(['ArrowLeft','KeyA'].includes(e.code))steer(-1);if(['ArrowRight','KeyD'].includes(e.code))steer(1)}};
+draw();requestAnimationFrame(frame);
+</script></html>

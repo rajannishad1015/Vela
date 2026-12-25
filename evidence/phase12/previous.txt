@@ -1,0 +1,55 @@
+# Vela 0.11.0 · Phase 11 evidence
+
+Built from Vela 0.10 on 24 December 2026. This release candidate adds [Loop Cut, Knife and snapping](MODELING.md) to the native Rust mesh stack and OpenGL editor. The nine MCP tools remain in place. The Windows x64 package is an unsigned cross-build. Launch, registration, save/reopen and graphics on an actual Windows machine remain untested. Human visual approval is pending.
+
+## New modeling tools
+
+The Linux MCP test replaced a single step on a small 4 × 2.5 × 0.96 m box. Each timed transaction includes request serialization, pipe transfer, evaluation, history and response decoding. Five warmups preceded 100 samples per row. The viewer and Blender were closed. These are core timings for small parts. They exclude preview refresh and larger modifier stacks.
+
+| Workload | p95 | Output triangles |
+|---|---:|---:|
+| Four parallel loop cuts with a changing offset | 0.147 ms | 44 |
+| One two-point knife cut | 0.211 ms | 20 |
+| Grid snap on a four-vertex selection | 0.246 ms | 12 |
+| Box bevel | 0.323 ms | 44 |
+| Twin Bore cutter change | 15.87 ms | 1,156 |
+| Three subdivision levels after bevel | 5.62 ms | 3,072 |
+
+The editor caches the active loop path while the pointer stays on the same edge. The SDL integration test confirmed three cuts over 12 quads in Workshop, a corner-to-edge knife stroke, axis-locked grid snapping and three geometric snap targets. A separate core check replayed those same gestures. The 24-position, 22-face keycap became 60 positions and 58 faces with three loops. Undo restored the original. The knife added one position and the grid move placed the selected cap at local Z 1.20 m.
+
+## Viewport
+
+Linux SDL offscreen at 1240 × 760 with a 960 × 540 Studio texture. Mesa llvmpipe LLVM 19.1.7 provided software rendering. The drag test alternated forced redraws with texture reuse at identical pointer positions. It measured layout, drawing and GL completion, excluding input wait, presentation and commit. There were five warmups and 100 measured frames per path. The isolated run measured 43.24 ms median with forced redraws and 15.59 ms with texture reuse. Their p95 values were 82.33 and 44.50 ms. All 100 cached drag frames avoided a scene redraw. A separate run during other work measured 25.49 and 10.13 ms median respectively. These comparisons describe the existing overlay optimization within 0.11.
+
+Courtyard orbit with adaptive 640 × 360 motion and full resolution after settling measured 23.99 ms median and 51.25 ms p95 in isolation. The first pass during other work measured 52.70 and 118.85 ms. These measurements vary with scheduling. No hardware frame rate is inferred.
+
+## Core and preview budgets
+
+Rust 1.90.0 locked optimized builds, Windows GNU x64 via MinGW-w64, Linux 6.18.64 x86-64, 9 visible CPUs, Python 3.12.16. The Cargo lock changed only in the workspace versions. CPU scheduling, device power and driver caches were uncontrolled. Some initial benchmarks overlapped test compilation or other checks. The B07 and B08 rows below use the separate repeat.
+
+| Check | Measured | Target |
+|---|---:|---:|
+| B01 Windows core | 1,970,176 bytes | 25 MiB |
+| B01 Linux core | 2,066,768 bytes | 25 MiB |
+| B02 private resident after 30 seconds on Linux | 2.70 MiB | 80 MiB |
+| B03 discovery p95 | 14.99 ms | 750 ms |
+| B04 move one of 1,000 p95 | 0.246 ms | 15 ms |
+| B05 create 1,000 links p95 | 12.77 ms | 200 ms |
+| B06 100,000-triangle GLB p95 | 16.19 ms | 1,500 ms |
+| B07 edit to Courtyard encoded preview p95 | 189.49 ms | 150 ms |
+| B08 new worker to first image p95 | 456.08 ms | 3,000 ms |
+| B09 growth over 10,000 more edits after history fills | 5.88 MiB | 10 MiB |
+
+The Windows core grew by 72,192 bytes. The optional viewer is 3,850,240 bytes and SDL2 is 1,785,344 bytes. B03 and B08 each used 30 launches. B04 through B07 used 100 measured transactions. Private resident memory on Linux is a proxy for Windows. The graphics process peaked at 89,352 KiB RSS in the separate Courtyard run. Heavy Solstice snapshots reached 287.42 ms p95 with textures and 289.82 ms under HDR lighting. The latter worker reached 132,604 KiB RSS.
+
+**B07 remains an open performance gate.** The initial run yielded 213.18 ms p95, the separate repeat 189.49 ms p95 and 73.16 ms median. The target applies to an encoded image after a scene edit, a different workload from moving a cut guide. A back-to-back run on the same host and fixture measured 167.99 ms p95 for 0.10 followed by 142.29 ms for 0.11. This variability warrants a hardware retest.
+
+Blender 4.3.2 reopened both relocated Studio scenes with embedded maps and sky lighting. The B10 Twin Bore product sample at 1280 × 720, 12 samples, took 25.20 s with 1,075,290,112 bytes peak observed worker RSS. No first-crop or VRAM result is available.
+
+## Verification and handoff
+
+- Ten Rust tests plus the two separate OpenGL checks. The Linux editor harness verifies private intents with a test worker and the actual core in standalone and idle MCP sessions. The real SDL test independently exercises the viewer. The captures are actual OpenGL frames.
+- The combined CutBlock export passed Khronos validation with zero errors and warnings. Blender independently confirmed dimensions 2 × 2 × 2.25 m, 9 cubic metres of signed volume and continuously oriented manifold edges after joining normal seams.
+- The package check builds each archive twice, compares bytes, verifies the manifest and markdown references after extraction and checks Windows PE architecture. Linux tests cover the official client, linked editing, undo, recovery, restart, exact GLB replay, legacy projects, surfaces, lighting and Studio failure handling.
+- Implementation changes are in src/modifiers/cuts.rs, src/modifiers.rs, src/editor.rs, src/project.rs, src/schema.rs, src/scene.rs and modules/preview/src/editor and its panel. See tests/cuts.py, tests/editor.py and tests/cut_import.py. The in-tree evidence/phase11 directory preserves both graphics passes, Blender logs and the earlier summary. Prior phase folders and historical captures are reference material.
+- See [acceptance](ACCEPTANCE.md) for the remaining checks. Prioritize native Windows and GPU validation before approving wider distribution.

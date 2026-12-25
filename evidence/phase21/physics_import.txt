@@ -1,0 +1,23 @@
+10:01:23 | INFO: Data are loaded, start creating Blender stuff
+10:01:23 | INFO: Blender create Mesh node mesh-0
+10:01:23 | INFO: Blender create Mesh node plane-1
+10:01:23 | INFO: Blender create Mesh node box-2
+10:01:23 | INFO: Blender create Mesh node box-3
+10:01:23 | INFO: Blender create Mesh node cylinder-4
+10:01:23 | INFO: Blender create Mesh node cylinder-5
+10:01:23 | INFO: Blender create Mesh node sphere-6
+10:01:23 | INFO: Blender create Mesh node sphere-7
+10:01:23 | INFO: Blender create Mesh node cylinder-8
+10:01:23 | INFO: Blender create Mesh node box-9
+10:01:23 | INFO: Blender create Mesh node box-10
+10:01:23 | INFO: Blender create Mesh node box-11
+10:01:23 | INFO: Blender create Mesh node sphere-12
+10:01:23 | INFO: Blender create Mesh node box-13
+10:01:23 | INFO: Blender create Mesh node cylinder-14
+10:01:23 | INFO: Blender create Mesh node mesh-15
+10:01:23 | INFO: glTF import finished in 0.05s
+Maximum sampled transform error in metres 1.471954844417509e-07
+PASS Cascade motion plus baked cloth and particle geometry
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit

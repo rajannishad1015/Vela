@@ -1,0 +1,49 @@
+{
+  "bytes": 6299160,
+  "elapsed_ms": 737.724374,
+  "job_id": "j1",
+  "project": "p1",
+  "report": {
+    "adapter": "0.8.0",
+    "blender": "4.3.2",
+    "camera": "n13",
+    "conversion_ms": 374.05,
+    "exposure": 0,
+    "lighting": null,
+    "linked_meshes": 10,
+    "losses": [
+      "One-way copy. Vela pivots are baked into local translation and stored as metadata.",
+      "Profile modifiers are baked with recipe metadata. Primitive UVs are rebuilt. Free meshes use smooth shading.",
+      "Light energy and preset materials are approximations. No undo history is transferred."
+    ],
+    "materials": 0,
+    "objects": 13,
+    "output_ms": 3.08,
+    "packed_maps": 0,
+    "preset": "product",
+    "seed": 41
+  },
+  "revision": 4,
+  "settings": {
+    "camera": "n13",
+    "crop": null,
+    "denoise": true,
+    "filename": "Luma.blend",
+    "format": "blend",
+    "height": 720,
+    "preset": "product",
+    "samples": 12,
+    "timeout_s": 900,
+    "width": 1280
+  },
+  "staging_ms": 9.266797,
+  "state": "succeeded",
+  "client_ms": 772.88,
+  "first_process_seen_ms": 41.10094699990441,
+  "peak_worker_rss_bytes": 292364288,
+  "backend": "Cycles CPU",
+  "vram": null,
+  "source": "Luma.vela",
+  "source_sha256": "dfccc7f45d4c53e5d9df7f851e9f998516df1268e27532d3bda3ea3bc943de03",
+  "binary_sha256": "ebf4bd1bc873d7f38e46037e64fa7b1d232f01cedb80d82469252f6232f14594"
+}

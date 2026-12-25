@@ -1,0 +1,41 @@
+# Vela 0.18.0 · Phase 18 results
+
+25 December 2026. The [animation guide](ANIMATION.md) covers the timeline, graph editor, transforms, IK, FK and frame output. The engine has nine MCP tools. Cargo.lock differs from 0.17 only in the two workspace versions. Linux and Windows release builds used the locked dependency graph. Projects without animation retain the existing schema selection.
+
+## Reach · 24 keys across four tracks
+
+The 3,424-vertex Atlas manipulator has a forearm target, a wrist rotation and two jaw rotations. Its .vela project grew from 646,116 to 647,559 bytes including the changed pose. Sampling uses a binary search per track. The viewport reuses the rest positions and weights and evaluates the selected rig in the worker. Scrubbing does not write to the undo stack or stream per-frame meshes over MCP. Other scene objects stay at their committed state.
+
+| Local stdio workload | Median ms | p95 ms | Maximum ms |
+|---|---:|---:|---:|
+| Apply sample and receive commit | 0.216 | 0.472 | 0.608 |
+| Apply through changed 960 × 540 JPEG receipt | 60.402 | 148.467 | 260.381 |
+
+Each series used five warmups followed by 100 different frames on Linux x64, release binaries, Mesa llvmpipe software rendering and a local Python client. Timers include request serialization and reply decoding. Undo and restoration ran outside the timers. These are headless MCP timings. They do not measure mouse latency, sustained viewport FPS or physical GPU speed. The separate export produced 120 PNGs at 960 × 540. Frames 1 and 120 matched, frame 46 differed. The 24 fps MP4 is an offline encode of these images.
+
+## Regression measurements
+
+The Linux host exposed nine CPUs. Builds and Blender checks overlapped some benchmarks, so the numbers include scheduling noise. Cache state was uncontrolled. The Windows binaries are unsigned cross-builds. Native Windows launches, driver behavior, VRAM and laptop performance remain unverified.
+
+| Check | Observed |
+|---|---:|
+| B01 Windows x64 core | 2,595,840 bytes |
+| Optional Windows viewer | 4,446,720 bytes plus SDL2 |
+| B02 empty core private resident at 30 s on Linux | 3,530,752 bytes |
+| B03 discovery p95 | 29.32 ms |
+| B04 move one of 1,000 p95 | 0.210 ms |
+| B05 1,000 linked copies p95 | 9.11 ms |
+| B06 GLB export of 100,000 triangles p95 | 43.70 ms |
+| B07 Courtyard edit through image p95 | 93.47 ms |
+| B08 first preview p95 | 421.29 ms |
+| B09 growth over 10,000 more edits | 6,180,864 bytes |
+| B10 Atlas Cycles CPU, 960 × 540, 12 samples | 12.56 s |
+
+B03 and B08 had 30 launches. B04–B07 used 100 measured samples. The additional Solstice lighting test reached 214.67 ms p95 during concurrent work and 281.47 ms on repeat. Linux resident memory is a proxy for Windows measurements. The core executable grew by 63 KiB from 0.17. OpenGL and Blender remain optional for core edits.
+
+## Verification and handoff
+
+- Eleven ordinary Rust tests and six separate release OpenGL checks passed. The rig viewport check covers Space, step, transient deformation, key insertion, deletion and restoration. An additional debug mouse test moved the second target key from frame 25 to 28, raised Z and emitted one request at release.
+- Python checks cover all key times, fractional evaluation support, ordering, limits, camera transforms, schema downgrade rejection, private intents, stale revisions, rollback, save/reopen, recovery and identical committed GLB export. Studio generated a Reach .blend with a static pose. The existing Atlas and AtlasAuto skeleton checks passed in Blender.
+- Main changes are in src/animation.rs, scene.rs, schema.rs, project.rs, editor.rs, lib.rs, glb.rs and modules/preview/src including editor/timeline.rs, UI, renderer, loop and tests. The source package includes evidence/animation-Linux.json, evidence/phase18, tests/motion.py, animation.py, animation_bench.py and export_frames.py. See evidence/phase17/release.txt for the earlier build.
+- Next validation should measure native frame pacing on Windows and test the controls on a physical GPU. Multi-object live playback and animated interchange remain future work.

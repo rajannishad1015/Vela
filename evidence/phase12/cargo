@@ -1,0 +1,39 @@
+   Compiling vela-mcp v0.12.0 (<build>/p12)
+   Compiling vela-view v0.12.0 (<build>/p12/modules/preview)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.84s
+     Running unittests src/lib.rs (target/debug/deps/vela_mcp-b6cff7e58e63d1f8)
+
+running 9 tests
+test modifiers::cuts::tests::grid_keeps_offsets_and_axis ... ok
+test modifiers::cuts::tests::directed_loop_and_open_strip ... ok
+test modifiers::tests::optimization ... ok
+test modifiers::cuts::tests::shared_knife_edges_and_ngon_termination ... ok
+test modifiers::tests::catmull_clark_and_bevel ... ok
+test geometry::tests::winding_and_normals ... ok
+test profile::tests::closed_shells_and_mirrored_winding ... ok
+test modifiers::tests::boolean_volume ... ok
+test lighting::tests::round_trip ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/main.rs (target/debug/deps/vela_mcp-d2c7e33a4e4d924b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/vela_view-f25c9cea63cfdda7)
+
+running 3 tests
+test editor::tests::edit_viewport ... ignored, Real SDL OpenGL viewport and editor gestures
+test orbit_and_pick ... ignored, OpenGL 3.3 integration test
+test editor::tests::overlapping_faces_and_near_plane ... ok
+
+test result: ok. 1 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests vela_mcp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

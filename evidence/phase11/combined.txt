@@ -1,0 +1,2 @@
+PASS Workshop gestures on the native stack, 3 loops across 12 quads, corner knife and Z grid
+PASS loop, knife, grid, work guards, undo/redo, invalid state rollback, UV guard, schema 4/5, volume and GLB replay

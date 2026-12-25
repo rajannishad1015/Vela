@@ -1,0 +1,15 @@
+CPU 128x76 trace+setup 0.484s total 0.499s cpu.png
+CPU 128x76 trace+setup 0.541s total 0.557s replay.png
+CPU 128x76 trace+setup 0.932s total 0.949s fallback.png
+CPU 128x76 trace+setup 0.428s total 0.433s single.png
+CPU 128x76 trace+setup 0.152s total 0.157s cloth.png
+CPU 128x76 trace+setup 0.359s total 0.363s maps.png
+GL compute 128x76 trace+setup 1.844s total 1.857s glAurelia.png
+GL CPU mean absolute difference Aurelia 0.0001713267543859649
+GL compute 128x76 trace+setup 1.007s total 1.015s glSurfaceBoard.png
+CPU 128x76 trace+setup 0.401s total 0.406s cpuSurfaceBoard.png
+GL CPU mean absolute difference SurfaceBoard 3.426535087719298e-05
+CPU 128x76 trace+setup 0.616s total 0.617s raw.png
+CPU 128x76 trace+setup 6.032s total 6.034s reference.png
+6 spp vs 96 spp MAE raw and filtered 21.40258360745614 12.819421600877192
+PASS native render, replay, fallback, budgets, protected output, bounces and mapped scene

@@ -1,0 +1,100 @@
+#version 430 core
+layout(local_size_x=8,local_size_y=8) in;
+layout(std430,binding=0) readonly buffer Faces{vec4 tri[];};
+layout(std430,binding=1) readonly buffer Bounds{vec4 bvh[];};
+layout(std430,binding=2) readonly buffer Lamps{vec4 light[];};
+layout(std430,binding=3) readonly buffer Textures{vec4 tex[];};
+layout(std430,binding=4) buffer Image{vec4 outpixel[];};
+uniform vec3 eye,forward,rightdir,up;
+uniform int width,height,lights,depth,startSample,endSample,baseRow;
+uniform float radius;
+uint state;
+float rnd(){
+ state^=state<<13;state^=state>>17;state^=state<<5;
+ return float(state>>8)/16777216.;
+}
+vec3 ball(){
+ float z=rnd()*2.-1.;float a=rnd()*6.283185307;
+ return vec3(sqrt(1.-z*z)*vec2(cos(a),sin(a)),z);
+}
+int hit(vec3 p,vec3 d,inout float limit,bool shadow,out vec3 bary){
+ int result=-1;int k=0;vec3 inv=1./(d+vec3(1e-20));
+ while(k<bvh.length()){
+  vec4 lo=bvh[k++];vec4 hi=bvh[k++];
+  vec3 x=(lo.xyz-p)*inv,y=(hi.xyz-p)*inv;
+  vec3 a=min(x,y),b=max(x,y);
+  if(max(max(a.x,a.y),max(a.z,0.))>min(min(b.x,b.y),min(b.z,limit))){
+   if(lo.w<0.)k=int(hi.w)*2;
+   continue;
+  }
+  if(lo.w<0.)continue;
+  for(int i=int(lo.w)*8;i<int(hi.w)*8;i+=8){
+   vec3 e=tri[i+1].xyz,f=tri[i+2].xyz,h=cross(d,f);
+   float det=dot(e,h);if(abs(det)<1e-10)continue;
+   vec3 s=p-tri[i].xyz;float u=dot(s,h)/det;if(u<0.||u>1.)continue;
+   vec3 q=cross(s,e);float v=dot(d,q)/det;if(v<0.||u+v>1.)continue;
+   float dist=dot(f,q)/det;
+   if(dist>0.00005&&dist<limit){limit=dist;result=i;bary=vec3(1.-u-v,u,v);if(shadow)return i;}
+  }
+ }
+ return result;
+}
+vec4 trace(vec3 p,vec3 d){
+ vec3 glow=vec3(0),power=vec3(1);float guide=0.;
+ for(int j=0;j<depth;j++){
+  vec3 b;float t=1e10;int i=hit(p,d,t,false,b);
+  if(i<0){
+   vec3 sky=vec3(.28,.34,.43)*(.7+.45*d.z);
+   if(j>0&&d.y<0.&&abs(d.z)<.78&&(abs(d.x+.67)<.117||abs(d.x-.85)<.056))sky+=vec3(3.5);
+   glow+=power*sky;break;
+  }
+  vec3 normal=normalize(tri[i+3].xyz*b.x+tri[i+4].xyz*b.y+tri[i+5].xyz*b.z);
+  bool enter=dot(normal,d)<0.;vec3 n=enter?normal:-normal;
+  if(j==0)guide=t;
+  p+=d*t;vec3 color=tri[i+6].rgb;float metal=tri[i+6].w;
+  vec4 mat=tri[i+7];float rough=mat.x,glass=mat.y,ior=mat.z;
+  if(mat.w>0.){
+   vec2 uv=vec2(dot(b,vec3(tri[i].w,tri[i+1].w,tri[i+2].w)),dot(b,vec3(tri[i+3].w,tri[i+4].w,tri[i+5].w)));
+   int m=int(mat.w);vec2 sz=tex[m].xy;ivec2 xy=ivec2(min(sz-1.,fract(uv)*sz));
+   color*=tex[m+1+xy.y*int(sz.x)+xy.x].xyz;
+  }
+  float c=clamp(-dot(d,n),0.,1.);vec3 refl=d+2.*c*n;
+  float fres=pow((ior-1.)/(ior+1.),2.);float fr=fres+(1.-fres)*pow(1.-c,5.);
+  if(glass>0.&&rnd()<glass){
+   float eta=enter?1./ior:ior;float k=1.-eta*eta*(1.-c*c);
+   if(k<0.||rnd()<fr)d=refl;
+   else{d=d*eta+n*(eta*c-sqrt(k));power*=sqrt(color);}
+  }else{
+   vec3 diff=color*(1.-metal)*(1.-fr),spec=mix(vec3(fr),color,metal);
+   if(lights>0){
+    int li=int(rnd()*float(lights))*2;
+    vec3 axis=light[li].xyz-p;
+    vec3 delta=axis+radius*ball();float dist=max(length(delta),.001);
+    vec3 l=delta/dist;float nl=max(dot(n,l),0.);float limit=dist;vec3 ignore;
+    if(nl>0.&&hit(p+n*.0002,l,limit,true,ignore)<0){
+     float m=clamp(2./(pow(rough,4.)+radius*radius/max(dot(axis,axis),.001))-2.,0.,1200.);
+     float glossy=(m+2.)*.5*pow(max(dot(refl,normalize(axis)),0.),m);
+     glow+=power*light[li+1].rgb*(diff+spec*glossy)*(float(lights)*nl/(3.14159265*dist*dist));
+    }
+   }
+   float chance=.15+.85*metal;
+   if(rnd()<chance){d=normalize(refl+rough*rough*ball());if(dot(d,n)<=0.)break;power*=spec/chance;}
+   else{d=normalize(n+ball());power*=diff/(1.-chance);}
+  }
+  p+=n*(dot(d,n)>0.?.0002:-.0002);
+  if(j>=2){float s=clamp(max(power.x,max(power.y,power.z)),.1,.94);if(rnd()>s)break;power/=s;}
+ }
+ return vec4(min(glow,vec3(12)),guide);
+}
+void main(){
+ ivec2 xy=ivec2(gl_GlobalInvocationID.xy)+ivec2(0,baseRow);
+ if(xy.x>=width||xy.y>=height)return;
+ int i=xy.y*width+xy.x;vec4 sum=startSample==0?vec4(0):outpixel[i];
+ for(int s=startSample;s<endSample;s++){
+  state=uint(i+1)*747796405u^uint(s+1)*2891336453u;
+  float a=rnd();float b=rnd();
+  vec3 d=forward+rightdir*(2.*(float(xy.x)+a)/float(width)-1.)+up*(1.-2.*(float(xy.y)+b)/float(height));
+  sum+=trace(eye,normalize(d));
+ }
+ outpixel[i]=sum;
+}

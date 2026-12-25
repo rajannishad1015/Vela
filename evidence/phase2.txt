@@ -1,0 +1,5 @@
+OK F02–05 tags, linked resize, detach, parent rotation, pivot, snap and scale
+OK F06 rollback, cycle, material guard, dry-run cascade, subset and exclusive output
+OK three-step undo, redo branch invalidation, unsaved-switch guard
+OK F01 F07 F08 fresh process, stable IDs, matrices, materials, camera, light and identical GLB
+OK F09 invalid project, missing geometry, interrupted staging, preservation and project isolation

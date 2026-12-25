@@ -1,0 +1,53 @@
+# Vela 0.15.0 · Phase 15 results
+
+24 December 2026. This unsigned release candidate adds [multires sculpting, masks, voxel remeshing and decimation](DETAIL.md). The headless Rust core retains the same nine tools and reads schemas 1–9. Only the workspace versions changed in Cargo.lock. No third-party dependency was added.
+
+## High-poly test
+
+Luma is a closed fluted vessel. Its 4,352-triangle base has two editable refinement levels. The selected surface has 34,818 vertices and 69,632 triangles at level 2. A raised band has 2,054 partially or fully protected vertices. The [workflow](DETAIL.md) covers the included Luma, Voxel and Reduced projects.
+
+Each row uses five warmups and 100 local synchronous operations. Undo restores Luma outside the timer. The five-point stroke has radius 0.18 m and strength 0.32. The topology rows include applying the active level and clearing its mask in the same edit. The final row includes a changed, encoded 960 × 540 preview through receipt by the client. These measurements exclude mouse input and physical display latency.
+
+| Workload | Output triangles | Median | p95 | Earlier p95 with concurrent work |
+|---|---:|---:|---:|---:|
+| Draw through active mask | 69,632 | 4.88 ms | 5.23 ms | 8.64 ms |
+| Paint mask | 69,632 | 3.23 ms | 3.43 ms | 8.62 ms |
+| Lower to level 1 | 17,408 | 15.45 ms | 16.56 ms | 29.57 ms |
+| Voxel remesh, 0.05 m, two smoothing passes | 28,168 | 55.87 ms | 67.48 ms | 79.79 ms |
+| Decimate, keep 0.60 | 41,780 | 208.13 ms | 257.99 ms | 342.56 ms |
+| Draw through full preview | 69,632 | 67.01 ms | 76.51 ms | 91.94 ms |
+
+The core used 33.17 MiB of private resident memory at the end of the repeat, including retained history and request records. The dense viewport test measured 1,000 repeated picks at one cached cursor location in 1.50 ms total. This diagnostic excludes projection and frame rendering. The viewport bins projected candidates in a 32 × 18 grid, reuses the indexed render buffers for selection and bypasses polygon edge bookkeeping for dense meshes. The shader reads an optional byte per vertex for mask display.
+
+## Interchange and quality
+
+Khronos validation found zero errors and warnings for Luma, Voxel and Reduced. Blender 4.3.2 independently found closed, consistently oriented manifolds with positive volume and Euler characteristic 2 in each vessel. Luma measured 1.254278 cubic metres, Voxel 1.243113 and Reduced 1.254104. The reduced example lost about 40% of triangles and 0.014% of volume. Volume alone does not quantify local surface error. Visible flutes soften on the remeshed vessel. Narrow details may disappear.
+
+An early voxel test exposed ambiguous diagonal contacts. The updated contour path resolves checkerboard contacts within a pass limit, separates disconnected vertex fans and rejects remaining edge conflicts. The failing fixture now replays with 4,072 triangles after voxel conversion and 2,648 after reduction. Tests verify protected coordinates, partial weights, level restoration, coarse displacement transfer, UV protection, rollback, undo, checkpoints and schema rejection. The Luma level round trip preserves GLB buffers byte for byte. Its revision and edited resource ID advance. A save with no intervening edits exports an identical GLB on reopen.
+
+## Regression budgets
+
+Linux 6.18.64 x86-64, nine visible CPUs, Python 3.12.16 and locked Rust 1.90 optimized builds. The offscreen SDL OpenGL driver was Mesa llvmpipe LLVM 19.1.7 using CPU rendering. Some earlier checks overlapped other compilation or rendering. The core and detail repeat ran after those jobs. Driver caches, power and scheduling were uncontrolled.
+
+| Check | Observed | Target |
+|---|---:|---:|
+| B01 Windows x64 core | 2,286,080 bytes | 25 MiB |
+| B01 Linux x64 core | 2,395,704 bytes | 25 MiB |
+| B02 Linux private resident at 30 s | 2.91 MiB | 80 MiB |
+| B03 discovery p95 | 6.86 ms | 750 ms |
+| B04 move one of 1,000 p95 | 0.065 ms | 15 ms |
+| B05 create 1,000 linked copies p95 | 2.88 ms | 200 ms |
+| B06 export 100,000 triangles p95 | 12.23 ms | 1,500 ms |
+| B07 Courtyard edit to image p95 | 18.95 ms | 150 ms |
+| B08 viewer launch to first image p95 | 117.22 ms | 3,000 ms |
+| B09 growth over 10,000 edits after history fills | 5.87 MiB | 10 MiB |
+
+The MinGW-w64 cross-compiled Windows core grew by 72.5 KiB from 0.14.0. The optional viewer grew by 62 KiB to 4,204,032 bytes. SDL2.dll remains unchanged. B03 and B08 use 30 launches. B04–B07 use 100 samples. All 43 lossless full and regional redraw pairs matched. The advanced lighting workload reached 85.72 ms p95 and Reef four-layer painting through a changed preview reached 54.91 ms p95.
+
+For B10, Blender generated six .blend files, including Luma, and completed a 1280 × 720 denoised TwinBore still with 12 samples in 7.20 s. Observed peak worker RSS was 1,076,424,704 bytes. VRAM and time to first crop were not measured. The separate Studio relocation checks passed.
+
+## Handoff
+
+Ten ordinary Rust tests and four release OpenGL checks passed. The main changes are in src/modifiers/detail.rs, voxel.rs, sculpt.rs, src/modifiers.rs, scene.rs, project.rs, editor.rs and schema.rs, and the optional viewer's editor, renderer and surface shaders. See evidence/detail-Linux.json, evidence/phase15 and the three new validator reports in the source archive. The earlier results are under evidence/phase14/release.txt. See [packaging](PACKAGING.md) for reproducible checks.
+
+Sculpting is capped at 65,536 vertices and 100,000 triangles, with four refinement levels above the base and a bounded replay budget. Native Windows installation and registration, driver compatibility, hardware performance and owner visual acceptance remain open. See [acceptance](ACCEPTANCE.md).

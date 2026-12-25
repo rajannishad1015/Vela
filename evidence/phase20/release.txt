@@ -1,0 +1,44 @@
+# Vela 0.20.0 · Phase 20 results
+
+25 December 2026. See the [Duet guide](SEQUENCING.md) for NLA editing, path overlays, poses, retargeting and constraints. The only Cargo.lock changes from 0.19 are the two workspace versions. The core still exposes nine tools and runs without loading the optional graphics worker.
+
+## Duet · two rigs on a shared clock
+
+Atlas has five bones. Echo uses a second five-bone rig with a renamed wrist, 76% chain lengths and separate vertex weights. The example includes three overlapping strips per rig, three named poses per clip, constrained target positions, mirrored jaws and a second independent motion mix. Both travel for 120 frames at 24 fps. The GLB takes 728,184 bytes.
+
+| Local stdio workload | Median ms | p95 ms | Maximum ms |
+|---|---:|---:|---:|
+| Duet · commit both skinned rigs | 0.321 | 1.278 | 2.734 |
+| Duet · bake both rigs to animated GLB | 1.854 | 2.515 | 3.325 |
+| Relay · commit three nodes | 0.139 | 0.322 | 0.545 |
+| Relay · export animated GLB | 1.163 | 1.887 | 7.054 |
+| Reach · commit one arm | 0.209 | 0.584 | 1.031 |
+| Reach · commit through changed JPEG receipt | 48.070 | 107.874 | 272.023 |
+
+Each series uses five warmups and 100 measured calls including Python encoding, pipes and replies. Undo or removal of the temporary file happens outside the measured interval. The JPEG workload uses 960 × 540 Mesa llvmpipe software OpenGL. The separate Duet and Relay repeats in the table were run after other benchmarks completed. For comparison, concurrent Duet commit and export medians were 0.436 and 6.955 ms. Cache state was uncontrolled. The raw reports are in evidence and evidence/phase20.
+
+## Regression measurements
+
+| Check | Observed |
+|---|---:|
+| B01 Windows x64 core | 2,796,032 bytes |
+| Optional Windows viewer | 4,630,016 bytes plus SDL2 |
+| B02 Linux empty core private resident at 30 s | 3,825,664 bytes |
+| B03 discovery p95 | 23.52 ms |
+| B04 move one of 1,000 p95 | 2.092 ms |
+| B05 1,000 linked copies p95 | 9.95 ms |
+| B06 GLB export of 100,000 triangles p95 | 20.55 ms |
+| B07 Courtyard edit through image p95 | 81.69 ms |
+| B08 first preview p95 | 305.07 ms |
+| B09 growth over 10,000 more edits | 8,052,736 bytes |
+| B10 Atlas Cycles CPU, 960 × 540, 12 samples | 12.74 s |
+
+B03 and B08 used 30 launches. B04–B07 used 100 measured samples. The host exposed nine CPUs. Builds, checks and some measurements overlapped. Compared with 0.19 the Windows core grew by 141,312 bytes. The Solstice lighting workload reached 307.53 ms p95 in a concurrent pass and 173.92 ms on repeat. Solstice is a heavier workload than the B07 scene. Both reports are retained.
+
+## Verification
+
+- The Rust workspace suite and six separate release OpenGL checks passed. The viewport test opens Duet, enables paths, moves the first strip by ten frames, checks one update on release and confirms the authoritative clip remains unchanged during preview.
+- Regression tests cover timed fades, endpoint repeats, reverse playback, raw layer sources, ordered limits and offsets, saved poses and undo, world paths under animated parents, invalid data, explicit bone mapping, replay and downgrade rejection.
+- Khronos validation reported zero errors and warnings for Duet. Blender 4.3.2 independently imported the GLB. The maximum difference across all 240 wrist positions was below 0.001 mm. The demo video uses 120 numbered Vela snapshots.
+- Main files include src/animation/sequencer.rs, scene, schema, project and editor, plus modules/preview/src/editor/timeline/sequence.rs. NLA refers to editable tracks within a clip. Copy constraints are local. Retargeting expects compatible local axes. Studio .blend still receives the committed pose.
+- Windows x64 binaries are unsigned cross-builds with PE checks. Windows launch, human visual acceptance, driver behavior, high-DPI input and physical GPU performance remain unverified.

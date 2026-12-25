@@ -1,0 +1,43 @@
+# Vela 0.10.0 · Phase 10 evidence
+
+Built on 24 December 2026 from the original Rust Vela 0.9 source, itself based on the supplied 0.8 engine. This candidate includes an unsigned Windows x64 cross-build and a Linux x86-64 build. Native Windows launch, installation, save/reopen, physical GPU timing and human visual acceptance remain open. See [acceptance](ACCEPTANCE.md).
+
+## Editor performance
+
+Measured with the release edit_viewport test, a 1240 × 760 SDL offscreen window, 960 × 540 Studio view, Workshop keycap, Mesa llvmpipe LLVM 19.1.7 on Linux. Both paths share the same geometry, overlay and rendering code. The test alternated which path ran first on each of 105 pointer positions. It dropped five warmups per path. Timing includes projection, layout, draw and GL completion. It excludes presentation, input wait and the final commit.
+
+| Path | Median | p95 | Main scene passes per 100 drag frames |
+|---|---:|---:|---:|
+| Force scene redraw | 17.695 ms | 24.796 ms | 100 |
+| Reuse the scene texture | 6.573 ms | 10.235 ms | 0 |
+
+Median time fell by 63% in this controlled comparison. It is specific to one small model. Actual editing speed also depends on mesh size, shading, display scaling and driver. The separate Courtyard orbit test measured 19.20 ms median and 30.79 ms p95. The moving view uses 640 × 360 before the final full-resolution frame. No physical GPU frame rate is inferred.
+
+## Resources and benchmarks
+
+Linux 6.18.64, 9 visible CPUs, Python 3.12.16, Rust 1.90.0, locked release builds. Windows uses MinGW-w64 and the original SDL2 2.32.10 runtime. No new Cargo dependencies. The optional editor runs in the existing preview process. The core starts a separate MCP input reader only when a live window has been opened. Driver cache, power and scheduling were uncontrolled. Linux private resident memory is a Windows proxy. Units below use binary MiB.
+
+| Check | Measured | Target |
+|---|---:|---:|
+| B01 Windows core | 1,897,984 bytes | 25 MiB |
+| B01 Linux core | 1,992,272 bytes | 25 MiB |
+| B02 private resident at 30 s | 2.60 MiB | 80 MiB |
+| B03 fresh discovery p95 | 15.64 ms | 750 ms |
+| B04 move one of 1,000 p95 | 0.149 ms | 15 ms |
+| B05 create 1,000 links p95 | 10.11 ms | 200 ms |
+| B06 100,000-triangle GLB p95 | 19.61 ms | 1,500 ms |
+| B07 Courtyard edit to decoded preview p95 | 91.14 ms | 150 ms |
+| B08 new worker to first image p95 | 349.32 ms | 3,000 ms |
+| B09 10,000 further edits after history fills | 5.88 MiB growth | 10 MiB |
+
+Compared with 0.9 the Windows core grew by 34,816 bytes. The optional viewer is 3,768,832 bytes and its SDL2 runtime is 1,785,344 bytes. B03 and B08 use 30 launches. B04 to B07 use 100 samples after warmup. Courtyard peak RSS was 5,016 KiB in the core and 89,304 KiB in the software graphics process. The heavier Solstice scene measured 96.21 ms p95 for a textured edit and snapshot. With HDR lighting and screen effects it reached 298.64 ms p95 and the graphics process peaked at 132,344 KiB. This exceeds the 150 ms reference. Reuse of unchanged maps, HDR data and shadows was verified. Timings fluctuate across runs.
+
+Native modifier p95 over 100 changes was 0.634 ms for bevel, 26.05 ms for Twin Bore cutter adjustment and 2.014 ms for three subdivision levels. The cutter result was slower than the previous 8.10 ms run. No algorithmic acceleration of mesh evaluation is claimed. Blender 4.3.2 reopened the two relocated Studio scenes with packed assets. The B10 Twin Bore product preview at 1280 × 720 and 12 samples took 17.82 s with 1,074,958,336 bytes peak observed worker RSS. No VRAM or first-crop timing is available.
+
+## Checks and scope
+
+- Seven regular Rust tests and two separate OpenGL tests cover polygon depth, near-plane rejection, the three selection modes, projected local motion, handles, cancel, framing, object picking and redraw counts. The screenshot shows the evaluated Workshop selection.
+- The Linux tests/editor.py fixture runs the release server with a scripted private window peer in a temporary directory. It checks standalone and idle MCP actions, history, linked isolation, recovery, stale requests, save and identical GLB after reopening. This complements the actual SDL input and renderer test. The two tests exercise separate parts of the interaction.
+- The package checks the official MCP client, existing project and geometry fixtures, both Studio paths, viewport sync, lighting and surface workflows. The Twin Bore mesh passes the independent validator and Blender manifold and volume checks. Distributions are built twice, compared and verified after extraction.
+- Source evidence includes current benchmark JSON, evidence/phase10 with test logs and the earlier release summary, and prior reference data. Historical text logs, earlier Studio reports and repeated earlier benchmarks are retained for comparison. Only the current results above describe this build.
+- The core adapter is in src/editor.rs, src/main.rs and src/preview.rs. The bounded topology reader is in src/modifiers.rs. The viewer and its tests are in modules/preview/src. See [editing limits](EDITING.md) and [packaging](PACKAGING.md) before shipping.

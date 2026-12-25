@@ -1,0 +1,889 @@
+{
+  "project": "p1",
+  "expected_revision": 0,
+  "request_id": "pavilion-v1",
+  "operations": [
+    {
+      "op": "box",
+      "name": "Plinth",
+      "position_m": [
+        0,
+        0,
+        -0.22
+      ],
+      "size_m": [
+        16,
+        11,
+        0.4
+      ],
+      "color": "#BAAFA0"
+    },
+    {
+      "op": "box",
+      "name": "Terrace",
+      "position_m": [
+        0,
+        0,
+        0.045
+      ],
+      "size_m": [
+        15.6,
+        10.6,
+        0.13
+      ],
+      "color": "#E6DACE"
+    },
+    {
+      "op": "box",
+      "name": "Pool",
+      "position_m": [
+        -1,
+        -3.5,
+        0.123
+      ],
+      "size_m": [
+        10,
+        2.92,
+        0.025
+      ],
+      "color": "#338798"
+    },
+    {
+      "op": "box",
+      "name": "Step",
+      "position_m": [
+        5.3,
+        -4.6,
+        0.14
+      ],
+      "size_m": [
+        2,
+        0.55,
+        0.07
+      ],
+      "color": "#F1E9DC"
+    },
+    {
+      "op": "box",
+      "name": "Step",
+      "position_m": [
+        5.3,
+        -3.8499999999999996,
+        0.14
+      ],
+      "size_m": [
+        2,
+        0.55,
+        0.07
+      ],
+      "color": "#F1E9DC"
+    },
+    {
+      "op": "box",
+      "name": "Step",
+      "position_m": [
+        5.3,
+        -3.0999999999999996,
+        0.14
+      ],
+      "size_m": [
+        2,
+        0.55,
+        0.07
+      ],
+      "color": "#F1E9DC"
+    },
+    {
+      "op": "box",
+      "name": "Step",
+      "position_m": [
+        5.3,
+        -2.3499999999999996,
+        0.14
+      ],
+      "size_m": [
+        2,
+        0.55,
+        0.07
+      ],
+      "color": "#F1E9DC"
+    },
+    {
+      "op": "box",
+      "name": "Pavilion base",
+      "position_m": [
+        0,
+        1.85,
+        0.26
+      ],
+      "size_m": [
+        12,
+        5.2,
+        0.3
+      ],
+      "color": "#F1E9DC"
+    },
+    {
+      "op": "box",
+      "name": "Shadow gap",
+      "position_m": [
+        0,
+        1.85,
+        0.43
+      ],
+      "size_m": [
+        11.68,
+        4.93,
+        0.04
+      ],
+      "color": "#222C33"
+    },
+    {
+      "op": "box",
+      "name": "Gallery",
+      "position_m": [
+        0,
+        2,
+        1.96
+      ],
+      "size_m": [
+        11.52,
+        4.57,
+        3.04
+      ],
+      "color": "#395664"
+    },
+    {
+      "op": "box",
+      "name": "Crown",
+      "position_m": [
+        0,
+        1.72,
+        3.57
+      ],
+      "size_m": [
+        12.65,
+        5.6,
+        0.23
+      ],
+      "color": "#F1E9DC"
+    },
+    {
+      "op": "box",
+      "name": "Soffit",
+      "position_m": [
+        0,
+        1.72,
+        3.42
+      ],
+      "size_m": [
+        12.24,
+        5.25,
+        0.07
+      ],
+      "color": "#B57449"
+    },
+    {
+      "op": "box",
+      "name": "Stone return",
+      "position_m": [
+        -5.84,
+        1.85,
+        1.94
+      ],
+      "size_m": [
+        0.22,
+        5.2,
+        3.09
+      ],
+      "color": "#F1E9DC"
+    },
+    {
+      "op": "box",
+      "name": "Stone return",
+      "position_m": [
+        5.84,
+        1.85,
+        1.94
+      ],
+      "size_m": [
+        0.22,
+        5.2,
+        3.09
+      ],
+      "color": "#F1E9DC"
+    },
+    {
+      "op": "box",
+      "name": "Mullion",
+      "position_m": [
+        -5.6,
+        -0.34,
+        1.92
+      ],
+      "size_m": [
+        0.055,
+        0.13,
+        2.98
+      ],
+      "color": "#222C33",
+      "ref": "mullion"
+    },
+    {
+      "op": "instance",
+      "name": "mullion",
+      "source": "$mullion",
+      "position_m": [
+        -4.48,
+        -0.34,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "mullion",
+      "source": "$mullion",
+      "position_m": [
+        -3.36,
+        -0.34,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "mullion",
+      "source": "$mullion",
+      "position_m": [
+        -2.24,
+        -0.34,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "mullion",
+      "source": "$mullion",
+      "position_m": [
+        -1.12,
+        -0.34,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "mullion",
+      "source": "$mullion",
+      "position_m": [
+        0.0,
+        -0.34,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "mullion",
+      "source": "$mullion",
+      "position_m": [
+        1.12,
+        -0.34,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "mullion",
+      "source": "$mullion",
+      "position_m": [
+        2.24,
+        -0.34,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "mullion",
+      "source": "$mullion",
+      "position_m": [
+        3.36,
+        -0.34,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "mullion",
+      "source": "$mullion",
+      "position_m": [
+        4.48,
+        -0.34,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "mullion",
+      "source": "$mullion",
+      "position_m": [
+        5.6,
+        -0.34,
+        1.92
+      ]
+    },
+    {
+      "op": "box",
+      "name": "Fin",
+      "position_m": [
+        -5.46,
+        -0.585,
+        1.92
+      ],
+      "size_m": [
+        0.07,
+        0.22,
+        2.98
+      ],
+      "color": "#B57449",
+      "ref": "fin"
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -5.308,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -5.156,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -5.004,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -4.852,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -4.7,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -4.548,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -4.396,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -4.244,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -4.092,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -3.94,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -3.788,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -3.636,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -3.484,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -3.332,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -3.18,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -3.028,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -2.876,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -2.724,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -2.572,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -2.42,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        -2.268,
+        -0.585,
+        1.92
+      ]
+    },
+    {
+      "op": "box",
+      "name": "Entry",
+      "position_m": [
+        0.5,
+        -0.35,
+        1.85
+      ],
+      "size_m": [
+        1.4,
+        0.19,
+        2.87
+      ],
+      "color": "#B57449"
+    },
+    {
+      "op": "box",
+      "name": "Handle",
+      "position_m": [
+        0.93,
+        -0.46,
+        1.84
+      ],
+      "size_m": [
+        0.042,
+        0.055,
+        1.2
+      ],
+      "color": "#222C33"
+    },
+    {
+      "op": "box",
+      "name": "Upper suite",
+      "position_m": [
+        -1.59,
+        2.19,
+        4.95
+      ],
+      "size_m": [
+        7.05,
+        4.3,
+        2.55
+      ],
+      "color": "#548B94"
+    },
+    {
+      "op": "box",
+      "name": "Parapet",
+      "position_m": [
+        -5.16,
+        2,
+        4.98
+      ],
+      "size_m": [
+        0.17,
+        5.08,
+        2.72
+      ],
+      "color": "#F1E9DC"
+    },
+    {
+      "op": "box",
+      "name": "Parapet",
+      "position_m": [
+        1.99,
+        2,
+        4.98
+      ],
+      "size_m": [
+        0.17,
+        5.08,
+        2.72
+      ],
+      "color": "#F1E9DC"
+    },
+    {
+      "op": "box",
+      "name": "Upper roof",
+      "position_m": [
+        -1.59,
+        2,
+        6.39
+      ],
+      "size_m": [
+        7.32,
+        5.08,
+        0.19
+      ],
+      "color": "#F1E9DC"
+    },
+    {
+      "op": "box",
+      "name": "Upper frame",
+      "position_m": [
+        -4.97,
+        -0.012,
+        4.945
+      ],
+      "size_m": [
+        0.055,
+        0.12,
+        2.53
+      ],
+      "color": "#222C33"
+    },
+    {
+      "op": "box",
+      "name": "Upper frame",
+      "position_m": [
+        -3.284,
+        -0.012,
+        4.945
+      ],
+      "size_m": [
+        0.055,
+        0.12,
+        2.53
+      ],
+      "color": "#222C33"
+    },
+    {
+      "op": "box",
+      "name": "Upper frame",
+      "position_m": [
+        -1.5979999999999999,
+        -0.012,
+        4.945
+      ],
+      "size_m": [
+        0.055,
+        0.12,
+        2.53
+      ],
+      "color": "#222C33"
+    },
+    {
+      "op": "box",
+      "name": "Upper frame",
+      "position_m": [
+        0.08800000000000008,
+        -0.012,
+        4.945
+      ],
+      "size_m": [
+        0.055,
+        0.12,
+        2.53
+      ],
+      "color": "#222C33"
+    },
+    {
+      "op": "box",
+      "name": "Upper frame",
+      "position_m": [
+        1.774,
+        -0.012,
+        4.945
+      ],
+      "size_m": [
+        0.055,
+        0.12,
+        2.53
+      ],
+      "color": "#222C33"
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        3.0,
+        3.88,
+        1.94
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        3.19,
+        3.88,
+        1.94
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        3.38,
+        3.88,
+        1.94
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        3.57,
+        3.88,
+        1.94
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        3.76,
+        3.88,
+        1.94
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        3.95,
+        3.88,
+        1.94
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        4.14,
+        3.88,
+        1.94
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        4.33,
+        3.88,
+        1.94
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        4.52,
+        3.88,
+        1.94
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        4.71,
+        3.88,
+        1.94
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        4.9,
+        3.88,
+        1.94
+      ]
+    },
+    {
+      "op": "instance",
+      "name": "fin",
+      "source": "$fin",
+      "position_m": [
+        5.09,
+        3.88,
+        1.94
+      ]
+    },
+    {
+      "op": "box",
+      "name": "Planter",
+      "position_m": [
+        6.9,
+        -2,
+        0.35
+      ],
+      "size_m": [
+        0.85,
+        1.66,
+        0.51
+      ],
+      "color": "#526B4F"
+    },
+    {
+      "op": "box",
+      "name": "Planter",
+      "position_m": [
+        6.9,
+        0,
+        0.35
+      ],
+      "size_m": [
+        0.85,
+        1.66,
+        0.51
+      ],
+      "color": "#526B4F"
+    },
+    {
+      "op": "box",
+      "name": "Planter",
+      "position_m": [
+        6.9,
+        2,
+        0.35
+      ],
+      "size_m": [
+        0.85,
+        1.66,
+        0.51
+      ],
+      "color": "#526B4F"
+    }
+  ]
+}

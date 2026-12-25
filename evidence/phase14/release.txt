@@ -1,0 +1,44 @@
+# Vela 0.14.0 · Phase 14 results
+
+24 December 2026. This unsigned candidate adds [sculpt mode](SCULPT.md) inside the existing editor and the modify_mesh operation. Project schemas 1–8 are readable. Each stroke is a single revision in the viewport. The core remains independent of graphics, Blender and Python. Cargo.lock changed only the two workspace versions.
+
+## Sculpt measurements
+
+Kiko starts with 3,498 vertices and 6,992 triangles on the editable owl. A five-sample mirrored Draw stroke at 0.24 m radius and 0.41 strength brings the mesh to 7,870 triangles with detail_m set to 0.04 m. The fixed-topology control keeps 6,992 triangles. Each workload uses five warmups and 100 measured edits. Undo restores the same starting geometry outside the timer. All calls include local stdio and history. The last row also includes the worker update and a complete encoded 960 × 540 preview received by the client.
+
+| Operation | Median | p95 | Earlier p95 with concurrent work |
+|---|---:|---:|---:|
+| Draw | 0.73 ms | 0.84 ms | 1.05 ms |
+| Draw with refinement | 1.70 ms | 1.83 ms | 1.97 ms |
+| Refine through updated image | 42.08 ms | 51.97 ms | 80.46 ms |
+
+The separate SDL test drove a mirrored stroke at 1240 × 760. Six sample frames with adaptive 640 × 360 rendering took 25.66–31.67 ms each including GL finish in the repeat. The concurrent run ranged from 50.67 to 68.28 ms. These short diagnostics exclude mouse event sampling, display scanout and the release commit. Esc restored the initial capture byte for byte. The final redraw uses 960 × 540. Set VELA_FULL_RES=1 before launch to keep the higher resolution during movement.
+
+The viewer evaluates a temporary patch once per changed frame, keeping the original node and linked copies intact. Committed appends to a sculpt stack reuse its previous indexed result. Splices and project loads rebuild from the stored base. The scene still accounts for cumulative replay work. Both the vertex scan and the GPU upload scale with mesh size. No million-polygon performance is implied.
+
+## Regression budgets
+
+Linux 6.18.64 x86-64, nine visible CPUs, Rust 1.90, Python 3.12.16 and locked release binaries. The offscreen OpenGL tests used SDL2 with Mesa llvmpipe LLVM 19.1.7 on the CPU. Some checks overlapped builds and other work. Power management, scheduling and caches were uncontrolled. Native Windows and physical GPU acceptance remain open.
+
+| Check | Observed | Target |
+|---|---:|---:|
+| B01 Windows core | 2,211,840 bytes | 25 MiB |
+| B01 Linux core | 2,321,072 bytes | 25 MiB |
+| B02 Linux private resident at 30 s | 2.95 MiB | 80 MiB |
+| B03 discovery p95 | 7.30 ms | 750 ms |
+| B04 move one of 1,000 p95 | 0.045 ms | 15 ms |
+| B05 create 1,000 links p95 | 2.61 ms | 200 ms |
+| B06 export 100,000 triangles p95 | 10.67 ms | 1,500 ms |
+| B07 Courtyard edit to image p95 | 20.28 ms | 150 ms |
+| B08 first viewer image p95 | 116.99 ms | 3,000 ms |
+| B09 growth over 10,000 edits after history fills | 5.89 MiB | 10 MiB |
+
+B03 and B08 used 30 launches. B04–B07 used 100 samples each. Windows GNU x64 was cross-compiled with MinGW-w64. The core grew by 62 KiB and the optional viewer by 103.5 KiB to 4,140,544 bytes. SDL2.dll remains 1,785,344 bytes. The separate redraw comparison and 43 PNG pairs preserved exact image output for the tested paths. Reef four-layer painting through an image took 42.18 ms p95. Solstice surfaces and advanced lighting reached 51.30 and 73.68 ms p95.
+
+B10 Studio generated five .blend files including Kiko. Blender 4.3.2 completed a denoised 1280 × 720 TwinBore still at 12 samples in 8.46 s with 1,076,826,112 bytes of observed peak worker RSS. No VRAM or first crop measurement was taken. The optional process exits after each job.
+
+## Evidence and next checks
+
+- Ten ordinary Rust tests and three separate real OpenGL tests passed. The private editor driver exercised linked-instance isolation, undo, stale events, checkpoints and saves. The MCP test covered all nine brushes, local refinement, simplification, invalid input rollback, UV guards, the 64-step boundary and byte-identical GLB replay. A separate import in Blender verified a closed, consistently oriented mesh with positive volume. Khronos reported zero GLB errors and warnings for Kiko.
+- See evidence/sculpt-Linux.json, evidence/Kiko-validator.json and evidence/phase14 in the source archive. The previous report is retained in evidence/phase13_1/phase13-1.txt. [Packaging](PACKAGING.md) covers reproduction.
+- Main changes are in src/modifiers/sculpt.rs, src/modifiers.rs, src/editor.rs, src/schema.rs, src/scene.rs, src/project.rs and modules/preview/src with its editor, renderer and event loop. The Windows launcher adds S for Kiko. Check native drivers, path protections, registration, performance and owner visual approval before wider release. See [acceptance](ACCEPTANCE.md).

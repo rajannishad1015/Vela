@@ -1,0 +1,49 @@
+{
+  "bytes": 4942240,
+  "elapsed_ms": 809.222062,
+  "job_id": "j1",
+  "project": "p1",
+  "report": {
+    "adapter": "0.8.0",
+    "blender": "4.3.2",
+    "camera": "n48",
+    "conversion_ms": 490.01,
+    "exposure": 0,
+    "lighting": null,
+    "linked_meshes": 45,
+    "losses": [
+      "One-way copy. Vela pivots are baked into local translation and stored as metadata.",
+      "Profile modifiers are baked with recipe metadata. Primitive UVs are rebuilt. Free meshes use smooth shading.",
+      "Light energy and preset materials are approximations. No undo history is transferred."
+    ],
+    "materials": 0,
+    "objects": 48,
+    "output_ms": 5.57,
+    "packed_maps": 0,
+    "preset": "product",
+    "seed": 41
+  },
+  "revision": 8,
+  "settings": {
+    "camera": "n48",
+    "crop": null,
+    "denoise": true,
+    "filename": "Kiko.blend",
+    "format": "blend",
+    "height": 720,
+    "preset": "product",
+    "samples": 12,
+    "timeout_s": 900,
+    "width": 1280
+  },
+  "staging_ms": 1.195581,
+  "state": "succeeded",
+  "client_ms": 822.57,
+  "first_process_seen_ms": 40.96100799984015,
+  "peak_worker_rss_bytes": 264253440,
+  "backend": "Cycles CPU",
+  "vram": null,
+  "source": "Kiko.vela",
+  "source_sha256": "85e121d0a633aad0c690567df0cc09cfffa023524aa72a5cbb77b64485e9625e",
+  "binary_sha256": "6bcb05c1e69b8e8296b95b909eead3b36d2395bbca919529352f3c15398b0ec0"
+}

@@ -1,0 +1,49 @@
+{
+  "bytes": 1149492,
+  "elapsed_ms": 920.500813,
+  "job_id": "j1",
+  "project": "p1",
+  "report": {
+    "adapter": "0.8.0",
+    "blender": "4.3.2",
+    "camera": "n24",
+    "conversion_ms": 224.76,
+    "exposure": 0,
+    "lighting": null,
+    "linked_meshes": 15,
+    "losses": [
+      "One-way copy. Vela pivots are baked into local translation and stored as metadata.",
+      "Profile modifiers are baked with recipe metadata. Primitive UVs are rebuilt. Free meshes use smooth shading.",
+      "Light energy and preset materials are approximations. No undo history is transferred."
+    ],
+    "materials": 3,
+    "objects": 18,
+    "output_ms": 4.7,
+    "packed_maps": 0,
+    "preset": "product",
+    "seed": 41
+  },
+  "revision": 1,
+  "settings": {
+    "camera": "n24",
+    "crop": null,
+    "denoise": true,
+    "filename": "TwinBore.blend",
+    "format": "blend",
+    "height": 720,
+    "preset": "product",
+    "samples": 12,
+    "timeout_s": 900,
+    "width": 1280
+  },
+  "staging_ms": 2.250363,
+  "state": "succeeded",
+  "client_ms": 940.85,
+  "first_process_seen_ms": 52.74511199968401,
+  "peak_worker_rss_bytes": 253333504,
+  "backend": "Cycles CPU",
+  "vram": null,
+  "source": "TwinBore.vela",
+  "source_sha256": "a873f7022ed7d596875f7e009e690b08c2242458b9f96a26d876d0f4d35d2d03",
+  "binary_sha256": "5d82cbd077cfb3a041ca472e8df7d7fa321ac2eb968a8392c65969ce0b554887"
+}

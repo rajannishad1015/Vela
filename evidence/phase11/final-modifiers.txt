@@ -1,0 +1,3 @@
+PASS atomic batch, linkage, undo, redo, checkpoint, restart, exact GLB and invalid file
+PASS closed edges, analytic volumes for all three Boolean modes
+PASS face, vertex, open boundary, explicit UV guard, bevel and subdivision limits

@@ -1,0 +1,52 @@
+{
+  "bytes": 158342,
+  "elapsed_ms": 4060.3841960000004,
+  "job_id": "j1",
+  "project": "p1",
+  "report": {
+    "adapter": "0.4.0",
+    "blender": "4.3.2",
+    "camera": "n42",
+    "conversion_ms": 266.03,
+    "exposure": 0,
+    "linked_meshes": 46,
+    "losses": [
+      "One-way copy. Vela pivots are baked into local translation and stored as metadata.",
+      "Procedural primitive topology and UVs are rebuilt. Free meshes use smooth shading.",
+      "Light energy and preset materials are approximations. No undo history is transferred."
+    ],
+    "materials": 8,
+    "objects": 57,
+    "output_ms": 3310.72,
+    "preset": "product",
+    "seed": 41
+  },
+  "revision": 3,
+  "settings": {
+    "camera": "n42",
+    "crop": [
+      620,
+      290,
+      496,
+      336
+    ],
+    "denoise": true,
+    "filename": "Lacquer.png",
+    "format": "png",
+    "height": 1620,
+    "preset": "product",
+    "samples": 24,
+    "timeout_s": 900,
+    "width": 2400
+  },
+  "staging_ms": 2.975659,
+  "state": "succeeded",
+  "client_ms": 4062.9,
+  "first_process_seen_ms": 41.40664800002014,
+  "peak_worker_rss_bytes": 502059008,
+  "backend": "Cycles CPU",
+  "vram": null,
+  "source": "Aster.vela",
+  "source_sha256": "e027c02c7ecfbda2aa04f1282c404f97ad73b6a17adde3591439fbf4dc73b64a",
+  "binary_sha256": "ce808f1c30306438afb1c45cd18f34e37498225de5483aef97157c232ca0dccf"
+}

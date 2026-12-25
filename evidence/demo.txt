@@ -1,0 +1,1 @@
+PASS Cantilever, 30 cm setback, same-camera comparison, exact undo pixels, restart and identical GLB content except revision

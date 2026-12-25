@@ -1,0 +1,122 @@
+13:38:24 | INFO: Data are loaded, start creating Blender stuff
+13:38:24 | INFO: Blender create Mesh node box-1
+13:38:24 | INFO: Blender create Mesh node box-2
+13:38:24 | INFO: Blender create Mesh node box-3
+13:38:24 | INFO: Blender create Mesh node box-0
+13:38:24 | INFO: glTF import finished in 0.02s
+Unit position and size verified [0, 0, 0] [1, 1, 1]
+AxisX position and size verified [1, 0, 0] [1, 0.08, 0.08]
+AxisY position and size verified [0, 2, 0] [0.08, 2, 0.08]
+AxisZ position and size verified [0, 0, 3] [0.08, 0.08, 3]
+Linked position and size verified [-2, 0.3, 0] [1, 1, 1]
+OK shared geometry and group
+13:38:24 | INFO: Data are loaded, start creating Blender stuff
+13:38:24 | INFO: Blender create Mesh node box-0
+13:38:24 | INFO: Blender create Mesh node box-1
+13:38:24 | INFO: Blender create Mesh node box-2
+13:38:24 | INFO: Blender create Mesh node box-3
+13:38:24 | INFO: Blender create Mesh node box-4
+13:38:24 | INFO: Blender create Mesh node box-5
+13:38:24 | INFO: Blender create Mesh node box-6
+13:38:24 | INFO: Blender create Mesh node box-7
+13:38:24 | INFO: Blender create Mesh node box-8
+13:38:24 | INFO: glTF import finished in 0.02s
+OK 73 pavilion objects
+13:38:24 | INFO: Data are loaded, start creating Blender stuff
+13:38:24 | INFO: Blender create Mesh node box-0
+13:38:24 | INFO: Blender create Mesh node box-1
+13:38:24 | INFO: Blender create Mesh node sphere-2
+13:38:24 | INFO: Blender create Mesh node cylinder-3
+13:38:24 | INFO: Blender create Mesh node plane-4
+13:38:24 | INFO: Blender create Mesh node mesh-5
+13:38:24 | INFO: glTF import finished in 0.01s
+OK Phase 2 rotated hierarchy and pivot, sphere dimensions, UVs, material, camera and light
+13:38:24 | INFO: Data are loaded, start creating Blender stuff
+13:38:24 | INFO: Blender create Mesh node cylinder-0
+13:38:24 | INFO: Blender create Mesh node cylinder-1
+13:38:24 | INFO: Blender create Mesh node cylinder-2
+13:38:24 | INFO: Blender create Mesh node box-3
+13:38:24 | INFO: Blender create Mesh node sphere-4
+13:38:24 | INFO: Blender create Mesh node mesh-5
+13:38:24 | INFO: Blender create Mesh node mesh-6
+13:38:24 | INFO: Blender create Mesh node box-7
+13:38:24 | INFO: Blender create Mesh node box-8
+13:38:24 | INFO: Blender create Mesh node box-9
+13:38:24 | INFO: Blender create Mesh node box-10
+13:38:24 | INFO: Blender create Mesh node plane-11
+13:38:24 | INFO: glTF import finished in 0.03s
+OK Orbit indexed shade
+13:38:24 | INFO: Data are loaded, start creating Blender stuff
+13:38:24 | INFO: Blender create Mesh node mesh-0
+13:38:24 | INFO: Blender create Mesh node plane-1
+13:38:24 | INFO: glTF import finished in 0.01s
+OK Chairs, linked data, scale, height and 420 triangles per chair
+13:38:24 | INFO: Data are loaded, start creating Blender stuff
+13:38:24 | INFO: Blender create Mesh node box-0
+13:38:24 | INFO: Blender create Mesh node box-1
+13:38:24 | INFO: Blender create Mesh node box-2
+13:38:24 | INFO: Blender create Mesh node box-3
+13:38:24 | INFO: Blender create Mesh node box-4
+13:38:24 | INFO: Blender create Mesh node box-5
+13:38:24 | INFO: Blender create Mesh node box-6
+13:38:24 | INFO: Blender create Mesh node box-7
+13:38:24 | INFO: Blender create Mesh node box-11
+13:38:24 | INFO: Blender create Mesh node mesh-17
+13:38:24 | INFO: Blender create Mesh node mesh-18
+13:38:24 | INFO: Blender create Mesh node sphere-8
+13:38:24 | INFO: Blender create Mesh node box-12
+13:38:24 | INFO: Blender create Mesh node box-9
+13:38:24 | INFO: Blender create Mesh node mesh-19
+13:38:24 | INFO: Blender create Mesh node mesh-20
+13:38:24 | INFO: Blender create Mesh node box-10
+13:38:24 | INFO: Blender create Mesh node box-13
+13:38:24 | INFO: Blender create Mesh node mesh-14
+13:38:24 | INFO: Blender create Mesh node mesh-15
+13:38:24 | INFO: Blender create Mesh node mesh-16
+13:38:24 | INFO: glTF import finished in 0.12s
+OK Veranda profiles, width, height, triangle counts, UVs and finishes
+13:38:24 | INFO: Data are loaded, start creating Blender stuff
+13:38:24 | INFO: Blender create Mesh node box-0
+13:38:24 | INFO: Blender create Mesh node sphere-1
+13:38:24 | INFO: Blender create Mesh node sphere-2
+13:38:24 | INFO: Blender create Mesh node sphere-3
+13:38:24 | INFO: Blender create Mesh node sphere-4
+13:38:24 | INFO: Blender create Mesh node sphere-5
+13:38:24 | INFO: Blender create Mesh node sphere-6
+13:38:24 | INFO: Blender create Mesh node sphere-7
+13:38:24 | INFO: Blender create Mesh node sphere-8
+13:38:24 | INFO: Blender create Mesh node sphere-9
+13:38:24 | INFO: Blender create Mesh node sphere-10
+13:38:24 | INFO: Blender create Mesh node sphere-11
+13:38:24 | INFO: Blender create Mesh node sphere-12
+13:38:24 | INFO: Blender create Mesh node box-13
+13:38:24 | INFO: Blender create Mesh node box-14
+13:38:24 | INFO: glTF import finished in 0.12s
+PASS independent GLB SurfaceBoard 14 embedded maps, IOR and transmission
+13:38:25 | INFO: Data are loaded, start creating Blender stuff
+13:38:25 | INFO: Blender create Mesh node box-0
+13:38:25 | INFO: Blender create Mesh node box-1
+13:38:25 | INFO: Blender create Mesh node box-2
+13:38:25 | INFO: Blender create Mesh node box-3
+13:38:25 | INFO: Blender create Mesh node box-4
+13:38:25 | INFO: Blender create Mesh node box-5
+13:38:25 | INFO: Blender create Mesh node box-6
+13:38:25 | INFO: Blender create Mesh node box-7
+13:38:25 | INFO: Blender create Mesh node box-11
+13:38:25 | INFO: Blender create Mesh node mesh-17
+13:38:25 | INFO: Blender create Mesh node mesh-18
+13:38:25 | INFO: Blender create Mesh node sphere-8
+13:38:25 | INFO: Blender create Mesh node box-12
+13:38:25 | INFO: Blender create Mesh node box-9
+13:38:25 | INFO: Blender create Mesh node mesh-19
+13:38:25 | INFO: Blender create Mesh node mesh-20
+13:38:25 | INFO: Blender create Mesh node box-10
+13:38:25 | INFO: Blender create Mesh node box-13
+13:38:25 | INFO: Blender create Mesh node mesh-14
+13:38:25 | INFO: Blender create Mesh node mesh-15
+13:38:25 | INFO: Blender create Mesh node mesh-16
+13:38:25 | INFO: glTF import finished in 0.25s
+PASS independent GLB Solstice 12 embedded maps, IOR and transmission
+Blender 4.3.2
+
+Blender quit

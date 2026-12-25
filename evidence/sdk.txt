@@ -1,0 +1,15 @@
+2025-11-25 vela-mcp 0.8.0
+['vela_render', 'vela_job', 'vela_status', 'vela_project', 'vela_inspect', 'vela_edit', 'vela_history', 'vela_preview', 'vela_export']
+vela_status OK
+vela_preview OK
+vela_edit OK
+vela_inspect OK
+vela_history OK
+vela_history OK
+vela_project OK
+vela_export OK
+Inline image/jpeg OK
+Inline image/png OK
+Studio png OK
+Studio blend OK
+Error reporting OK

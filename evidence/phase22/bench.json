@@ -1,0 +1,24 @@
+{
+  "binary": "c238ec5b91bda165f956b2267a5552df86e6ecbd8b381687423d9912876f6b65",
+  "scene": "bb53d6fc2f473a08dba65cf12ab939d4997877e49647e72e54314e0e595bb34e",
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": 9,
+  "runs": [
+    {
+      "seconds": 2.5711947700001474,
+      "sha256": "8ec70c02e58477e6ad28e827623713beaece064f9279f6c4b8114cc81e4a63a1",
+      "report": "CPU 480x288 trace+setup 2.515s total 2.561s run0.png"
+    },
+    {
+      "seconds": 2.0925046479997036,
+      "sha256": "8ec70c02e58477e6ad28e827623713beaece064f9279f6c4b8114cc81e4a63a1",
+      "report": "CPU 480x288 trace+setup 2.025s total 2.078s run1.png"
+    },
+    {
+      "seconds": 2.802467753000201,
+      "sha256": "8ec70c02e58477e6ad28e827623713beaece064f9279f6c4b8114cc81e4a63a1",
+      "report": "CPU 480x288 trace+setup 2.690s total 2.790s run2.png"
+    }
+  ],
+  "max_rss_KiB": 18444
+}

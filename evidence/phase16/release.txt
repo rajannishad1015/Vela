@@ -1,0 +1,52 @@
+# Vela 0.16.0 · Phase 16 results
+
+24 December 2026. This unsigned candidate adds [automatic retopology, quad remeshing, mesh ordering and normal transfer](RETOPO.md). The headless Rust engine retains the nine tools and reads schemas 1–10. Only workspace versions changed in the dependency lock. The graphics worker, Blender and network access are optional for these operations.
+
+## Solis transfer
+
+The original flacon body contains 18,242 vertices and 36,480 triangles. At 768 target faces the result has 744 cage vertices, 1,484 edges and 742 quads. Its GLB contains 1,484 body triangles, a 95.93% reduction. Face charts split the render vertices. With all other parts and a 313,625-byte PNG, the complete GLB changes from 1,082,288 to 681,084 bytes. The editable .vela retains the original surface, recipe and baked image and therefore grows.
+
+Each row measures five warmups followed by 100 synchronous local stdio commits with unique requests. Undo and restoration checks run outside the timer. The source is SolisHigh.vela. Bake alone starts after the low cage was unwrapped. Times include core work and the decoded reply, excluding preview and disk export. All measured requests succeeded.
+
+| Operation | Result | Median ms | p95 ms | Maximum ms |
+|---|---|---:|---:|---:|
+| Optimize high mesh order | 36,480 triangles | 6.12 | 6.23 | 7.11 |
+| Automatic retopology | 742 quads | 31.71 | 40.13 | 139.78 |
+| Quad remesh at 0.16 m | 734 quads | 32.26 | 36.89 | 77.75 |
+| Normal bake | 512 × 512 | 75.49 | 89.05 | 110.89 |
+| Auto, optimize, unwrap and bake | 742 quads and 512 × 512 map | 106.44 | 122.59 | 163.77 |
+
+The core ended the run at 17.18 MiB private resident memory including retained history. Peak for this workflow was not measured. A shuffled 162-triangle grid preserved every oriented face and reduced simulated 16-slot LRU misses from 403 to 164. This simulation cannot establish GPU speedup. See evidence/retopo-Linux.json and evidence/phase16 in the source archive.
+
+## Verification and limitations
+
+Khronos validation reported zero errors and warnings on both GLBs. Blender 4.3.2 imported the tangent-space map as non-color data with identical packed PNG bytes. After merging the low object's UV splits for analysis, both meshes were closed and consistently oriented with Euler characteristic 2. Volumes were 4.10431 and 4.05349 m³. The 1.24% change is a global measurement. The low silhouette is visibly faceted and shading can show chart discontinuities near intense highlights. Fine flutes remain visible. The viewport split overlay can draw over the neck. See [the workflow and limitations](RETOPO.md).
+
+A tilted independent source produced the expected RGBA sample [72, 155, 239, 255]. Tests also covered sampled UV overlap, a distance miss, shared materials, protected geometry, stale edits, rollback, undo, redo, invalid schemas and byte-identical GLB and PNG reopen. An early combined Luma edit exceeded the modifier work budget when reconstructing the source. A separate bounded source replay allowance fixed this while retaining the original modifier limit. The 69,632-triangle vessel now remeshes, bakes, saves and reopens at 3,756, 9,896 and 13,860 quads. Solis also passed at 1024 square. An initial window test selected the neck. Moving the click onto the body verified the split view and texture preview.
+
+## Regression budgets
+
+Linux 6.18.64 x86-64, nine visible CPUs, Python 3.12.16 and locked Rust 1.90 release builds. The offscreen OpenGL worker used Mesa llvmpipe LLVM 19.1.7 on CPU. Driver caches, power and scheduling were uncontrolled. Some regression checks overlapped other jobs. B03 and B08 use 30 launches. B04–B07 use 100 samples. Linux memory is a private resident proxy for the planned Windows measurement.
+
+| Check | Observed | Target |
+|---|---:|---:|
+| B01 Windows x64 core | 2,358,784 bytes | 25 MiB |
+| B01 Linux x64 core | 2,468,992 bytes | 25 MiB |
+| B02 Linux private resident at 30 s | 2.88 MiB | 80 MiB |
+| B03 warm discovery p95 | 10.52 ms | 750 ms |
+| B04 move one of 1,000 p95 | 0.093 ms | 15 ms |
+| B05 create 1,000 linked copies p95 | 2.76 ms | 200 ms |
+| B06 export 100,000 triangles p95 | 6.28 ms | 1,500 ms |
+| B07 Courtyard edit to image p95 | 16.65 ms | 150 ms |
+| B08 viewer launch to first image p95 | 125.39 ms | 3,000 ms |
+| B09 growth after 10,000 extra edits | 5.89 MiB | 10 MiB |
+
+The MinGW-w64 Windows core grew 71 KiB from 0.15.0. The optional viewer grew 23 KiB to 4,227,584 bytes. SDL2.dll is unchanged. All 43 incremental redraw checks matched full frames. In four alternating Courtyard runs, full redraw measured 32.65 ms p95 and incremental redraw 17.58 ms p95 with identical frame hashes. The lighting workload reached 87.32 ms p95. The Luma stroke through a changed preview reached 81.15 ms p95.
+
+For B10 the Blender bridge generated seven editable scenes and passed relocation checks on SurfaceBoard and Solstice. A 960 × 540 Solis product still with 12 samples took 4.68 s with 770,404,352 bytes observed peak worker RSS. A 1280 × 720 TwinBore still took 7.92 s. VRAM and time to first usable crop remain unmeasured.
+
+## Handoff
+
+Ten ordinary Rust tests and five release OpenGL checks passed. Main implementation files are src/modifiers/retopo.rs, src/transfer.rs, src/modifiers.rs, src/scene.rs, src/schema.rs, src/paint.rs, src/editor.rs, src/project.rs and the optional viewer editor including retopo.rs. The source archive includes tests/solis.py, tests/retopo*.py, validator reports and the previous results in evidence/phase15/release.txt. See [packaging](PACKAGING.md) for reproducibility.
+
+Native Windows launch, NTFS behavior, registration, physical GPU quality and performance, and owner visual acceptance remain open. See [acceptance](ACCEPTANCE.md). The next gate is a native Windows run.

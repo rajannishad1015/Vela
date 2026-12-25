@@ -1,0 +1,11 @@
+19:50:08 | INFO: Data are loaded, start creating Blender stuff
+19:50:08 | INFO: Blender create Mesh node mesh-0
+19:50:08 | INFO: Blender create Mesh node mesh-1
+19:50:08 | INFO: Blender create Mesh node mesh-2
+19:50:08 | INFO: Blender create Mesh node mesh-3
+19:50:08 | INFO: Blender create Mesh node plane-4
+19:50:08 | INFO: glTF import finished in 0.01s
+PASS Blender GLB with 6 UV islands [2, 2, 10, 10, 10, 10] triangles, matching embedded PNG, packed 1024 image
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit

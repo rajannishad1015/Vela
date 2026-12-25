@@ -1,0 +1,13 @@
+host Linux-6.18.64-x86_64-with-glibc2.41
+binary 9311d4e0a5d62e2e7e4206abe0c26436dbb8dddcce932c4616fc675420849909
+worker 3734cc122cceac8cad4a42c051a043c81626e1331909de1fe8c91d0f778b691b
+fixture 5158a47a508fc1a8fed309674813ce80dd781e1c6b13f3dc35f7c1e8faad0d66
+lock ba14c03d4bd9b8fee1ac021f67d5997250cc63139391972b790073dcd2295a6b
+failures 0
+method 105 alternating cedar UV edits, first 5 discarded per series. Includes stdio and JPEG decoding from base64. Default shader cache.
+edit_only {'n': 100, 'median_ms': 0.150196, 'p95_ms': 0.181504, 'max_ms': 0.279541}
+first_ms 348.86053
+initial {'camera': 'n583', 'changed_nodes': 685, 'draw_batches': 15, 'elapsed_ms': 347.688389, 'height': 540, 'lighting': {'ao': 1.0, 'gi': 1.0, 'hdr_uploaded': True, 'hdr_width': 256, 'hdri': 'builtin', 'method': 'RGB16F IBL, filtered shadow map, SSAO, screen reflection and one diffuse bounce', 'rotation_deg': -147.0, 'softness': 1.25, 'ssr': 1.0, 'strength': 0.8600000143051147}, 'lights': 4, 'mime': 'image/jpeg', 'objects': 657, 'preset': 'dusk', 'project': 'p1', 'redraw_pixels': 518400, 'renderer': 'llvmpipe (LLVM 19.1.7, 256 bits)', 'revision': 109, 'scene_renders': 1, 'selected': None, 'sent_geometry': 158, 'sent_hdr_bytes': 0, 'sent_maps': 12, 'shadow_updates': 1, 'texture_bytes': 786432, 'texture_count': 12, 'texture_uploads': 12, 'triangles': 82220, 'width': 960, 'worker_ms': 288.474004}
+edit_and_snapshot {'n': 100, 'median_ms': 64.473675, 'p95_ms': 71.357664, 'max_ms': 118.418326}
+warm {'camera': 'n583', 'changed_nodes': 1, 'draw_batches': 15, 'elapsed_ms': 66.917777, 'height': 540, 'lighting': {'ao': 1.0, 'gi': 1.0, 'hdr_uploaded': False, 'hdr_width': 256, 'hdri': 'builtin', 'method': 'RGB16F IBL, filtered shadow map, SSAO, screen reflection and one diffuse bounce', 'rotation_deg': -147.0, 'softness': 1.25, 'ssr': 1.0, 'strength': 0.8600000143051147}, 'lights': 4, 'mime': 'image/jpeg', 'objects': 657, 'preset': 'dusk', 'project': 'p1', 'redraw_pixels': 518400, 'renderer': 'llvmpipe (LLVM 19.1.7, 256 bits)', 'revision': 214, 'scene_renders': 106, 'selected': None, 'sent_geometry': 0, 'sent_hdr_bytes': 0, 'sent_maps': 0, 'shadow_updates': 1, 'texture_bytes': 786432, 'texture_count': 12, 'texture_uploads': 0, 'triangles': 82220, 'width': 960, 'worker_ms': 66.424073}
+peak_KiB_core_then_worker [7868, 141740]

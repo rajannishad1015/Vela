@@ -1,0 +1,50 @@
+{
+  "bytes": 1460356,
+  "elapsed_ms": 923.367512,
+  "job_id": "j1",
+  "project": "p1",
+  "report": {
+    "adapter": "0.17.0",
+    "blender": "4.3.2",
+    "camera": "n12",
+    "conversion_ms": 226.12,
+    "exposure": 0,
+    "lighting": null,
+    "linked_meshes": 8,
+    "losses": [
+      "Armatures use the solved pose. IK constraints stay in the .vela project.",
+      "One-way copy. Vela pivots are baked into local translation and stored as metadata.",
+      "Profile modifiers are baked with recipe metadata. Primitive UVs are rebuilt. Free meshes use smooth shading.",
+      "Light energy and preset materials are approximations. No undo history is transferred."
+    ],
+    "materials": 1,
+    "objects": 11,
+    "output_ms": 14.59,
+    "packed_maps": 0,
+    "preset": "product",
+    "seed": 41
+  },
+  "revision": 4,
+  "settings": {
+    "camera": "n12",
+    "crop": null,
+    "denoise": true,
+    "filename": "Atlas.blend",
+    "format": "blend",
+    "height": 540,
+    "preset": "product",
+    "samples": 12,
+    "timeout_s": 900,
+    "width": 960
+  },
+  "staging_ms": 9.856949,
+  "state": "succeeded",
+  "client_ms": 961.27,
+  "first_process_seen_ms": 43.3479149996856,
+  "peak_worker_rss_bytes": 255315968,
+  "backend": "Cycles CPU",
+  "vram": null,
+  "source": "Atlas.vela",
+  "source_sha256": "f1bd0f17b13f9c0446f950d7451f09912aa687d35174d47b7aa5d2ee93750c94",
+  "binary_sha256": "9e5adeba2ac11ed06a38e89f67b6b351ddfb92f9cb8a3732617824fd2507e94c"
+}

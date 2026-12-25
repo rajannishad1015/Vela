@@ -1,0 +1,47 @@
+# Vela 0.9.0 · Phase 9 release evidence
+
+Built from the supplied Vela 0.8 Rust tree on 24 December 2026. This is an unsigned Windows x64 cross-build and Linux preview. Native Windows installation, physical GPU acceptance, direct Windows benchmarks and owner visual review remain open. Wine initialization aborted on this host, including with the unmodified 0.8 binary. No Windows runtime claim is made.
+
+## Resource comparison
+
+Linux x86-64 6.18.64, nine visible CPUs, Python 3.12.16, Rust 1.90.0, locked optimized builds. MinGW-w64 x64 produced the Windows binaries. The bundled SDL2 2.32.10 DLL matches the supplied Windows distribution. Cargo.lock changed only in the two workspace package versions. Power management, scheduler and caches were uncontrolled. The supplied 0.8 Linux binary was retested here. Parenthesized timing budgets are p95 goals.
+
+| Workload | 0.8 control | 0.9 | Budget |
+|---|---:|---:|---:|
+| Windows core | 1,587,712 B | 1,863,168 B | 25 MiB |
+| Linux core | 1,667,760 B | 1,955,616 B | 25 MiB |
+| Private resident at 30 s | 2.50 MiB | 2.57 MiB | 80 MiB |
+| Launch through discovery | 20.08 ms | 41.57 ms | 750 ms |
+| Move one of 1,000 | 0.288 ms | 0.893 ms | 15 ms |
+| Create 1,000 links | 21.93 ms | 9.07 ms | 200 ms |
+| 100,000-triangle GLB | 26.35 ms | 22.53 ms | 1,500 ms |
+| 10,000 further edits after history fills | 5.94 MiB | 5.93 MiB | 10 MiB |
+
+B01 includes the required application executable. The optional Windows viewer adds 3,609,600 bytes and SDL2 adds 1,785,344. The engine has no Node.js or Blender runtime dependency. The Linux private-resident measurement is a proxy for Windows. B03 uses 30 fresh launches. B04–06 use five warmups and 100 samples. B03 and B04 tails regressed in this run. The move medians were 0.114 and 0.107 ms respectively. Do not extrapolate a speedup from changing tail values. The first run of the Cycles sample overlapped part of the idle period. There was no render job inside the measured server.
+
+## Native modifiers
+
+MCP stdio from local Python through decoded commit, five warmups and 100 edits per workload, no preview or Studio worker. Each edit replaces one operation, evaluates the affected resource and advances history. These are small geometric studies, not whole-villa timings.
+
+| Edit | p95 |
+|---|---:|
+| Change a single box bevel | 0.262 ms |
+| Change a cutter in the beveled two-bore stack with cleanup | 8.101 ms |
+| Change the bevel before three Catmull–Clark levels, 3,072 triangles | 2.609 ms |
+
+## Viewport and Studio
+
+Linux SDL offscreen with Mesa llvmpipe LLVM 19.1.7. B07 measures a real 960 × 540 encoded Courtyard image through MCP and base64 decoding after an edit. Median 63.50 ms, p95 166.36 ms, above the 150 ms goal. B08 first worker image was 799.06 ms p95 across 30 launches, within 3 seconds. These timings are separate from orbit redraw, which measured 31.30 ms median and 73.74 ms p95 in the orbit and picking integration test.
+
+The four-thread software comparison returned 158.65 ms for 0.8 and 172.57 ms for 0.9 at p95. Both exceeded the budget. A second pair with two software threads in reverse version order gave 135.25 ms for 0.8 and 289.22 ms for 0.9. Reducing the thread count did not resolve the slowdown. Hardware acceleration was unavailable. No frame rate is inferred. The larger Solstice textured scene reached 363.49 ms p95 with standard settings and 312.10 ms with all lighting controls active. Unchanged maps and shadow data were reused. Timings are sensitive to scheduling and scene choice.
+
+Blender 4.3.2 opened all three Studio jobs. Two legacy projects were moved before reopening and checked for packed maps, environment and camera data. The additional Twin Bore daylight still at 1440 × 810, 16 samples, took 30.79 seconds including the optional worker, peak observed child RSS 1.26 GiB. The fixed product lights intersected the oversized test part visually, so the published still uses the daylight preset with a packed sky. This is a B10 sample, with no separate first-crop or VRAM measurement.
+
+## Checks and boundaries
+
+- Six Rust unit tests, including analytic volumes for through-cuts and rotated solids, Catmull–Clark coordinates and an optimization fixture. The separate offscreen orbit and picking test passed.
+- MCP tests covered all three Boolean modes, malformed saves, linked edits, isolation, stale references, rollback, dry run, history, explicit UV guards, checkpoints and deterministic GLB after restart. One changed geometry was sent for linked edits. Undo restored the previous image bytes.
+- Khronos validator 2.0.0-dev.3.10 reported zero errors and warnings for TwinBore.glb. Blender verified its 1,160-triangle chassis, material, UVs, dimensions, two through-bores and closed edges after welding shading seams. Measured volume 7.941375115 versus analytic 7.941375218 cubic metres.
+- Consult [modifier limitations](MODIFIERS.md) and the [acceptance matrix](ACCEPTANCE.md) before deployment. This release adds an MCP workflow. Interactive vertex handles, a full CAD Boolean solver, preserving arbitrary corner UVs through topology changes and native Windows sign-off remain outside the verified feature set.
+
+The source package contains raw timing series in evidence, phase-specific checks and the repeated 0.8 control under evidence/phase9, and older results under docs/phase8. Earlier captures and older logs retain their original provenance. Only the data identified here or marked for 0.9 describe the new build.

@@ -1,0 +1,4 @@
+PASS path, image limits, malformed textures, surface ranges, UV requirements, batch limit and dry run
+PASS schema, rollback, map effect, UV offsets, pixel-identical undo, cache reuse and eviction
+PASS packed textures after source removal, identical preview and GLB across restarts
+PASS 14 maps and distinct glass IOR and transmission renders with zero map uploads

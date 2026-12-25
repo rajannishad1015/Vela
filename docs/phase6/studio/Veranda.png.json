@@ -1,0 +1,47 @@
+{
+  "bytes": 1568025,
+  "elapsed_ms": 42919.580223,
+  "job_id": "j1",
+  "project": "p1",
+  "report": {
+    "adapter": "0.6.0",
+    "blender": "4.3.2",
+    "camera": "n583",
+    "conversion_ms": 511.86,
+    "exposure": 0,
+    "linked_meshes": 158,
+    "losses": [
+      "One-way copy. Vela pivots are baked into local translation and stored as metadata.",
+      "Profile modifiers are baked with recipe metadata. Primitive UVs are rebuilt. Free meshes use smooth shading.",
+      "Light energy and preset materials are approximations. No undo history is transferred."
+    ],
+    "materials": 18,
+    "objects": 667,
+    "output_ms": 41762.87,
+    "preset": "blue_hour",
+    "seed": 41
+  },
+  "revision": 3,
+  "settings": {
+    "camera": "n583",
+    "crop": null,
+    "denoise": true,
+    "filename": "Veranda.png",
+    "format": "png",
+    "height": 840,
+    "preset": "blue_hour",
+    "samples": 12,
+    "timeout_s": 900,
+    "width": 1600
+  },
+  "staging_ms": 3.742857,
+  "state": "succeeded",
+  "client_ms": 42927.06,
+  "first_process_seen_ms": 46.31890900009239,
+  "peak_worker_rss_bytes": 1612038144,
+  "backend": "Cycles CPU",
+  "vram": null,
+  "source": "Veranda.vela",
+  "source_sha256": "6698928a51898e23849df50f94bc651a0405bbb98648deecf62b3227be5a3069",
+  "binary_sha256": "fcaaae0cd0accc7187f2d7254fccdf0c000105a3de5b2bf18b2926eb350afe42"
+}

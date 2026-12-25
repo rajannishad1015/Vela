@@ -1,0 +1,67 @@
+{
+  "bytes": 197225,
+  "elapsed_ms": 10433.213827,
+  "job_id": "j1",
+  "project": "p1",
+  "report": {
+    "adapter": "0.8.0",
+    "blender": "4.3.2",
+    "camera": "n583",
+    "conversion_ms": 255.22,
+    "exposure": 0,
+    "lighting": {
+      "bounces": 4,
+      "hdri": "builtin",
+      "rotation_deg": -147.0,
+      "softness": 1.25,
+      "strength": 0.86
+    },
+    "linked_meshes": 158,
+    "losses": [
+      "One-way copy. Vela pivots are baked into local translation and stored as metadata.",
+      "Profile modifiers are baked with recipe metadata. Primitive UVs are rebuilt. Free meshes use smooth shading.",
+      "Light energy and preset materials are approximations. No undo history is transferred."
+    ],
+    "materials": 18,
+    "objects": 667,
+    "output_ms": 9518.04,
+    "packed_maps": 12,
+    "preset": "blue_hour",
+    "seed": 41
+  },
+  "revision": 4,
+  "settings": {
+    "camera": "n583",
+    "crop": [
+      1310,
+      262,
+      496,
+      336
+    ],
+    "denoise": true,
+    "filename": "Glass.png",
+    "format": "png",
+    "height": 1260,
+    "lighting": {
+      "bounces": 4,
+      "hdri": "builtin",
+      "rotation_deg": -147.0,
+      "softness": 1.25,
+      "strength": 0.86
+    },
+    "preset": "blue_hour",
+    "samples": 16,
+    "timeout_s": 900,
+    "width": 2400
+  },
+  "staging_ms": 10.487959,
+  "state": "succeeded",
+  "client_ms": 10439.58,
+  "first_process_seen_ms": 42.86072500008231,
+  "peak_worker_rss_bytes": 746684416,
+  "backend": "Cycles CPU",
+  "vram": null,
+  "source": "Solstice.vela",
+  "source_sha256": "5158a47a508fc1a8fed309674813ce80dd781e1c6b13f3dc35f7c1e8faad0d66",
+  "binary_sha256": "a3894e2ba9b98682a6473f5ca8a168a33ad3a969c2fda555a3d79616d7c11e0d"
+}

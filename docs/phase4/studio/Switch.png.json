@@ -1,0 +1,47 @@
+{
+  "bytes": 722095,
+  "elapsed_ms": 13054.769794,
+  "job_id": "j1",
+  "project": "p1",
+  "report": {
+    "adapter": "0.4.0",
+    "blender": "4.3.2",
+    "camera": "n44",
+    "conversion_ms": 489.67,
+    "exposure": 0,
+    "linked_meshes": 46,
+    "losses": [
+      "One-way copy. Vela pivots are baked into local translation and stored as metadata.",
+      "Procedural primitive topology and UVs are rebuilt. Free meshes use smooth shading.",
+      "Light energy and preset materials are approximations. No undo history is transferred."
+    ],
+    "materials": 8,
+    "objects": 57,
+    "output_ms": 11372.8,
+    "preset": "product",
+    "seed": 41
+  },
+  "revision": 3,
+  "settings": {
+    "camera": "n44",
+    "crop": null,
+    "denoise": true,
+    "filename": "Switch.png",
+    "format": "png",
+    "height": 700,
+    "preset": "product",
+    "samples": 12,
+    "timeout_s": 900,
+    "width": 1000
+  },
+  "staging_ms": 4.586288,
+  "state": "succeeded",
+  "client_ms": 13086.9,
+  "first_process_seen_ms": 46.17610099990088,
+  "peak_worker_rss_bytes": 931221504,
+  "backend": "Cycles CPU",
+  "vram": null,
+  "source": "Aster.vela",
+  "source_sha256": "e027c02c7ecfbda2aa04f1282c404f97ad73b6a17adde3591439fbf4dc73b64a",
+  "binary_sha256": "ce808f1c30306438afb1c45cd18f34e37498225de5483aef97157c232ca0dccf"
+}

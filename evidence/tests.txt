@@ -1,0 +1,7 @@
+OK handshake, discovery, status
+OK malformed and oversize input recovery
+OK dry run, local references, exactly-once replay, stale revision and changed payload
+OK 1024-operation rollback, batch and argument limits
+OK selected instance 30 cm edit, pagination, undo and redo
+OK exclusive GLB export, path restrictions, hierarchy and shared mesh
+OK 1000 unique linked placements share one geometry

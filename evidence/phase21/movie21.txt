@@ -1,0 +1,5 @@
+{'cloth_points': 399, 'contacts': 18, 'frame': 30, 'particles': 138, 'rigid': 17}
+{'cloth_points': 399, 'contacts': 16, 'frame': 60, 'particles': 281, 'rigid': 17}
+{'cloth_points': 399, 'contacts': 28, 'frame': 90, 'particles': 333, 'rigid': 17}
+{'cloth_points': 399, 'contacts': 33, 'frame': 120, 'particles': 333, 'rigid': 17}
+{'cloth_points': 399, 'contacts': 36, 'frame': 150, 'particles': 333, 'rigid': 17}

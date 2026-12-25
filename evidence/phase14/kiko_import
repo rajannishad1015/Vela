@@ -1,0 +1,18 @@
+19:52:22 | INFO: Data are loaded, start creating Blender stuff
+19:52:22 | INFO: Blender create Mesh node mesh-0
+19:52:22 | INFO: Blender create Mesh node sphere-1
+19:52:22 | INFO: Blender create Mesh node sphere-2
+19:52:22 | INFO: Blender create Mesh node sphere-3
+19:52:22 | INFO: Blender create Mesh node sphere-4
+19:52:22 | INFO: Blender create Mesh node sphere-5
+19:52:22 | INFO: Blender create Mesh node sphere-6
+19:52:22 | INFO: Blender create Mesh node cylinder-7
+19:52:22 | INFO: Blender create Mesh node cylinder-8
+19:52:22 | INFO: Blender create Mesh node cylinder-9
+19:52:22 | INFO: Blender create Mesh node plane-10
+19:52:22 | INFO: Blender create Mesh node box-11
+19:52:22 | INFO: glTF import finished in 0.04s
+PASS Kiko closed sculpture, consistent winding, positive volume 4.271781761246202 3498 6992
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit

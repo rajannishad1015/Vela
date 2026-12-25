@@ -1,0 +1,9 @@
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running unittests src/main.rs (target/release/deps/vela_view-d4764cd6a5c8ed7f)
+
+running 1 test
+Six live frames including GL finish in ms [34.39682, 35.061341000000006, 49.270738, 34.527075999999994, 35.710547000000005, 31.771995999999998]
+test editor::tests::sculpt_viewport ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.48s
+

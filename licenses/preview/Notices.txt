@@ -1,0 +1,61 @@
+Dependency notices. Apache-2.0 terms in ../Apache-2.0.txt apply to dual-licensed packages where MIT notices are absent. Includes font licenses.
+
+ab_glyph-0.2.33  Apache-2.0  Alex Butler <alexheretic@gmail.com>
+ab_glyph_rasterizer-0.1.10  Apache-2.0  Alex Butler <alexheretic@gmail.com>
+adler2-2.0.1  0BSD OR MIT OR Apache-2.0  Jonas Schievink <jonasschievink@gmail.com>, oyvindln <oyvindln@users.noreply.github.com>
+ahash-0.8.17  MIT OR Apache-2.0  Tom Kaitchuck <Tom.Kaitchuck@gmail.com>
+autocfg-1.5.2  Apache-2.0 OR MIT  Josh Stone <cuviper@gmail.com>
+base64-0.22.1  MIT OR Apache-2.0  Marshall Pierce <marshall@mpierce.org>
+bitflags-1.3.2  MIT/Apache-2.0  The Rust Project Developers
+bitflags-2.13.2  MIT OR Apache-2.0  The Rust Project Developers
+bytemuck-1.25.2  Zlib OR Apache-2.0 OR MIT  Lokathor <zefria@gmail.com>
+bytemuck_derive-1.12.1  Zlib OR Apache-2.0 OR MIT  Lokathor <zefria@gmail.com>
+cfg-if-1.0.5  MIT OR Apache-2.0  Alex Crichton <alex@alexcrichton.com>
+crc32fast-1.5.6  MIT OR Apache-2.0  Sam Rijs <srijs@airpost.net>, Alex Crichton <alex@alexcrichton.com>
+ecolor-0.31.1  MIT OR Apache-2.0  Emil Ernerfeldt <emil.ernerfeldt@gmail.com>, Andreas Reich <reichandreas@gmx.de>
+egui-0.31.1  MIT OR Apache-2.0  Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
+egui_glow-0.31.1  MIT OR Apache-2.0  Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
+emath-0.31.1  MIT OR Apache-2.0  Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
+epaint-0.31.1  MIT OR Apache-2.0  Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
+epaint_default_fonts-0.31.1  (MIT OR Apache-2.0) AND OFL-1.1 AND Ubuntu-font-1.0  Emil Ernerfeldt <emil.ernerfeldt@gmail.com>
+fdeflate-0.3.7  MIT OR Apache-2.0  The image-rs Developers
+flate2-1.1.11  MIT OR Apache-2.0  Alex Crichton <alex@alexcrichton.com>, Josh Triplett <josh@joshtriplett.org>
+glam-0.30.9  MIT OR Apache-2.0  Cameron Hart <cameron.hart@gmail.com>
+glow-0.16.0  MIT OR Apache-2.0 OR Zlib  Joshua Groves <josh@joshgroves.com>, Dzmitry Malyshau <kvarkus@gmail.com>
+itoa-1.0.19  MIT OR Apache-2.0  David Tolnay <dtolnay@gmail.com>
+jpeg-encoder-0.6.1  (MIT OR Apache-2.0) AND IJG  Volker Ströbel <volkerstroebel@mysurdity.de>
+lazy_static-1.5.1  MIT OR Apache-2.0  Marvin Löbel <loebel.marvin@gmail.com>
+libc-0.2.192  MIT OR Apache-2.0  
+lock_api-0.4.14  MIT OR Apache-2.0  Amanieu d'Antras <amanieu@gmail.com>
+log-0.4.35  MIT OR Apache-2.0  The Rust Project Developers
+memchr-2.8.4  Unlicense OR MIT  Andrew Gallant <jamslam@gmail.com>, bluss
+memoffset-0.9.1  MIT  Gilad Naaman <gilad.naaman@gmail.com>
+miniz_oxide-0.8.9  MIT OR Zlib OR Apache-2.0  Frommi <daniil.liferenko@gmail.com>, oyvindln <oyvindln@users.noreply.github.com>, Rich Geldreich richgel99@gmail.com
+miniz_oxide-0.9.1  MIT OR Zlib OR Apache-2.0  Frommi <daniil.liferenko@gmail.com>, oyvindln <oyvindln@users.noreply.github.com>, Rich Geldreich richgel99@gmail.com
+nohash-hasher-0.2.0  Apache-2.0 OR MIT  Parity Technologies <admin@parity.io>
+once_cell-1.21.4  MIT OR Apache-2.0  Aleksey Kladov <aleksey.kladov@gmail.com>
+owned_ttf_parser-0.25.3  Apache-2.0  Alex Butler <alexheretic@gmail.com>
+parking_lot-0.12.5  MIT OR Apache-2.0  Amanieu d'Antras <amanieu@gmail.com>
+parking_lot_core-0.9.12  MIT OR Apache-2.0  Amanieu d'Antras <amanieu@gmail.com>
+png-0.17.16  MIT OR Apache-2.0  The image-rs Developers
+proc-macro2-1.0.107  MIT OR Apache-2.0  David Tolnay <dtolnay@gmail.com>, Alex Crichton <alex@alexcrichton.com>
+profiling-1.0.18  MIT OR Apache-2.0  Philip Degarmo <aclysma@gmail.com>
+quote-1.0.47  MIT OR Apache-2.0  David Tolnay <dtolnay@gmail.com>
+scopeguard-1.2.0  MIT OR Apache-2.0  bluss
+sdl2-0.38.1  MIT  Tony Aldridge <tony@angry-lawyer.com>, Cobrand <cobrandw@gmail.com>
+sdl2-sys-0.38.1  MIT AND Zlib  Tony Aldridge <tony@angry-lawyer.com>, Cobrand <cobrandw@gmail.com>
+serde-1.0.230  MIT OR Apache-2.0  Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com>
+serde_core-1.0.230  MIT OR Apache-2.0  Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com>
+serde_derive-1.0.230  MIT OR Apache-2.0  Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com>
+serde_json-1.0.157  MIT OR Apache-2.0  
+simd-adler32-0.3.10  MIT  Marvin Countryman <me@maar.vin>
+smallvec-1.16.7  MIT OR Apache-2.0  The Servo Project Developers
+syn-3.0.10  MIT OR Apache-2.0  David Tolnay <dtolnay@gmail.com>
+ttf-parser-0.25.1  MIT OR Apache-2.0  Caleb Maclennan <caleb@alerque.com>, Laurenz Stampfl <laurenz.stampfl@gmail.com>, Yevhenii Reizner <razrfalcon@gmail.com>, خالد حسني (Khaled Hosny) <khaled@aliftype.com>
+unicode-ident-1.0.27  (MIT OR Apache-2.0) AND Unicode-3.0  David Tolnay <dtolnay@gmail.com>
+version-compare-0.1.1  MIT  Tim Visee <3a4fb3964f@sinenomine.email>
+version_check-0.9.5  MIT/Apache-2.0  Sergio Benitez <sb@sergio.bz>
+windows-link-0.2.1  MIT OR Apache-2.0  
+zerocopy-0.8.66  BSD-2-Clause OR Apache-2.0 OR MIT  
+zlib-rs-0.6.10  Zlib  
+zmij-1.0.23  MIT  David Tolnay <dtolnay@gmail.com>

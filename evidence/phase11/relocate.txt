@@ -1,0 +1,18 @@
+PASS SurfaceBoard 52 source objects, 37 linked mesh resources, camera Material board lights 3
+PASS packed maps 14 and Principled shader inputs
+PASS packed Radiance environment, mapping and diffuse bounces {'bounces': 3, 'hdri': 'builtin', 'rotation_deg': 25.0, 'softness': 1.3, 'strength': 1.0}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/tmp/Vela relocated 5y63r3fo/Moved scene.blend"
+
+Blender quit
+PASS Solstice 667 source objects, 158 linked mesh resources, camera Pool terrace lights 6
+PASS profile 682 448 triangles, face normals, UV and metadata
+PASS profile 683 64 triangles, face normals, UV and metadata
+PASS profile 684 64 triangles, face normals, UV and metadata
+PASS profile 685 140 triangles, face normals, UV and metadata
+PASS packed maps 12 and Principled shader inputs
+PASS packed Radiance environment, mapping and diffuse bounces {'bounces': 4, 'hdri': 'builtin', 'rotation_deg': -147.0, 'softness': 1.25, 'strength': 0.86}
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/tmp/Vela relocated fomxohk4/Moved scene.blend"
+
+Blender quit

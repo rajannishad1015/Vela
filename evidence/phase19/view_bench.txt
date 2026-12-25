@@ -1,0 +1,15 @@
+host Linux-6.18.64-x86_64-with-glibc2.41
+python 3.12.16
+binary 7f31255dd9c1b75179eb7ff5e8846c70f8f4e1239aa8bb1b2885780632889032
+worker 525cf8ec34d25455ebb45fcd4d7d9a6c06eb14fbb1f01cd86517e42f19663463
+fixture 32a93e8919c31138203f12cf03e1d8a8246353569d31a5d24b7abdc9fddd0593
+lock 8b88fd3b0d0d37953c595b3be9ad3a969d9da312bc6ef2b034fbd200a89dd6b5
+power unknown
+shader_cache default driver cache, not cleared or verified. First invocation reported separately.
+texture_bytes 0
+failures 0
+first_ms 350.846012
+B08 {'n': 30, 'median_ms': 160.1110975, 'p95_ms': 291.1638, 'max_ms': 325.816006}
+scene {'camera': 'n583', 'changed_nodes': 584, 'draw_batches': 3, 'elapsed_ms': 185.30907499999998, 'height': 540, 'lights': 4, 'mime': 'image/jpeg', 'objects': 562, 'preset': 'studio', 'project': 'p1', 'redraw_pixels': 518400, 'renderer': 'llvmpipe (LLVM 19.1.7, 256 bits)', 'revision': 1, 'scene_renders': 1, 'selected': None, 'sent_geometry': 73, 'sent_hdr_bytes': 0, 'sent_maps': 0, 'shadow_updates': 1, 'texture_bytes': 0, 'texture_count': 0, 'texture_uploads': 0, 'triangles': 9320, 'width': 960, 'worker_ms': 83.32123600000001}
+B07 {'n': 100, 'median_ms': 24.8959145, 'p95_ms': 34.861488, 'max_ms': 203.815455}
+peak_KiB_core_then_worker [5908, 89556]

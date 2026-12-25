@@ -1,0 +1,41 @@
+# Vela 0.19.0 · Phase 19 results
+
+25 December 2026. The [animation guide](ANIMATION.md) covers the Dope Sheet, Bézier controls, layer composition, mixed rates and GLB baking. There are nine MCP tools. Compared with 0.18 the only Cargo.lock changes are the two Vela package versions.
+
+## Relay · two objects and one armature
+
+The Relay fixture uses the five-bone Atlas arm plus two animated boxes with separate 24 and 30 fps clips. Each box has an editable Bézier position track, rotation and an additive drift layer at half weight. The combined GLB contains 19 channels and takes 380,992 bytes. Sampling reuses the rest geometry. The GLB writer evaluates joint transforms directly and stores one mesh per resource. The viewer retains static geometry batches and regenerates deformed meshes on a changed sample.
+
+| Local stdio workload | Median ms | p95 ms | Maximum ms |
+|---|---:|---:|---:|
+| Relay · commit three nodes in one edit | 0.248 | 0.521 | 4.166 |
+| Relay · export the animated GLB to disk | 1.172 | 1.484 | 3.223 |
+| Reach · commit the arm only | 0.118 | 0.436 | 5.247 |
+| Reach · commit through changed 960 × 540 JPEG receipt | 48.851 | 104.847 | 271.676 |
+
+Five warmups precede 100 samples per series. Timings include local Python serialization and response decoding. Undo and removing output files are outside the timed section. Reach uses Mesa llvmpipe software OpenGL. These measurements describe specific Linux x64 workloads. They cannot predict interactive GPU frame rate. See tests/ensemble_bench.py and tests/animation_bench.py plus the raw evidence JSON files.
+
+## Regression measurements
+
+| Check | Observed |
+|---|---:|
+| B01 Windows x64 core | 2,654,720 bytes |
+| Optional Windows viewer | 4,504,576 bytes plus SDL2 |
+| B02 Linux empty core private resident at 30 s | 3,469,312 bytes |
+| B03 discovery p95 | 13.19 ms |
+| B04 move one of 1,000 p95 | 0.132 ms |
+| B05 1,000 linked copies p95 | 8.70 ms |
+| B06 GLB export of 100,000 triangles p95 | 19.38 ms |
+| B07 Courtyard edit through image p95 | 34.86 ms |
+| B08 first preview p95 | 291.16 ms |
+| B09 growth over 10,000 more edits | 6,164,480 bytes |
+| B10 Atlas Cycles CPU, 960 × 540, 12 samples | 10.47 s |
+
+B03 and B08 used 30 launches. B04–B07 used 100 measured samples. Some builds, imports and tests overlapped. Driver cache state was uncontrolled. Solstice with the lighting options enabled reached 198.71 ms p95 in the concurrent pass and 182.61 ms in a repeat. Both reports are retained.
+
+## Verification
+
+- Eleven ordinary Rust tests and six separate release OpenGL tests passed on Linux. The viewport test exercises animation entry, playback, arrow stepping, insert, delete, graph dragging, a Dope Sheet drag on another object, row switching and transient geometry isolation.
+- The Relay test checks weighted override, additive and muted layers, invalid dependencies, atomic rollback, schema 13 replay, downgrade rejection, static opt-out, selected export, STEP output and rejection above the bake budget. The earlier Reach test covers schema 12, camera transforms and rig guards.
+- Khronos validation found zero errors and zero warnings in Relay. Blender 4.3.2 reimport checks compare both boxes against known positions and verify forearm movement and return. Tests use frame 0 for GLB time zero. The demo video uses 120 numbered Vela viewport snapshots at 24 fps.
+- Main changes are in src/animation.rs, src/glb/motion.rs, scene, schema, project, editor, the viewer renderer and editor/timeline.rs. The Windows x64 executables are unsigned cross-builds with PE format checks. Native Windows launch, physical GPU behavior and frame pacing remain unverified.

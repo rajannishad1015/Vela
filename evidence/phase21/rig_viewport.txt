@@ -1,0 +1,11 @@
+    Blocking waiting for file lock on build directory
+   Compiling vela-mcp v0.21.0 (<source>)
+   Compiling vela-view v0.21.0 (<source>/modules/preview)
+    Finished `release` profile [optimized] target(s) in 2m 23s
+     Running unittests src/main.rs (target/release/deps/vela_view-1f7016cf44cfb4fc)
+
+running 1 test
+test editor::tests::rig_viewport ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 9.08s
+

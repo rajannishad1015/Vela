@@ -1,0 +1,11 @@
+{
+  "bytes": 516228,
+  "filename": "Aster.glb",
+  "format": "glb",
+  "losses": [
+    "Pivot baked into local translation. Procedural parameters, unbound materials and undo history are not editable in GLB. Use .vela to retain authoring data."
+  ],
+  "nodes": 57,
+  "revision": 3,
+  "triangles": 24478
+}

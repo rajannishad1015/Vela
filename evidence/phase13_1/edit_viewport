@@ -1,0 +1,71 @@
+   Compiling cfg-if v1.0.5
+   Compiling simd-adler32 v0.3.10
+   Compiling libc v0.2.192
+   Compiling bytemuck v1.25.2
+   Compiling smallvec v1.16.7
+   Compiling ttf-parser v0.25.1
+   Compiling scopeguard v1.2.0
+   Compiling adler2 v2.0.1
+   Compiling lock_api v0.4.14
+   Compiling emath v0.31.1
+   Compiling serde_core v1.0.230
+   Compiling zerocopy v0.8.66
+   Compiling once_cell v1.21.4
+   Compiling ab_glyph_rasterizer v0.1.10
+   Compiling ecolor v0.31.1
+   Compiling parking_lot_core v0.9.12
+   Compiling crc32fast v1.5.6
+   Compiling parking_lot v0.12.5
+   Compiling miniz_oxide v0.9.1
+   Compiling epaint_default_fonts v0.31.1
+   Compiling profiling v1.0.18
+   Compiling bitflags v1.3.2
+   Compiling nohash-hasher v0.2.0
+   Compiling flate2 v1.1.11
+   Compiling zmij v1.0.23
+   Compiling owned_ttf_parser v0.25.3
+   Compiling miniz_oxide v0.8.9
+   Compiling ab_glyph v0.2.33
+   Compiling fdeflate v0.3.7
+   Compiling itoa v1.0.19
+   Compiling bitflags v2.13.2
+   Compiling memchr v2.8.4
+   Compiling serde v1.0.230
+   Compiling png v0.17.16
+   Compiling serde_json v1.0.157
+   Compiling glam v0.30.9
+   Compiling memoffset v0.9.1
+   Compiling sdl2-sys v0.38.1
+   Compiling ahash v0.8.17
+   Compiling glow v0.16.0
+   Compiling epaint v0.31.1
+   Compiling log v0.4.35
+   Compiling base64 v0.22.1
+   Compiling lazy_static v1.5.1
+   Compiling sdl2 v0.38.1
+   Compiling egui v0.31.1
+   Compiling jpeg-encoder v0.6.1
+   Compiling egui_glow v0.31.1
+   Compiling vela-mcp v0.13.1 (<source>)
+   Compiling vela-view v0.13.1 (<source>/modules/preview)
+    Finished `release` profile [optimized] target(s) in 37.09s
+     Running unittests src/main.rs (target/release/deps/vela_view-5e34a476c0be30aa)
+
+running 1 test
+Loop {"cuts":3,"edge":[4,5],"epoch":0,"factor":0.5318164229393005,"id":4,"revision":1,"ui":"loop_cut"}
+Knife {"epoch":0,"face":6,"factors":[0.0,0.4656676948070526],"from":[4,5],"id":4,"revision":1,"to":[5,9],"ui":"knife"}
+Snap {"axis":"z","delta":[0.0,0.0,0.21500003337860107],"epoch":0,"id":4,"revision":1,"step_m":0.1,"ui":"snap","vertices":[20,21,22,23]}
+Drag {"delta":[0.0,0.0,0.11239754408597946],"epoch":0,"id":4,"revision":1,"ui":"move","vertices":[22]}
+Drag {"delta":[0.0,0.0,0.11495746672153473],"epoch":0,"id":4,"revision":1,"ui":"move","vertices":[22,23]}
+Drag {"delta":[0.0,0.0,0.11233773082494736],"epoch":0,"id":4,"revision":1,"ui":"move","vertices":[20,21,22,23]}
+Adapter llvmpipe (LLVM 19.1.7, 256 bits)
+Forced redraw raw ms [10.568012, 11.532888999999999, 10.938708, 11.025678000000001, 11.261732, 10.798307, 9.992347, 10.413238999999999, 8.901299999999999, 8.50764, 8.566628, 8.780829, 8.988641000000001, 9.241521, 11.023385, 17.506807, 9.615743, 9.787239999999999, 15.819003000000002, 12.150677, 10.614491000000001, 10.918763, 12.615585000000001, 10.781993, 10.828422000000002, 10.763535, 9.380169, 9.611445999999999, 9.519036999999999, 9.591826, 9.774621000000002, 9.694009999999999, 12.56528, 10.823686, 9.493239, 9.04793, 9.432447, 9.406859, 9.522373, 10.383615, 9.798345999999999, 9.523143, 9.612468000000002, 9.477976, 9.918977, 9.278206, 12.180702, 9.419048, 9.350845, 9.543163999999999, 10.043275000000001, 9.685537, 9.587850999999999, 9.64047, 9.178495999999999, 9.657375, 9.508761, 10.230815000000002, 12.970177, 11.094501999999999, 11.048492999999999, 10.836815, 10.025167, 9.520850000000001, 9.151326, 10.203211, 10.82843, 10.784113, 9.888694, 9.682513, 10.261535, 9.64705, 9.647711, 9.341409, 9.362942, 9.152355, 9.047726, 8.571788999999999, 9.186845, 9.691915, 9.509832, 10.051378, 9.275519, 10.261023, 10.226712000000001, 10.389627, 9.412214, 9.543533, 11.524977, 11.538697, 10.56376, 10.071067, 9.705936999999999, 10.034201, 10.239491, 10.194994000000001, 10.487224, 13.836117, 13.908878, 19.723344]
+Forced redraw median 9.844, p95 12.970 ms
+Stroke {"clip_islands":true,"color":"#FFB437","epoch":0,"erase":false,"hardness":0.8500000238418579,"id":4,"opacity":1.0,"paths":[[[0.3257366120815277,0.03642367571592331],[0.3371986746788025,0.03449128940701485]]],"radius_px":10.0,"revision":6,"ui":"paint"}
+Stroke {"clip_islands":false,"color":"#FFB437","epoch":0,"erase":false,"hardness":0.8500000238418579,"id":4,"opacity":1.0,"paths":[[[0.4995744526386261,0.4987912178039551],[0.5213320851325989,0.48912113904953003]]],"radius_px":10.0,"revision":6,"ui":"paint"}
+Raw ms [7.023262, 4.666925, 4.759454, 4.641266, 5.0976420000000005, 4.43053, 4.645673, 4.538302, 4.659873999999999, 4.0401739999999995, 4.07057, 4.184381, 4.2942350000000005, 4.188998, 11.403514999999999, 5.223669999999999, 4.428647, 4.735628, 4.782108, 7.344202999999999, 8.814580000000001, 4.545302, 4.625883, 5.1800049999999995, 6.122329000000001, 5.328658, 5.446355, 4.609268, 4.888107, 4.409228000000001, 4.771542, 5.011432, 5.546374, 4.536239, 4.755247, 4.802288, 4.911441, 4.769799, 4.763239, 4.763289, 4.881727, 4.677810999999999, 4.812753000000001, 4.663845, 4.972324, 4.554435, 4.793785, 4.566344, 4.735728, 4.491401, 4.709779, 4.368386, 4.808236, 4.472773, 4.67045, 4.327305, 4.606915, 4.73039, 17.818734, 4.938142, 5.303049, 4.704751, 4.699253, 4.4965090000000005, 4.33028, 5.843782, 5.21176, 4.573549, 4.639798, 4.651045000000001, 5.224839, 4.484935, 4.617204, 4.336181, 4.3773029999999995, 4.370903, 4.357762999999999, 4.009437999999999, 4.214357000000001, 5.05977, 5.160461, 4.76773, 5.210527000000001, 4.915522999999999, 5.007071, 4.718787000000001, 4.781331, 4.583723, 4.925688999999999, 4.959409, 5.405501, 4.718566, 4.997086, 4.775092, 4.9921690000000005, 5.260152, 5.174524, 4.819779, 5.27232, 5.033971]
+100 drag overlays, no scene redraws, median 4.757, p95 6.122 ms
+test editor::tests::edit_viewport ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 1.96s
+

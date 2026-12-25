@@ -1,0 +1,49 @@
+{
+  "bytes": 470453,
+  "elapsed_ms": 4663.236375,
+  "job_id": "j1",
+  "project": "p1",
+  "report": {
+    "adapter": "0.8.0",
+    "blender": "4.3.2",
+    "camera": "n14",
+    "conversion_ms": 180.16,
+    "exposure": 0,
+    "lighting": null,
+    "linked_meshes": 10,
+    "losses": [
+      "One-way copy. Vela pivots are baked into local translation and stored as metadata.",
+      "Profile modifiers are baked with recipe metadata. Primitive UVs are rebuilt. Free meshes use smooth shading.",
+      "Light energy and preset materials are approximations. No undo history is transferred."
+    ],
+    "materials": 1,
+    "objects": 13,
+    "output_ms": 4094.31,
+    "packed_maps": 1,
+    "preset": "product",
+    "seed": 41
+  },
+  "revision": 3,
+  "settings": {
+    "camera": "n14",
+    "crop": null,
+    "denoise": true,
+    "filename": "Solis.png",
+    "format": "png",
+    "height": 540,
+    "preset": "product",
+    "samples": 12,
+    "timeout_s": 900,
+    "width": 960
+  },
+  "staging_ms": 4.714389000000001,
+  "state": "succeeded",
+  "client_ms": 4684.31,
+  "first_process_seen_ms": 41.055581999899005,
+  "peak_worker_rss_bytes": 770404352,
+  "backend": "Cycles CPU",
+  "vram": null,
+  "source": "Solis.vela",
+  "source_sha256": "eec3a858ab1397ebfe958c2c669d10cf1ac5a2212cf00de4a54f8de618bf625d",
+  "binary_sha256": "8a6d1c2e1ada421db285a2ccca9bd5d4a909a8719e8230a485c13ef08de5019e"
+}

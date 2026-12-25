@@ -1,0 +1,49 @@
+# Vela 0.13.0 · Phase 13 results
+
+Built from Vela 0.12 on 24 December 2026. Read [seams, UV tools and layers](LAYERS.md) for supported workflows. This candidate is unsigned. Native Windows, hardware graphics, driver compatibility and owner visual acceptance remain open.
+
+## Native tools
+
+The Reef example uses 28 marked edges to unfold 22 polygon faces into six islands. A separate transform places each island, including a 90° rotation. Its four transparent 1024 × 1024 overlays hold waves, two koi and highlights. Native project reload restores the active stack. The exported PNG matches the image embedded in GLB byte for byte. Khronos validation found zero errors and zero warnings. Blender 4.3.2 independently found two 2-triangle and four 10-triangle UV components and the packed map. The Studio .blend also reopened with its UV layer and packed composite.
+
+tests/layer_bench.py measured local synchronous MCP calls with five warmups followed by 100 samples per case. Geometry rows replace one step on a six-face box. The brush draws a three-point stroke, radius 10 px, alternating two colors on the active overlay. Times include stdio, evaluation and history. Only the final row includes a running viewer, rendering, encoding and receipt of a changed 960 × 540 image. The repeat ran after the builds and Studio jobs finished.
+
+| Workload | Repeat median | Repeat p95 | Initial p95 with concurrent work |
+|---|---:|---:|---:|
+| Unfold box with 9 marked edges | 0.081 ms | 0.298 ms | 0.290 ms |
+| Transform one island | 0.081 ms | 0.208 ms | 0.612 ms |
+| 512 square, two overlays | 4.68 ms | 6.85 ms | 10.62 ms |
+| 1024 square, four Reef overlays | 23.09 ms | 37.66 ms | 90.68 ms |
+| Reef stroke through updated image | 53.35 ms | 88.90 ms | 387.38 ms |
+
+All 105 warm-worker updates sent one map and zero geometry. Source layers stay in the core. Each committed paint stroke re-encodes the edited image and, for layers, recomposes the visible map. Stroke complexity, texture content, visible layers and system load affect latency. Existing single-map strokes on a box took 2.75 ms p95 at 512 and 13.83 ms at 1024. The separate Dusk Key image repeat was 148.73 ms p95. These are distinct fixtures. They exclude display scanout and user input. The 512 map is the interactive default.
+
+## Runtime budgets
+
+Linux 6.18.64 x86-64, nine visible CPUs, Python 3.12.16, Rust 1.90 locked optimized builds. Windows GNU x64 cross-compiled using MinGW-w64. Cargo.lock differs only in two workspace versions. Power, scheduling and driver cache state were uncontrolled. Some initial tests overlapped other checks. The OpenGL driver was Mesa llvmpipe LLVM 19.1.7 in offscreen SDL, using CPU rendering. The memory proxy is Linux private resident usage. No physical GPU result is inferred.
+
+| Check | Measured | Target |
+|---|---:|---:|
+| B01 Windows core | 2,148,352 bytes | 25 MiB |
+| B01 Linux core | 2,254,448 bytes | 25 MiB |
+| B02 Linux idle at 30 seconds | 2.79 MiB | 80 MiB |
+| B03 discovery p95 | 10.59 ms | 750 ms |
+| B04 move one of 1,000 p95 | 0.50 ms | 15 ms |
+| B05 create 1,000 links p95 | 10.42 ms | 200 ms |
+| B06 100,000-triangle GLB p95 | 62.36 ms | 1,500 ms |
+| B07 Courtyard edit to image p95 | 188.64 ms | 150 ms |
+| B08 worker launch to first image p95 | 528.86 ms | 3,000 ms |
+| B09 growth over 10,000 edits after history fills | 5.88 MiB | 10 MiB |
+
+Windows core growth was 132,608 bytes. Optional Windows viewer size was 4,026,368 bytes and SDL2 was 1,785,344 bytes. B03 and B08 used 30 launches. B04–B07 used 100 samples. B07 and B08 report the separate repeat.
+
+**B07 remains open.** The first Courtyard run measured 248.66 ms p95. The repeat reached 58.47 ms median and 188.64 ms p95. Worker peak RSS was 89,368 KiB. The heavier Solstice scene reached 243.10 ms p95 with textures and 242.16 ms with HDR. These timings warrant further investigation on physical hardware.
+
+A separate diagnostic run using tests/view_threads.py set LP_NUM_THREADS to 4 only for that test. Courtyard p95 was 120.44 ms with 117.28 ms inside the worker, showing that rendering and image processing dominate that sample. The median rose to 69.88 ms. This test did not change driver defaults in the distribution.
+
+## Editor and verification
+
+- The 1240 × 760 release viewport test measured cached edit overlays at 14.40 ms median and 37.24 ms p95, with zero scene redraws over 100 drags. Forced redraw measured 40.30 ms median and 102.50 ms p95. Courtyard orbit measured 49.99 ms median and 129.22 ms p95. Studio Twin Bore at 1280 × 720 with 12 samples took 18.91 s with 1,075,732,480 bytes observed peak worker RSS. No crop or VRAM estimate.
+- Ten ordinary Rust tests and two separate OpenGL checks passed. An additional SDL run clicked the Jade koi checkbox and exercised Shift multi-selection, snapped point motion and cancel. The private worker harness drove the real core in standalone and idle MCP modes. tests/layers.py verifies the documented arguments, seam removal, welded corners, overlap and range rejection, sampled blend colors, layer isolation, erasing, reorder, undo, flatten, stale composite rejection, checkpoint and byte-identical GLB reopen.
+- Implementation files include src/modifiers/uv.rs, src/layers.rs, src/paint.rs, src/project.rs, src/surface.rs, src/scene.rs, src/schema.rs, src/editor.rs and modules/preview/src/editor/painting/workspace.rs. Source evidence includes evidence/layers-Linux.json and evidence/phase13. See [packaging](PACKAGING.md) for archive and integration checks.
+- Next validation priorities are Windows installation, actual GPU latency and human inspection. Seam unfolding handles planar, developable patches. Curved stretch minimization, image reprojection and painting channels beyond base color remain outside this phase. See [acceptance](ACCEPTANCE.md).

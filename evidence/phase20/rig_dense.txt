@@ -1,0 +1,1 @@
+PASS skin, unbind, multires restore and exact GLB after reload on 69632 triangles

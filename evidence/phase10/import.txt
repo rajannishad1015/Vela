@@ -1,0 +1,18 @@
+15:11:54 | INFO: Data are loaded, start creating Blender stuff
+15:11:54 | INFO: Blender create Mesh node mesh-0
+15:11:54 | INFO: Blender create Mesh node mesh-1
+15:11:54 | INFO: Blender create Mesh node mesh-2
+15:11:54 | INFO: Blender create Mesh node mesh-3
+15:11:54 | INFO: Blender create Mesh node mesh-4
+15:11:54 | INFO: Blender create Mesh node mesh-5
+15:11:54 | INFO: Blender create Mesh node mesh-6
+15:11:54 | INFO: Blender create Mesh node mesh-7
+15:11:54 | INFO: Blender create Mesh node mesh-8
+15:11:54 | INFO: Blender create Mesh node box-9
+15:11:54 | INFO: Blender create Mesh node plane-10
+15:11:54 | INFO: glTF import finished in 0.09s
+volume 7.941375114805448 analytic 7.941375217552576 triangles 1160
+PASS welded manifold, two through-bores, dimensions, volume, material and UVs
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit

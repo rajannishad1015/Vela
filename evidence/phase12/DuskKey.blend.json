@@ -1,0 +1,49 @@
+{
+  "bytes": 627036,
+  "elapsed_ms": 1061.385221,
+  "job_id": "j1",
+  "project": "p1",
+  "report": {
+    "adapter": "0.8.0",
+    "blender": "4.3.2",
+    "camera": "n13",
+    "conversion_ms": 151.21,
+    "exposure": 0,
+    "lighting": null,
+    "linked_meshes": 5,
+    "losses": [
+      "One-way copy. Vela pivots are baked into local translation and stored as metadata.",
+      "Profile modifiers are baked with recipe metadata. Primitive UVs are rebuilt. Free meshes use smooth shading.",
+      "Light energy and preset materials are approximations. No undo history is transferred."
+    ],
+    "materials": 3,
+    "objects": 8,
+    "output_ms": 5.46,
+    "packed_maps": 1,
+    "preset": "product",
+    "seed": 41
+  },
+  "revision": 6,
+  "settings": {
+    "camera": "n13",
+    "crop": null,
+    "denoise": true,
+    "filename": "DuskKey.blend",
+    "format": "blend",
+    "height": 720,
+    "preset": "product",
+    "samples": 12,
+    "timeout_s": 900,
+    "width": 1280
+  },
+  "staging_ms": 0.689974,
+  "state": "succeeded",
+  "client_ms": 1088.62,
+  "first_process_seen_ms": 3.6539570000968524,
+  "peak_worker_rss_bytes": 251097088,
+  "backend": "Cycles CPU",
+  "vram": null,
+  "source": "DuskKey.vela",
+  "source_sha256": "17c61a328b678a6fb71271333a9e06278730dce4a028e0ac8d4336962f3126a1",
+  "binary_sha256": "9457df7f90adfd1ddc36520af34a0be4e2641bb187194d96e350573ca6ded188"
+}

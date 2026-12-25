@@ -1,0 +1,5 @@
+PASS linked four-bay assembly
+PASS unexpected worker exit and relaunch
+PASS live updates, deletion, undo pixels, camera, selection, PNG protection, presets and project switches
+PASS missing worker recovery with GLB
+PASS driver failure isolation

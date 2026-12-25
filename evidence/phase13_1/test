@@ -1,0 +1,96 @@
+   Compiling cfg-if v1.0.5
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling simd-adler32 v0.3.10
+   Compiling libc v0.2.192
+   Compiling serde_core v1.0.230
+   Compiling crc32fast v1.5.6
+   Compiling adler2 v2.0.1
+   Compiling zmij v1.0.23
+   Compiling miniz_oxide v0.9.1
+   Compiling bitflags v1.3.2
+   Compiling version_check v0.9.5
+   Compiling serde v1.0.230
+   Compiling syn v3.0.10
+   Compiling serde_json v1.0.157
+   Compiling zerocopy v0.8.66
+   Compiling parking_lot_core v0.9.12
+   Compiling flate2 v1.1.11
+   Compiling ahash v0.8.17
+   Compiling miniz_oxide v0.8.9
+   Compiling fdeflate v0.3.7
+   Compiling itoa v1.0.19
+   Compiling ttf-parser v0.25.1
+   Compiling scopeguard v1.2.0
+   Compiling memchr v2.8.4
+   Compiling smallvec v1.16.7
+   Compiling version-compare v0.1.1
+   Compiling sdl2-sys v0.38.1
+   Compiling glam v0.30.9
+   Compiling lock_api v0.4.14
+   Compiling png v0.17.16
+   Compiling bytemuck_derive v1.12.1
+   Compiling serde_derive v1.0.230
+   Compiling owned_ttf_parser v0.25.3
+   Compiling bytemuck v1.25.2
+   Compiling emath v0.31.1
+   Compiling ab_glyph_rasterizer v0.1.10
+   Compiling once_cell v1.21.4
+   Compiling autocfg v1.5.2
+   Compiling base64 v0.22.1
+   Compiling ab_glyph v0.2.33
+   Compiling memoffset v0.9.1
+   Compiling ecolor v0.31.1
+   Compiling parking_lot v0.12.5
+   Compiling epaint_default_fonts v0.31.1
+   Compiling nohash-hasher v0.2.0
+   Compiling profiling v1.0.18
+   Compiling sdl2 v0.38.1
+   Compiling bitflags v2.13.2
+   Compiling lazy_static v1.5.1
+   Compiling glow v0.16.0
+   Compiling log v0.4.35
+   Compiling vela-view v0.13.1 (<source>/modules/preview)
+   Compiling jpeg-encoder v0.6.1
+   Compiling epaint v0.31.1
+   Compiling vela-mcp v0.13.1 (<source>)
+   Compiling egui v0.31.1
+   Compiling egui_glow v0.31.1
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.13s
+     Running unittests src/lib.rs (target/debug/deps/vela_mcp-758861410c1a8e20)
+
+running 9 tests
+test modifiers::cuts::tests::grid_keeps_offsets_and_axis ... ok
+test modifiers::cuts::tests::shared_knife_edges_and_ngon_termination ... ok
+test modifiers::tests::optimization ... ok
+test modifiers::tests::catmull_clark_and_bevel ... ok
+test modifiers::cuts::tests::directed_loop_and_open_strip ... ok
+test geometry::tests::winding_and_normals ... ok
+test profile::tests::closed_shells_and_mirrored_winding ... ok
+test modifiers::tests::boolean_volume ... ok
+test lighting::tests::round_trip ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/debug/deps/vela_mcp-b8790f4d045326e2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/vela_view-187395c15102b92d)
+
+running 3 tests
+test editor::tests::edit_viewport ... ignored, Real SDL OpenGL viewport and editor gestures
+test orbit_and_pick ... ignored, OpenGL 3.3 integration test
+test editor::tests::overlapping_faces_and_near_plane ... ok
+
+test result: ok. 1 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests vela_mcp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

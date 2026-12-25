@@ -1,0 +1,47 @@
+{
+  "bytes": 4464228,
+  "elapsed_ms": 1346.198816,
+  "job_id": "j1",
+  "project": "p1",
+  "report": {
+    "adapter": "0.4.0",
+    "blender": "4.3.2",
+    "camera": "n583",
+    "conversion_ms": 348.15,
+    "exposure": 0,
+    "linked_meshes": 154,
+    "losses": [
+      "One-way copy. Vela pivots are baked into local translation and stored as metadata.",
+      "Procedural primitive topology and UVs are rebuilt. Free meshes use smooth shading.",
+      "Light energy and preset materials are approximations. No undo history is transferred."
+    ],
+    "materials": 16,
+    "objects": 663,
+    "output_ms": 236.97,
+    "preset": "blue_hour",
+    "seed": 41
+  },
+  "revision": 2,
+  "settings": {
+    "camera": "n583",
+    "crop": null,
+    "denoise": true,
+    "filename": "Terrace.blend",
+    "format": "blend",
+    "height": 1260,
+    "preset": "blue_hour",
+    "samples": 24,
+    "timeout_s": 900,
+    "width": 2400
+  },
+  "staging_ms": 5.258426,
+  "state": "succeeded",
+  "client_ms": 1371.2,
+  "first_process_seen_ms": 43.15361499993742,
+  "peak_worker_rss_bytes": 308637696,
+  "backend": "Cycles CPU",
+  "vram": null,
+  "source": "Terrace.vela",
+  "source_sha256": "93f2fa431acacf54fc192c349c16446f13b047288ea7e77abf366720608fef1f",
+  "binary_sha256": "ce808f1c30306438afb1c45cd18f34e37498225de5483aef97157c232ca0dccf"
+}

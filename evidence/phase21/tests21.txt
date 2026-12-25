@@ -1,0 +1,44 @@
+   Compiling vela-mcp v0.21.0 (<source>)
+   Compiling vela-view v0.21.0 (<source>/modules/preview)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 27.95s
+     Running unittests src/lib.rs (target/debug/deps/vela_mcp-f261a6f70b2b53f3)
+
+running 10 tests
+test animation::tests::timing ... ok
+test modifiers::tests::optimization ... ok
+test modifiers::cuts::tests::grid_keeps_offsets_and_axis ... ok
+test geometry::tests::winding_and_normals ... ok
+test modifiers::cuts::tests::directed_loop_and_open_strip ... ok
+test modifiers::cuts::tests::shared_knife_edges_and_ngon_termination ... ok
+test modifiers::tests::catmull_clark_and_bevel ... ok
+test profile::tests::closed_shells_and_mirrored_winding ... ok
+test lighting::tests::round_trip ... ok
+test modifiers::tests::boolean_volume ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/main.rs (target/debug/deps/vela_mcp-7189a8a2f8d86f11)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/vela_view-babc129f191c0337)
+
+running 7 tests
+test editor::tests::edit_viewport ... ignored, Real SDL OpenGL viewport and editor gestures
+test editor::tests::multires_viewport ... ignored, Real GL high-poly and live mask test
+test editor::tests::retopo_viewport ... ignored, Real GL quad split view and baked texture
+test editor::tests::rig_viewport ... ignored, Live IK, pose rollback and GPU weight overlay
+test editor::tests::sculpt_viewport ... ignored, Real SDL OpenGL viewport and editor gestures
+test orbit_and_pick ... ignored, OpenGL 3.3 integration test
+test editor::tests::overlapping_faces_and_near_plane ... ok
+
+test result: ok. 1 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests vela_mcp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

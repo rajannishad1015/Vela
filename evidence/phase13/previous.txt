@@ -1,0 +1,47 @@
+# Vela 0.12.0 · Phase 12 results
+
+Built from Vela 0.11 on 24 December 2026. See [UV and paint](PAINTING.md). The Windows x64 cross-build is unsigned. Windows installation, driver compatibility, keyboard handling, NTFS behavior and performance have not been tested on Windows. Human visual sign-off and a physical GPU test remain open.
+
+## Unwrap and brush measurements
+
+Five warmups followed by 100 synchronous local MCP transactions per row. Core tests use a box with six faces. Each stroke alternates colors along the same three-point line with a radius of 10 pixels. The timed work includes JSON, pipes, history and encoding a new PNG when painting. New map allocation happens during warmup. The fourth row measures a different workload with a running GL viewer, the supplied Dusk Key at 1024 square and a 960 × 540 encoded Studio snapshot.
+
+| Transaction | Median | p95 |
+|---|---:|---:|
+| Replace a six-face unwrap | 0.360 ms | 0.634 ms |
+| Commit a 512 × 512 stroke | 1.52 ms | 1.92 ms |
+| Commit a 1024 × 1024 stroke | 4.99 ms | 12.19 ms |
+| Dusk Key stroke through receipt of a changed image | 72.84 ms | 124.89 ms |
+
+Each of the 105 Dusk Key preview updates transferred one map and no geometry. The image changed every time. These numbers exclude pointer input, display presentation and arbitrary large mesh hit tests. The brush processes a CPU mask and re-encodes the map once per committed stroke. Performance varies with image content, resolution, stroke length and mesh density. For reproduction see tests/paint_bench.py, tests/paint_preview.py, evidence/paint-Linux.json and evidence/paint-preview-Linux.json in the source package.
+
+## Core and preview budgets
+
+Rust 1.90.0 optimized locked builds, Windows GNU x64 via MinGW-w64, Linux 6.18.64 x86-64, nine visible CPUs, Python 3.12.16. The Cargo lock changed only in workspace versions. Mesa llvmpipe LLVM 19.1.7 performed offscreen software rendering. CPU scheduling, power and driver caches were uncontrolled. Some builds and other checks overlapped the core tests. Graphics measurements below use the final release worker. No physical GPU frame rate is inferred.
+
+| Check | Measured | Target |
+|---|---:|---:|
+| B01 Windows core | 2,015,744 bytes | 25 MiB |
+| B01 Linux core | 2,117,176 bytes | 25 MiB |
+| B02 Linux private resident after 30 s | 2.79 MiB | 80 MiB |
+| B03 discovery p95 | 18.13 ms | 750 ms |
+| B04 move one of 1,000 p95 | 0.079 ms | 15 ms |
+| B05 create 1,000 links p95 | 8.68 ms | 200 ms |
+| B06 100,000-triangle GLB p95 | 17.52 ms | 1,500 ms |
+| B07 Courtyard edit to encoded image p95 | 134.10 ms | 150 ms |
+| B08 launch worker to first image p95 | 368.89 ms | 3,000 ms |
+| B09 growth over 10,000 more edits after history fills | 5.87 MiB | 10 MiB |
+
+The Windows core grew by 45,568 bytes. The optional viewer is 3,929,600 bytes and SDL2 is 1,785,344 bytes. B03 and B08 each used 30 launches. B04 through B07 used 100 measured transactions. Linux private resident memory is a proxy for Windows. Courtyard worker peak RSS was 89,384 KiB. The heavier Solstice edit and image tests exceeded 150 ms at p95, reaching 190.09 ms with textures and 369.60 ms under HDR lighting. The HDR worker peaked at 130,796 KiB. The B07 reference scene passed on this host. Prior variability warrants hardware retesting.
+
+## Editor and Studio
+
+The SDL test used a 1240 × 760 window. It exercised the 3D and image brush, Esc, loop cut, knife, snapping, component moves and camera picking through separate viewer tests. The editor capture in the distribution is a real frame. At the same pointer positions, 100 cached mesh drag frames avoided all scene redraws. The cached median was 17.83 ms and p95 was 68.77 ms. Forced redraw measured 46.60 ms and 130.81 ms respectively. Courtyard orbit measured 32.25 ms median and 104.80 ms p95. These are separate from paint latency.
+
+Dusk Key uses 29 native strokes. Its GLB passed Khronos validation with zero errors and warnings. Blender 4.3.2 imported all 22 UV cells and a packed 1024 × 1024 image. The embedded file matched the exported PNG, and the sun and background texels matched their requested RGB values. A separately exported DuskKey.blend reopened with UVs and a packed texture. Blender also reopened the relocated Solstice and SurfaceBoard projects. The B10 Twin Bore product sample at 1280 × 720 and 12 samples took 14.88 s with 1,075,851,264 bytes peak observed worker RSS. No first-crop or VRAM result is available.
+
+## Verification
+
+- Ten Rust tests plus two separate OpenGL tests. The private worker harness tests both standalone and idle MCP editing. The paint integration test covers the documented MCP calls, seam placement, custom layout protection, rollback, material isolation, texture-only transfer, undo, redo and byte-identical PNG and GLB after process restart.
+- The package verifier builds both archives twice, compares bytes, checks the manifest, docs, launcher references and Windows PE architecture and runs the extracted Linux tests including the official client, surfaces, lighting and Studio. See [packaging](PACKAGING.md).
+- Source changes center on src/modifiers/atlas.rs, src/paint.rs, src/scene.rs, src/editor.rs and modules/preview/src/editor/painting.rs. Raw results are in evidence and evidence/phase12. Prior folders and captures are historical. See [acceptance](ACCEPTANCE.md) for outstanding checks.

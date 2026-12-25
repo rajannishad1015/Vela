@@ -1,0 +1,12 @@
+host Linux 6.18.64 x86_64
+cpus_visible 9
+python 3.12.16
+binary_sha256 8a6d1c2e1ada421db285a2ccca9bd5d4a909a8719e8230a485c13ef08de5019e
+B01_bytes 2468992
+B02_bytes {'private_resident': 3018752, 'rss': 3813376}
+warmup_launch_ms 10.268878
+B03 {'n': 30, 'median_ms': 3.2396805, 'p95_ms': 10.515298, 'max_ms': 14.847551}
+B04 {'n': 100, 'median_ms': 0.0342815, 'p95_ms': 0.09311, 'max_ms': 18.6318}
+B05 {'n': 100, 'median_ms': 2.2872785, 'p95_ms': 2.757476, 'max_ms': 3.242345}
+failures 0
+method Local synchronous JSON including serialization, process pipes and reply decode. B03 through status including discovery, cache warm. B04 1000 nodes. B05 fresh pre-seeded process each time, spawn excluded. Assertions abort the run on failure.

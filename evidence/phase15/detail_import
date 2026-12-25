@@ -1,0 +1,42 @@
+20:05:14 | INFO: Data are loaded, start creating Blender stuff
+20:05:14 | INFO: Blender create Mesh node mesh-0
+20:05:14 | INFO: Blender create Mesh node mesh-1
+20:05:14 | INFO: Blender create Mesh node mesh-2
+20:05:14 | INFO: Blender create Mesh node mesh-3
+20:05:14 | INFO: Blender create Mesh node mesh-4
+20:05:14 | INFO: Blender create Mesh node cylinder-5
+20:05:14 | INFO: Blender create Mesh node cylinder-6
+20:05:14 | INFO: Blender create Mesh node cylinder-7
+20:05:14 | INFO: Blender create Mesh node plane-8
+20:05:14 | INFO: Blender create Mesh node box-9
+20:05:14 | INFO: glTF import finished in 0.14s
+PASS Luma 34818 69632 volume 1.254277937771173
+20:05:14 | INFO: Data are loaded, start creating Blender stuff
+20:05:14 | INFO: Blender create Mesh node mesh-0
+20:05:14 | INFO: Blender create Mesh node mesh-1
+20:05:14 | INFO: Blender create Mesh node mesh-2
+20:05:14 | INFO: Blender create Mesh node mesh-3
+20:05:14 | INFO: Blender create Mesh node mesh-4
+20:05:14 | INFO: Blender create Mesh node cylinder-5
+20:05:14 | INFO: Blender create Mesh node cylinder-6
+20:05:14 | INFO: Blender create Mesh node cylinder-7
+20:05:14 | INFO: Blender create Mesh node plane-8
+20:05:14 | INFO: Blender create Mesh node box-9
+20:05:14 | INFO: glTF import finished in 0.05s
+PASS Voxel 14086 28168 volume 1.2431127129802146
+20:05:14 | INFO: Data are loaded, start creating Blender stuff
+20:05:14 | INFO: Blender create Mesh node mesh-0
+20:05:14 | INFO: Blender create Mesh node mesh-1
+20:05:14 | INFO: Blender create Mesh node mesh-2
+20:05:14 | INFO: Blender create Mesh node mesh-3
+20:05:14 | INFO: Blender create Mesh node mesh-4
+20:05:14 | INFO: Blender create Mesh node cylinder-5
+20:05:14 | INFO: Blender create Mesh node cylinder-6
+20:05:14 | INFO: Blender create Mesh node cylinder-7
+20:05:14 | INFO: Blender create Mesh node plane-8
+20:05:14 | INFO: Blender create Mesh node box-9
+20:05:14 | INFO: glTF import finished in 0.06s
+PASS Reduced 20892 41780 volume 1.2541044999700404
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit

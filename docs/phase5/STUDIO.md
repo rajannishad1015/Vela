@@ -1,0 +1,73 @@
+# Studio · Vela 0.5
+
+## Choose a workflow
+
+Use the viewport for quick edits. Request Studio for a named editable copy or a Cycles render. The application has no embedded Blender runtime. The adapter starts a fresh background process only for the requested output. The copy is one-way. To change the source, edit the Vela project and save a new generation. There is no import of arbitrary .blend files.
+
+The tested Blender is the official 4.3.2 Linux x64 release. Blender 4.3 or newer is required by the adapter. Newer versions and native Windows remain unverified. A system build without OpenImageDenoise can render through MCP with denoise set to false. The standalone launcher enables denoising.
+
+### Discovery
+
+The server checks for a local installation on a status request. Presence does not confirm a working renderer. On Windows it checks Blender Foundation under Program Files for versions 4.5, 4.4, 4.3, 5.1 and 5.0 in that order. Linux checks /usr/bin/blender then /usr/local/bin/blender. To choose another installation set VELA_BLENDER in the environment of the launching client. Only an absolute path to a regular executable called blender or blender.exe is accepted. An invalid override disables the backend. Never select an untrusted executable. No MCP argument can supply executable paths, scripts or arbitrary Blender commands.
+
+In PowerShell, adjust the installed version and run from the extracted directory.
+
+```powershell
+$env:VELA_BLENDER = 'C:\Program Files\Blender Foundation\Blender 4.3\blender.exe'
+.\Start-Studio.cmd
+```
+
+For an MCP client set the same variable in the server environment and restart the client. To register this build using the included launcher, select option 2 in Start-Vela.cmd. The entry is named vela5 and existing entries are left in place.
+
+## Reproducible requests
+
+First use vela_status and check for unsaved work. In a new session call vela_project with the following arguments.
+
+```json
+{"project":"p1","expected_revision":0,"action":"open","filename":"Terrace.vela"}
+```
+
+The supplied Terrace generation uses revision 2. Its Pool terrace and Garden oblique camera IDs are n583 and n584. Inspect the cameras after opening a different generation. Pass the project and revision returned by the server.
+
+Call vela_export to save an editable project. Whole-scene Blender export uses the same lighting and frame settings as a render.
+
+```json
+{"project":"p1","revision":2,"format":"blend","camera":"n583","preset":"blue_hour","filename":"Terrace-review.blend","width":2400,"height":1260,"samples":24,"denoise":true}
+```
+
+Wait for the response from vela_job before submitting another Studio task. Replace the illustrative ID with the returned job_id.
+
+```json
+{"action":"status","job_id":"j1"}
+```
+
+Call vela_render for a full-resolution crop. Remove crop for the whole image and choose a fresh filename.
+
+```json
+{"project":"p1","revision":2,"backend":"blender","camera":"n583","preset":"blue_hour","width":2400,"height":1260,"samples":24,"denoise":true,"crop":[1300,255,496,336],"filename":"Glass-review.png"}
+```
+
+Cancel with vela_job while the worker is running.
+
+```json
+{"action":"cancel","job_id":"j2"}
+```
+
+### Job lifecycle and output policy
+
+- Each server accepts one Studio task at a time. A second receives JOB_BUSY. Keep the connection open. Editing and inspection remain available. The snapshot retains the submitted project, revision and camera across subsequent edits.
+- States are running, cancelling, cancelled, succeeded and failed. A successful terminal response includes file size, explicit settings, Blender version, conversion notes and timings. A failed status carries an error code and isError. The last 16 finished jobs remain available in this session.
+- A cancel request and file publication share a lock. If publication won, a later cancel returns succeeded. Otherwise the active Blender process is stopped and the private staging files are cleaned up. The monitor kills only its child. Normal client disconnect also cancels. A hard crash or forced host shutdown can leave a private staging directory. Check for unfinished work before manually removing anything.
+- Only new filenames in the trusted launch root are accepted. Studio uses the same stem restrictions as core export. Rendering uses a private staging directory, exit-code and report checks, file signature and trailer checks, and PNG dimension checks before exclusive hard-link publication. Use a user-controlled local filesystem with hard links. Studio outputs are limited to 512 MiB and displayed geometry to ten million triangles.
+- Width and height each range from 64 to 4096, default 1280 × 720. PNG crop uses top-left x, y, width and height. Samples range from 1 to 512, default 24. MCP denoising defaults to false. Timeout is 1–3600 seconds, default 900. Cycles runs on CPU with eight render threads and a fixed seed of 41. This build does not promise a RAM ceiling for Blender.
+
+### Conversion
+
+The adapter starts Blender with factory defaults and automatic script execution disabled. The only script is the fixed embedded adapter. A validated scene snapshot supplies data. No third-party project, external texture or downloaded script is evaluated.
+
+- One metre per unit, +Z up, vertical camera field of view, local transforms and parentage are preserved. Each source object carries vela_id, original name, tags and source pivot metadata. Pivot effects are baked into translation. Blender may truncate or disambiguate display names.
+- Linked instances share a mesh with per-object material bindings. Source primitives are rebuilt with editable topology and generated UVs. Custom triangles receive smooth normals without automatic UV unwrapping. Source materials use linearized color, roughness and metallic. Glass, water, emissive, opal, brushed, plaster, stone, wood and fabric tags activate procedural approximations. The cushion tag on a box rounds its corners. No external texture assets are required.
+- Neutral adds ambient light. Daylight adds a sun. Blue_hour adds a cool sky and area lights for the villa. Product uses three named softboxes sized for the lamp fixture. The latter rigs use fixed world coordinates. Non-neutral presets add small live bevel modifiers on boxes and cylinders. Light energy is an artistic conversion. AgX with Medium High Contrast and fixed exposure is used for every still.
+- Aster.vela is revision 3. It includes n42 for the main composition, n43 for the side and n44 for switch detail. Preview and Cycles use different light transport and surface models. GLBs carry the core representation, without Studio modifiers, lighting rigs or procedural shaders.
+
+If BACKEND_UNAVAILABLE occurs, restore the installation or environment override. For BACKEND_FAILED check version, driver and memory, try a small crop with denoise false and use a fresh name. Core editing, GLB and viewport commands remain available independently.

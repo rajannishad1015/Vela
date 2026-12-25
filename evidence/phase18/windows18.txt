@@ -1,0 +1,4 @@
+    Blocking waiting for file lock on build directory
+   Compiling vela-mcp v0.18.0 (<source>)
+   Compiling vela-view v0.18.0 (<source>/modules/preview)
+    Finished `release` profile [optimized] target(s) in 2m 21s

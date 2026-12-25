@@ -1,0 +1,22 @@
+09:38:58 | INFO: Data are loaded, start creating Blender stuff
+09:38:58 | INFO: Blender create Mesh node mesh-0
+09:38:58 | INFO: Blender create Mesh node mesh-1
+09:38:58 | INFO: Blender create Mesh node mesh-2
+09:38:58 | INFO: Blender create Mesh node mesh-3
+09:38:58 | INFO: Blender create Mesh node mesh-4
+09:38:58 | INFO: Blender create Mesh node mesh-5
+09:38:58 | INFO: Blender create Mesh node plane-6
+09:38:58 | INFO: Blender create Mesh node box-7
+09:38:58 | INFO: Blender create Mesh node mesh-8
+09:38:58 | INFO: Blender create Mesh node mesh-9
+09:38:58 | INFO: Blender create Mesh node mesh-10
+09:38:58 | INFO: Blender create Mesh node mesh-11
+09:38:58 | INFO: Blender create Mesh node mesh-12
+09:38:58 | INFO: Blender create Mesh node mesh-13
+09:38:58 | INFO: glTF import finished in 0.14s
+Atlas 120 max wrist error in metres 9.805383227102768e-07
+Echo 120 max wrist error in metres 6.58748864329345e-07
+PASS Duet joint trajectories
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit

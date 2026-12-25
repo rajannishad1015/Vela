@@ -1,0 +1,47 @@
+{
+  "bytes": 520593,
+  "elapsed_ms": 6651.023163999999,
+  "job_id": "j1",
+  "project": "p1",
+  "report": {
+    "adapter": "0.4.0",
+    "blender": "4.3.2",
+    "camera": "n38",
+    "conversion_ms": 699.9,
+    "exposure": 0,
+    "linked_meshes": 13,
+    "losses": [
+      "One-way copy. Vela pivots are baked into local translation and stored as metadata.",
+      "Procedural primitive topology and UVs are rebuilt. Free meshes use smooth shading.",
+      "Light energy and preset materials are approximations. No undo history is transferred."
+    ],
+    "materials": 12,
+    "objects": 26,
+    "output_ms": 5491.22,
+    "preset": "daylight",
+    "seed": 41
+  },
+  "revision": 1,
+  "settings": {
+    "camera": "n38",
+    "crop": null,
+    "denoise": true,
+    "filename": "Swatches.png",
+    "format": "png",
+    "height": 540,
+    "preset": "daylight",
+    "samples": 12,
+    "timeout_s": 900,
+    "width": 960
+  },
+  "staging_ms": 0.240203,
+  "state": "succeeded",
+  "client_ms": 6660.82,
+  "first_process_seen_ms": 41.108427999915875,
+  "peak_worker_rss_bytes": 768237568,
+  "backend": "Cycles CPU",
+  "vram": null,
+  "source": "Swatches.vela",
+  "source_sha256": "bdface99f88264d690900cd862fb72337affe0d299e828f5ceb9f9094975d023",
+  "binary_sha256": "ce808f1c30306438afb1c45cd18f34e37498225de5483aef97157c232ca0dccf"
+}

@@ -1,0 +1,2 @@
+PASS isolated core, discovery, local publication, manual checkpoint, disabled default
+PASS forced shutdown, guarded restart, history, replay, quota and dirty state

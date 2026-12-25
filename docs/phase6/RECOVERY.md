@@ -1,0 +1,35 @@
+# Recovery and migration
+
+Use a trusted single-user folder on a local filesystem that supports hard links. Keep each version in its own directory. Copy your saved .vela files to the new exports folder under unused names. Leave old generations and old registrations in place until you verify the copies. Schema 1 remains supported. Editable profiles save as schema 2 and require 0.6 or later. Profile-free projects continue to save as schema 1. Older sessions, request IDs, history and worker jobs do not migrate. GLB is export-only.
+
+## Before work
+
+Run the executable with `--root PATH --doctor` using an existing directory. The probe publishes and removes a tiny file by the same exclusive path as a save. Check writable_hardlinks and installed flags. Presence checks do not launch Blender or initialize OpenGL. The worker still needs an appropriate driver. Check available space before producing large outputs.
+
+## Protect work
+
+The default automatic interval is zero. Append `--recover-every 5` to the server arguments for a verified generation after every five successful edit or history commits. Acceptable intervals are 1 through 10,000. One atomic batch counts once. Dry runs, replays, reads and failed edits do not count. Switching project, a successful save or a manual checkpoint resets the counter. Closing the application does not force a save. Up to four edits since the last successful checkpoint could be lost at interval five, and more if a write fails.
+
+Use vela_project with the actual project and current expected_revision. A manual checkpoint leaves the dirty flag and history unchanged.
+
+```json
+{"action":"checkpoint","project":"p1","expected_revision":2}
+```
+
+A checkpoint serializes the scene, publishes a new plain .vela file, reopens it with normal validation and compares project, revision and node IDs. This is synchronous work. The optional automatic path adds recovery or recovery_warning to the commit reply. A warning leaves the edit in memory. Save immediately with save_copy under a new name. A replay returns the original engine result. Check list_recovery for actual files.
+
+## After interruption
+
+1. Start a fresh server pointing to the same folder. Read vela_status. Query vela_project using the current empty session's identifiers.
+
+```json
+{"action":"list_recovery","project":"p1","expected_revision":0}
+```
+
+2. Select a returned filename. Names include the wall clock, process and revision. The list covers all projects in the folder and is sorted by descending name. It is an inventory, so validate a candidate by opening it. Do not discard dirty work to switch projects.
+3. Use action open and that exact filename with the current project and expected_revision. Verify the returned project, revision and target nodes. An opened generation starts clean with empty history. If it fails to load, preserve the file and try an earlier copy. Never open .part files.
+4. Use save_copy with a fresh meaningful name. Archive important generations to separate storage. Remove the matching Codex entry with `codex mcp remove vela6` only if you registered it and are uninstalling. Back up exports before removing an installation folder.
+
+## Capacity
+
+The recovery budget is 32 files or 128 MiB in the selected folder, checked before writing. One project is limited to 32 MiB. Reserve VelaRecovery- for recovery copies. The server never rotates or deletes those copies. On RECOVERY_FULL move older generations to an archive folder and retry. Use one writing server per root. The quota scan cannot serialize simultaneous writers. Recovery helps with process interruption. Disk failure, power loss and hostile changes to a shared directory require separate safeguards.

@@ -1,0 +1,2 @@
+58254 triangles, 3 lights, 96 samples
+CPU 1120x672 trace+setup 228.527s total 229.012s Master.png

@@ -1,0 +1,3 @@
+PASS automatic weights, isolated binding, painting, pose, IK pole, reach, FABRIK, guards, undo/redo and exact GLB replay
+PASS invalid armatures, multiple constraints and explicit rebind
+PASS Atlas 3424 vertices, 5 bones and native solved positions

@@ -1,0 +1,3 @@
+   Compiling vela-mcp v0.21.0 (<source>)
+   Compiling vela-view v0.21.0 (<source>/modules/preview)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.81s

@@ -1,0 +1,2 @@
+PASS profile recipes, MCP schema, edits, linked and unique, rollback, checkpoints and post-restart edits
+PASS Veranda, geometry uploads 1 then 0, material-only redraw and pixel-exact undo

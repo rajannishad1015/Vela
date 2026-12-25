@@ -1,0 +1,12 @@
+15:43:02 | INFO: Data are loaded, start creating Blender stuff
+15:43:02 | INFO: Blender create Mesh node mesh-0
+15:43:02 | INFO: Blender create Mesh node mesh-1
+15:43:02 | INFO: Blender create Mesh node mesh-2
+15:43:02 | INFO: Blender create Mesh node mesh-3
+15:43:02 | INFO: Blender create Mesh node plane-4
+15:43:02 | INFO: glTF import finished in 0.02s
+sample pixels (255, 179, 77) (23, 41, 69)
+PASS DuskKey 22 disjoint atlas cells, upright UV, 1024 packed base map and exact exported PNG
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+
+Blender quit

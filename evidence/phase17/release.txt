@@ -1,0 +1,53 @@
+# Vela 0.17.0 · Phase 17 results
+
+24 December 2026. This unsigned candidate adds [armatures, automatic weights, painting and IK](RIGGING.md) in Rust. The optional viewer adds live drags and GPU weight displays. The engine retains the nine-tool contract, reads schemas 1–11 and requires no new dependencies. GLB includes skinning and Studio builds native Blender armatures with solved poses.
+
+## Pose and deformation
+
+Atlas is a five-bone robot arm with a shoulder, forearm, wrist and two jaw branches. The active mesh has 3,424 vertices and 6,688 triangles. AtlasAuto preserves automatic weights with two smoothing passes. Atlas assigns each mechanical component to a single joint with the weight brush operation. Both use the same bind pose and target. Inspect them together to see how automatic smoothing can bend rigid components.
+
+Each row uses five warmups and 100 synchronous local stdio edits on the release binary. The timing covers submission through the decoded response. Undo, state restoration and reference image checks run outside the timer. Only the last row includes a 960 × 540 encoded image through receipt. These are Linux measurements. Drag input latency and monitor refresh were not measured.
+
+| Workload | Median ms | p95 ms | Maximum ms | Concurrent run p95 ms |
+|---|---:|---:|---:|---:|
+| Rebuild automatic weights | 0.951 | 1.095 | 3.706 | 3.857 |
+| Weight assignment on 128 vertices | 0.137 | 0.233 | 0.314 | 0.223 |
+| Wrist rotation and skinning | 0.114 | 0.158 | 0.273 | 0.129 |
+| Two-bone IK and skinning | 0.116 | 0.180 | 0.444 | 1.797 |
+| IK through changed image | 26.53 | 30.93 | 60.67 | 40.77 |
+
+The repeat ran after the other benchmarks. The first pass overlapped regression and build work. All samples completed successfully. Before the image benchmark the headless core occupied 4.34 MiB private resident memory, with a 5.13 MiB RSS high water mark. Atlas uses 27,392 bytes for packed influences. Rest geometry is shared across poses. See evidence/rig-Linux.json and evidence/phase17 in the source archive.
+
+## Correctness and interchange
+
+- A first sphere bind found two unused UV pole corners. The bind path now removes them and synchronizes coincident seam weights. Tests check the sum of influences, parent motion, fixed segment lengths, pole-side changes, an unreachable target, four-link FABRIK, overlapping chain rejection, isolated instances, manual weights and undo. A 69,632-triangle Luma rig restored the multires stack after unbinding and re-exported an identical GLB after reopen.
+- The release OpenGL test exercised selection, an IK drag with a temporary posed mesh, cancellation, the GPU heatmap and stroke delivery. Only the selected mesh receives draft geometry. The private editor test covered committed operations, detaching links, recovery and stale revision rejection. Pose feedback reuses the active rest coordinates and weights in the window.
+- Both GLBs passed Khronos validation with zero errors and warnings. Blender 4.3.2 read all five bones, jaw parents and vertex groups from GLB and .blend. Each native vertex was checked against the nearest evaluated Blender position. Maximum error was 0.00000134 m across both models and both formats. This measures pose agreement, not deformation quality on arbitrary meshes. Both exports retain the solved pose. Live IK constraints require the .vela project.
+- Linear skinning can lose volume. Near-contact surfaces may share unwanted influences. The paint brush works through the mesh. The shoulder housing intersects the example drive base and the arm can pass through itself. This phase has no collision solver or animation timeline. See [limits and editing](RIGGING.md).
+
+## Regression budgets
+
+Linux 6.18.64 x86-64, nine visible CPUs, Python 3.12.16 and locked Rust 1.90 release builds. SDL used offscreen Mesa llvmpipe LLVM 19.1.7 on CPU. Power, caches and scheduling were uncontrolled. Some regression jobs overlapped. Memory is a Linux private resident proxy for the planned Windows measurement. B03 and B08 used 30 launches. B04–B07 used 100 samples.
+
+| Check | Observed | Target |
+|---|---:|---:|
+| B01 Windows x64 core | 2,531,328 bytes | 25 MiB |
+| B01 Linux x64 core | 2,642,872 bytes | 25 MiB |
+| B02 Linux private resident at 30 s | 3.19 MiB | 80 MiB |
+| B03 warm discovery p95 | 7.51 ms | 750 ms |
+| B04 move one of 1,000 p95 | 0.061 ms | 15 ms |
+| B05 create 1,000 linked copies p95 | 2.84 ms | 200 ms |
+| B06 export 100,000 triangles p95 | 12.71 ms | 1,500 ms |
+| B07 Courtyard edit to image p95 | 20.19 ms | 150 ms |
+| B08 viewer launch to first image p95 | 145.55 ms | 3,000 ms |
+| B09 growth after 10,000 extra edits | 5.86 MiB | 10 MiB |
+
+The MinGW-w64 Windows core grew 168.5 KiB over 0.16.0. The optional viewer grew 138 KiB to 4,368,896 bytes. SDL2.dll remains unchanged. All 43 lossless regional redraw comparisons matched. Full frames measured 48.26 ms p95 and incremental redraws 23.93 ms p95 in a separate paired comparison with identical hashes. The advanced lighting workload measured 71.36 ms p95. A Luma brush stroke through preview reached 76.98 ms p95.
+
+For B10 the Blender bridge created the two Atlas .blend scenes and six earlier examples. The 960 × 540 Atlas product still took 5.98 seconds with 12 samples and 755,531,776 bytes observed peak worker RSS. TwinBore took 7.16 seconds at 1280 × 720. SurfaceBoard and Solstice relocation checks passed. VRAM and time to first usable crop were not measured.
+
+## Handoff
+
+Ten ordinary Rust tests and six release OpenGL checks passed. Main implementation files include src/rig.rs, src/rig/ik.rs, src/rig/weights.rs, src/scene.rs, geometry.rs, schema.rs, project.rs, editor.rs, glb.rs, studio.rs, the Blender bridge, viewer editor/rig.rs, renderer, UI and surface shader. The source package contains tests/atlas_arm.py, tests/rig*.py and benchmark records. Previous results are in evidence/phase16/release.txt. See [packaging](PACKAGING.md).
+
+Native Windows launch and registration, NTFS safeguards, integrated GPU performance, driver behavior and human visual acceptance remain open. The next acceptance step is the [Windows run](ACCEPTANCE.md).

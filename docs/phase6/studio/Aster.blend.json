@@ -1,0 +1,47 @@
+{
+  "bytes": 2134088,
+  "elapsed_ms": 1067.518961,
+  "job_id": "j1",
+  "project": "p1",
+  "report": {
+    "adapter": "0.6.0",
+    "blender": "4.3.2",
+    "camera": "n42",
+    "conversion_ms": 434.57,
+    "exposure": 0,
+    "linked_meshes": 46,
+    "losses": [
+      "One-way copy. Vela pivots are baked into local translation and stored as metadata.",
+      "Profile modifiers are baked with recipe metadata. Primitive UVs are rebuilt. Free meshes use smooth shading.",
+      "Light energy and preset materials are approximations. No undo history is transferred."
+    ],
+    "materials": 8,
+    "objects": 57,
+    "output_ms": 5.86,
+    "preset": "product",
+    "seed": 41
+  },
+  "revision": 3,
+  "settings": {
+    "camera": "n42",
+    "crop": null,
+    "denoise": true,
+    "filename": "Aster.blend",
+    "format": "blend",
+    "height": 864,
+    "preset": "product",
+    "samples": 8,
+    "timeout_s": 900,
+    "width": 1280
+  },
+  "staging_ms": 1.547334,
+  "state": "succeeded",
+  "client_ms": 1086.66,
+  "first_process_seen_ms": 48.751271999663004,
+  "peak_worker_rss_bytes": 266141696,
+  "backend": "Cycles CPU",
+  "vram": null,
+  "source": "Aster.vela",
+  "source_sha256": "e027c02c7ecfbda2aa04f1282c404f97ad73b6a17adde3591439fbf4dc73b64a",
+  "binary_sha256": "fcaaae0cd0accc7187f2d7254fccdf0c000105a3de5b2bf18b2926eb350afe42"
+}

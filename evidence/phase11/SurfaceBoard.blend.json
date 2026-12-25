@@ -1,0 +1,62 @@
+{
+  "bytes": 5129216,
+  "elapsed_ms": 2529.065092,
+  "job_id": "j1",
+  "project": "p1",
+  "report": {
+    "adapter": "0.8.0",
+    "blender": "4.3.2",
+    "camera": "n38",
+    "conversion_ms": 1068.21,
+    "exposure": 0,
+    "lighting": {
+      "bounces": 3,
+      "hdri": "builtin",
+      "rotation_deg": 25.0,
+      "softness": 1.3,
+      "strength": 1.0
+    },
+    "linked_meshes": 37,
+    "losses": [
+      "One-way copy. Vela pivots are baked into local translation and stored as metadata.",
+      "Profile modifiers are baked with recipe metadata. Primitive UVs are rebuilt. Free meshes use smooth shading.",
+      "Light energy and preset materials are approximations. No undo history is transferred."
+    ],
+    "materials": 14,
+    "objects": 52,
+    "output_ms": 33.2,
+    "packed_maps": 14,
+    "preset": "daylight",
+    "seed": 41
+  },
+  "revision": 2,
+  "settings": {
+    "camera": "n38",
+    "crop": null,
+    "denoise": true,
+    "filename": "SurfaceBoard.blend",
+    "format": "blend",
+    "height": 675,
+    "lighting": {
+      "bounces": 3,
+      "hdri": "builtin",
+      "rotation_deg": 25.0,
+      "softness": 1.3,
+      "strength": 1.0
+    },
+    "preset": "daylight",
+    "samples": 16,
+    "timeout_s": 900,
+    "width": 1200
+  },
+  "staging_ms": 13.116641,
+  "state": "succeeded",
+  "client_ms": 2566.18,
+  "first_process_seen_ms": 44.701480000185256,
+  "peak_worker_rss_bytes": 278491136,
+  "backend": "Cycles CPU",
+  "vram": null,
+  "source": "SurfaceBoard.vela",
+  "source_sha256": "d4baa7d0ebbe7081df21382d088c130c9f0aa803e7ad97ee4bdaf451721d8d30",
+  "binary_sha256": "5d82cbd077cfb3a041ca472e8df7d7fa321ac2eb968a8392c65969ce0b554887"
+}

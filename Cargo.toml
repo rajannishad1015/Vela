@@ -1,0 +1,25 @@
+[package]
+name = "vela-mcp"
+version = "0.21.0"
+edition = "2021"
+rust-version = "1.90"
+publish = false
+
+[dependencies]
+base64="0.22"
+png="=0.17.16"
+serde_json = {version = "1.0", features = ["float_roundtrip"]}
+serde = {version = "1.0", features = ["derive","rc"]}
+glam = {version = "=0.30.9", features = ["serde"]}
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[workspace]
+members=["modules/preview","modules/render"]
+default-members=["."]
+resolver="2"

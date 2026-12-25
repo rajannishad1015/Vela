@@ -1,0 +1,4 @@
+PASS {'op': 'retopology', 'target_faces': 384} 360 closed projected quads
+PASS {'op': 'quad_remesh', 'edge_m': 0.21} 408 closed projected quads
+PASS transformed tangent +V slope [72, 155, 239, 255] isolated material, rollback, schema 10 and exact reopen
+PASS identical oriented surface, LRU misses 403 to 164

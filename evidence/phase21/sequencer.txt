@@ -1,0 +1,1 @@
+PASS strip remap, fades, constraints, pose history, static capture, bounds and animated parents

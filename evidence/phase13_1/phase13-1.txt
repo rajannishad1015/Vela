@@ -1,0 +1,60 @@
+# Vela 0.13.1 · Phase 13 performance results
+
+24 December 2026. This unsigned patch keeps the nine MCP tools, project schemas 1–7, and the [seam, UV and layer workflow](LAYERS.md). The Windows launcher now limits option 8 to numbered VelaEdit saves. R still opens Reef. The new code is in the optional renderer. The locked third-party dependency set is unchanged.
+
+## What changed
+
+When a small object moves, the viewer projects its previous and current bounds, expands the region to cover filtered shadows and redraws the affected regions in the shadow and color buffers. Opaque materials and paint updates can also use this path. The viewer still encodes the whole image. Camera changes, new geometry, hierarchy changes, picking, refraction, advanced lighting and large updates trigger full renders. Set VELA_FULL_REDRAW=1 before startup to force the original behavior. See [preview diagnostics](TOOLS.md).
+
+## Paired Courtyard test
+
+We ran the archived Linux 0.13.0 build and this release on the same host in the order old, new, new, old. Each run alternated the position of n65 using camera n583 and the studio preset. After five warmups per run we timed 100 synchronous edits through receipt and decoding of the base64 payload for a 960 × 540 JPEG. Results exclude display time. SHA-256 of the complete encoded image sequence matched across all four runs.
+
+| Courtyard | 0.13.0 | 0.13.1 |
+|---|---:|---:|
+| Measured edits | 200 | 200 |
+| Median | 28.49 ms | 14.67 ms |
+| p95 | 33.95 ms | 17.77 ms |
+| Color pixels redrawn per edit | 518,400 | 81,088 |
+
+This workload used 84.4% fewer color pixels and p95 fell 47.6%. The earlier release report recorded 188.64 ms on another run in a different environment. That result cannot establish the patch speedup. The 150 ms target was met on this Linux host. Hardware performance remains open.
+
+A separate lossless test compared two 0.13.1 workers, one forced to redraw fully. All 43 PNG pairs matched byte for byte, including 31 Courtyard frames, eight Reef frames and four Solstice frames. Coverage includes movement, multiple edits, camera and preset changes, paint and layer visibility, and lighting. See [reproduction steps](PACKAGING.md). The source archive contains evidence/phase13_1 with raw timing samples, frame comparisons, diagnostic logs, two Courtyard images and the historical 0.13.0 report.
+
+## Release checks
+
+Linux 6.18.64 x86-64, nine visible CPUs, Python 3.12.16 and Rust 1.90 with locked release builds. Offscreen SDL used Mesa llvmpipe software rendering. Power, scheduling and caches were uncontrolled. The independent checks below used separate runs from the paired study. Some verification tasks overlapped. Windows GNU binaries were cross-compiled with MinGW-w64.
+
+| Check | Measured | Target |
+|---|---:|---:|
+| B01 Windows core | 2,148,352 bytes | 25 MiB |
+| B01 Linux core | 2,254,448 bytes | 25 MiB |
+| B02 idle private resident after 30 s | 2.86 MiB | 80 MiB |
+| B03 discovery p95 | 12.00 ms | 750 ms |
+| B04 move one of 1,000 p95 | 0.060 ms | 15 ms |
+| B05 create 1,000 links p95 | 3.41 ms | 200 ms |
+| B06 export 100,000 triangles p95 | 6.05 ms | 1,500 ms |
+| B07 Courtyard edit to preview p95 | 17.31 ms | 150 ms |
+| B08 viewer launch to first image p95 | 167.66 ms | 3,000 ms |
+| B09 memory growth over 10,000 edits after history fills | 5.88 MiB | 10 MiB |
+
+B03 and B08 used 30 launches. B04–B07 used 100 samples. The B07/B08 worker peak RSS was 88,812 KiB. Solstice edit to snapshot p95 was 54.15 ms with surfaces and 72.29 ms with advanced lighting. The Windows core has the same byte count as before. The optional viewer grew by 8,192 bytes to 4,034,560 bytes. SDL2.dll remains 1,785,344 bytes.
+
+## Editing and interchange
+
+| Linux workload | Median | p95 |
+|---|---:|---:|
+| Unfold cube | 0.043 ms | 0.067 ms |
+| Transform UV island | 0.043 ms | 0.055 ms |
+| Paint with two 512 overlays | 2.21 ms | 2.47 ms |
+| Paint with four 1024 Reef overlays | 11.78 ms | 20.96 ms |
+| Reef stroke through changed image | 33.14 ms | 47.26 ms |
+| Cached drag overlay | 4.76 ms | 6.12 ms |
+| Forced viewport redraw | 9.84 ms | 12.97 ms |
+| Courtyard orbit | 12.01 ms | 16.13 ms |
+
+The layer benchmark uses five warmups and 100 samples per workload. The last Reef update sent one map and no geometry. The drag test made 100 overlay updates without a scene redraw. Ten ordinary Rust tests and two separate release OpenGL tests passed. Khronos validation reported zero errors and warnings for seven GLBs. Independent Blender imports covered Reef, DuskKey, CutBlock, TwinBore and earlier fixtures. Studio generated four .blend files and the relocation check passed.
+
+The system Blender build failed one denoised image job. The official Blender 4.3.2 distribution completed the TwinBore 1280 × 720, 12-sample image in 6.30 s with 1,077,002,240 bytes observed peak worker RSS. Blender is optional and runs in a separate process.
+
+Native Windows installation, registration, saves, physical GPU timing and owner visual review remain open. See [acceptance](ACCEPTANCE.md). Seam unfolding still targets developable patches. Curved stretch minimization, reprojection and painting channels beyond base color remain outside this phase.

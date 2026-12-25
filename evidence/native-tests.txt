@@ -1,0 +1,31 @@
+   Compiling vela-mcp v0.8.0 (<build>/vela8)
+   Compiling vela-view v0.8.0 (<build>/vela8/modules/preview)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.06s
+     Running unittests src/lib.rs (target/debug/deps/vela_mcp-8d9c2430c06598c6)
+
+running 3 tests
+test geometry::tests::winding_and_normals ... ok
+test profile::tests::closed_shells_and_mirrored_winding ... ok
+test lighting::tests::round_trip ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/debug/deps/vela_mcp-f13c922a43a2aa35)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/vela_view-3e88762feb9b31ba)
+
+running 1 test
+test orbit_and_pick ... ignored, OpenGL 3.3 integration test
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests vela_mcp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

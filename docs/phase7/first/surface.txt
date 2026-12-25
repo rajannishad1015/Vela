@@ -1,0 +1,12 @@
+host Linux-6.18.64-x86_64-with-glibc2.41
+binary 0e58cb5ef5b6c7f95162a0dc11155f1728d4b4a5cddf238e14cff6111f483341
+worker b4526fe5204e514c5008aa3759adbd1e365df897a26b477d8b76d831fbee7a86
+fixture 5158a47a508fc1a8fed309674813ce80dd781e1c6b13f3dc35f7c1e8faad0d66
+lock 9ed8f08d157f0c7b10992b0cd91a717baabcd855bc6327904f261e553db06a5c
+failures 0
+method 105 alternating cedar UV edits, first 5 discarded per series. Includes stdio and JPEG decoding from base64. Default shader cache.
+edit_only {'n': 100, 'median_ms': 0.15888950000000002, 'p95_ms': 0.306823, 'max_ms': 2.299219}
+first_ms 201.433125
+initial {'camera': 'n583', 'changed_nodes': 685, 'draw_batches': 15, 'elapsed_ms': 200.218127, 'height': 540, 'lights': 4, 'mime': 'image/jpeg', 'objects': 657, 'preset': 'dusk', 'project': 'p1', 'renderer': 'llvmpipe (LLVM 19.1.7, 256 bits)', 'revision': 109, 'selected': None, 'sent_geometry': 158, 'sent_maps': 12, 'texture_bytes': 786432, 'texture_count': 12, 'texture_uploads': 12, 'triangles': 82220, 'width': 960, 'worker_ms': 129.152429}
+edit_and_snapshot {'n': 100, 'median_ms': 71.8267085, 'p95_ms': 107.562106, 'max_ms': 157.640953}
+warm {'camera': 'n583', 'changed_nodes': 1, 'draw_batches': 15, 'elapsed_ms': 81.922678, 'height': 540, 'lights': 4, 'mime': 'image/jpeg', 'objects': 657, 'preset': 'dusk', 'project': 'p1', 'renderer': 'llvmpipe (LLVM 19.1.7, 256 bits)', 'revision': 214, 'selected': None, 'sent_geometry': 0, 'sent_maps': 0, 'texture_bytes': 786432, 'texture_count': 12, 'texture_uploads': 0, 'triangles': 82220, 'width': 960, 'worker_ms': 81.007568}
