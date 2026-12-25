@@ -1,28 +1,77 @@
+<div align="center">
+
+<img src="media/mark.svg" alt="Vela Logo" width="76" />
+
 # Vela
 
-A local 3D engine in Rust for the Model Context Protocol (MCP). Create a scene, change it by object ID, inspect the result and export a GLB. The editor, physics solver and standalone path tracer work without Blender.
+**A local 3D engine in Rust for the Model Context Protocol (MCP)**
 
-![Vela demo reel showing a coastal villa, waves made from linked columns, a flying game and a cloth simulation](media/vela.gif)
+Create scenes, edit by stable object ID, simulate physics, path-trace locally, and export GLB — all without Blender.
 
-**[Play Slipstream](demos/README.md#slipstream)** · **[Build Vela](#build)** · **[Tool reference](docs/TOOLS.md)** · **[Measurements](docs/RESULTS.md)**
+<p>
+  <img alt="Rust 1.90+" src="https://img.shields.io/badge/Rust-1.90%2B-orange?logo=rust&logoColor=white" />
+  <img alt="MCP Server" src="https://img.shields.io/badge/MCP-9%20Tools-1f6feb?logo=modelcontextprotocol&logoColor=white" />
+  <img alt="Core Size" src="https://img.shields.io/badge/Core-2.80%20MiB%20(Win%20x64)-2da44e" />
+  <img alt="p95 Batch Latency" src="https://img.shields.io/badge/p95%20Latency-19.43%20ms-8957e5" />
+  <img alt="Export GLB" src="https://img.shields.io/badge/Export-GLB%20%7C%20PNG%20%7C%20.vela-d29922" />
+</p>
 
-## Three projects to try
+**[Demo Samples](#-demo-samples)** · **[Three Projects](#-featured-projects)** · **[Quick Start](#-quick-start)** · **[MCP Tools](#-mcp-tool-reference)** · **[Performance](#-performance--renders)** · **[Docs](#-documentation)**
 
-| Scene | What to look for | Files |
-|---|---|---|
-| [Tide House](media/tide.png) | The 372-node villa uses separate cedar screens, canopy panels and fronds. Change one without rebuilding the whole house. | [Project](demos/Tide.vela) · [GLB](demos/Tide.glb) |
-| [Kilofield](media/kilofield.png) | A grid of 1,000 linked boxes. Every column shares one mesh and has its own transform. | [Project](demos/Kilofield.vela) · [GLB](demos/Kilofield.glb) |
-| [Slipstream](media/slipstream.jpg) | A browser game that reads both the jet and the ten gate positions from a Vela export. | [Game file](demos/Slipstream.html) · [Project](demos/Slipstream.vela) · [GLB](demos/Slipstream.glb) |
+<br />
 
-## Demo Samples
+<img src="media/vela.gif" alt="Vela demo reel showing a coastal villa, waves made from linked columns, a flying game and a cloth simulation" width="100%" />
 
-| [3D Villa Booking Website (Villa Soleil)](https://github.com/rajannishad1015/3D-Villa-Booking-Website-Advanced) | [Solar System — Interactive 3D Observatory](https://github.com/rajannishad1015/Solar-System) |
+<sub><i>Vela demo reel — coastal villa, linked-column wave field, browser flying game, and cloth simulation.</i></sub>
+
+</div>
+
+---
+
+## ✨ Demo Samples
+
+Explore live 3D showcase projects rendered with interactive WebGL2 & custom GLSL shaders:
+
+| [🏡 Villa Soleil — 3D Villa Booking Website](https://github.com/rajannishad1015/3D-Villa-Booking-Website-Advanced) | [🪐 Solar System — Interactive 3D Observatory](https://github.com/rajannishad1015/Solar-System) |
 | :---: | :---: |
 | [![Villa Soleil 3D Demo](https://raw.githubusercontent.com/rajannishad1015/3D-Villa-Booking-Website-Advanced/main/assets/demo.gif)](https://github.com/rajannishad1015/3D-Villa-Booking-Website-Advanced) | [![Solar System 3D Demo](https://raw.githubusercontent.com/rajannishad1015/Solar-System/main/demo.gif)](https://github.com/rajannishad1015/Solar-System) |
+| Real-time Mediterranean villa showcase with planar reflections, caustics, volumetric fire & live booking flow. | Real-time 3D solar system with procedural GLSL shaders, atmospheric scattering, rings & post-processing. |
+| **[View Repository →](https://github.com/rajannishad1015/3D-Villa-Booking-Website-Advanced)** | **[View Repository →](https://github.com/rajannishad1015/Solar-System)** |
 
-## Build
+---
 
-Use Rust 1.90 or newer. The default build produces the headless MCP executable. Run from the repository root and use a new, local directory for outputs.
+## 🎮 Featured Projects
+
+Ready-to-open `.vela` scenes and GLB exports included right in [`demos/`](demos/):
+
+| Preview | Scene | What to Look For | Assets |
+| :---: | :--- | :--- | :--- |
+| <img src="media/tide.png" width="180" alt="Tide House" /> | **Tide House** | A 372-node villa with separate cedar screens, canopy panels, and fronds. Edit any part without rebuilding the whole house. | [`.vela`](demos/Tide.vela) · [`.glb`](demos/Tide.glb) |
+| <img src="media/kilofield.png" width="180" alt="Kilofield" /> | **Kilofield** | A grid of 1,000 linked columns sharing a single mesh resource, each with its own transform. | [`.vela`](demos/Kilofield.vela) · [`.glb`](demos/Kilofield.glb) |
+| <img src="media/slipstream.jpg" width="180" alt="Slipstream" /> | **Slipstream** | A playable browser game reading both the jet and all ten gate positions straight from a Vela export. | [**Play HTML**](demos/Slipstream.html) · [`.vela`](demos/Slipstream.vela) · [`.glb`](demos/Slipstream.glb) |
+
+> See **[demos/README.md](demos/README.md#slipstream)** for controls and instructions to run Slipstream.
+
+---
+
+## 🧩 Key Capabilities
+
+| Category | Highlights |
+| :--- | :--- |
+| **Scene & Modeling** | Stable object IDs, groups & instancing, linked arrays, profiles, procedural meshes, loop cuts, knife, snapping, and modifier stacks. |
+| **Sculpt & Retopo** | Adaptive sculpting, multires detail levels, masks, voxel remeshing, quad remeshing, decimation, and normal map baking. |
+| **Materials & Painting** | PBR materials (`color`, `metallic`, `roughness`, `transmission`, `ior`), normal/base maps, UV seams/unfolding/packing, and layered texture painting. |
+| **Rigging & Animation** | Armatures, auto-weights, IK constraints, pose libraries, Bézier keyframes, animation layers, motion paths, and retargeting. |
+| **Physics & Rendering** | Built-in physics solver with snapshot baking, standalone CPU/GPU path tracer, GLB export, and optional Blender Cycles bridge. |
+
+---
+
+## 🚀 Quick Start
+
+Requires **Rust 1.90+**. Run commands from the repository root and point outputs to a fresh local directory.
+
+<details open>
+<summary><b>1. Build the Headless MCP Executable</b></summary>
 
 ```sh
 cargo build --locked --release
@@ -30,7 +79,13 @@ mkdir -p exports
 ./target/release/vela-mcp --root "$PWD/exports" --doctor
 ```
 
-For the viewport and renderer, install the SDL2 development library, then build the workspace. On Windows use a matching SDL2 import library, set VELA_SDL_LIB to its directory and put SDL2.dll next to the worker executables. The .cmd launchers in windows are for the assembled distribution.
+</details>
+
+<details>
+<summary><b>2. Build the Viewport & Standalone Renderer (SDL2 required)</b></summary>
+
+Install the SDL2 development library, then build the full workspace.  
+*On Windows:* use a matching SDL2 import library, set `VELA_SDL_LIB` to its directory, and place `SDL2.dll` next to the worker executables. (The `.cmd` launchers in [`windows/`](windows/) are for the assembled distribution.)
 
 ```sh
 cargo build --locked --release --workspace
@@ -39,11 +94,14 @@ cp demos/Tide.vela examples/Aurelia.vela exports/
 ./target/release/vela-render exports Aurelia.vela Draft.png cpu 480 288 6 4 clean first 68
 ```
 
-The CPU command requires no GPU or display. The binary still links SDL2. Pick a fresh output name when repeating a render.
+> The CPU render command requires no GPU or display (the binary still links SDL2). Use a fresh output filename when repeating a render.
 
-## Connect an MCP client
+</details>
 
-Start the executable over local stdio using absolute paths. For a client that reads a JSON server map, replace the sample paths with the ones on your machine.
+<details>
+<summary><b>3. Connect an MCP Client</b></summary>
+
+Start Vela over local `stdio` using absolute paths. Replace the sample paths below with paths on your machine:
 
 ```json
 {
@@ -56,28 +114,77 @@ Start the executable over local stdio using absolute paths. For a client that re
 }
 ```
 
-Try this request in a new session.
+**Try this prompt in a new session:**
 
-> Create a box named Plinth, 2 m wide, 1 m deep and 0.2 m high. Put its base on the floor. Inspect its position, then save a copy as Plinth.vela and export Plinth.glb.
+> *Create a box named Plinth, 2 m wide, 1 m deep and 0.2 m high. Put its base on the floor. Inspect its position, then save a copy as `Plinth.vela` and export `Plinth.glb`.*
 
-The server exposes nine tools. Use vela_status for the current revision, vela_edit to submit an atomic batch, and vela_history to undo it. The [protocol guide](docs/TOOLS.md) explains the remaining tools.
+</details>
 
-## Performance and boundaries
+---
 
-On a Linux x64 host with nine visible CPUs, a local client added 1,000 linked copies in **19.43 ms at p95** across 100 runs. The measurement covers one batch and its reply. Process startup, drawing and GLB export are excluded. See the [raw samples](evidence/benchmark-Linux.json) and [benchmark code](tests/bench.py).
+## 🛠️ MCP Tool Reference
 
-The Windows x64 core in the 0.22 distribution is **2.80 MiB**. The viewport and native renderer are separate executables. The core and viewport retain their 0.21 version strings. Native Windows and physical GPU performance have yet to be verified.
+Vela exposes **9 revision-guarded tools** over stdio. Every edit batch is atomic — all operations commit together or roll back together.
 
-![Vela CPU render of fluted vessels, metal and glass](evidence/Aurelia.png)
+<details>
+<summary><b>Expand all 9 MCP Tools</b></summary>
 
-**Aurelia** · 1120 × 672 · 96 samples per pixel · CPU render in 229 s during concurrent builds. The [native renderer](docs/RENDER.md) uses a saved project. The MCP tool vela_render still calls the optional [Blender bridge](docs/STUDIO.md).
+| Tool | Purpose |
+| :--- | :--- |
+| `vela_status` | Current project, revision, dirty state, limits, history remaining, and capabilities. |
+| `vela_project` | Create (`new`), open (`open`), snapshot (`save_copy`), and recover project generations. |
+| `vela_inspect` | Paginated inspection of transforms, world matrices, bounds, tags, stacks, rigs, and clips. |
+| `vela_edit` | Submit an atomic revision-guarded batch of operations (supports `dry_run` preview). |
+| `vela_history` | Undo or redo committed batches within the local session. |
+| `vela_preview` | Open/close the live viewport window, capture snapshots, or check preview status. |
+| `vela_export` | Export `glb` (with optional sampled animation), `texture`, `normal`, or `blend` files. |
+| `vela_render` | Schedule a local Cycles PNG render via the optional [Blender bridge](docs/STUDIO.md). |
+| `vela_job` | Poll status or cancel an active render job. |
 
-## Documentation
+Read the complete protocol contract and operation list in **[`docs/TOOLS.md`](docs/TOOLS.md)**.
 
-- [Demos and controls](demos/README.md) · [Release notes](RELEASE_NOTES.md) · [Contributing](CONTRIBUTING.md)
-- [Mesh editing](docs/EDITING.md) · [Modeling](docs/MODELING.md) · [Sculpting](docs/SCULPT.md) · [Retopology](docs/RETOPO.md)
-- [Materials](docs/SURFACES.md) · [Lighting](docs/LIGHTING.md) · [Texture painting](docs/PAINTING.md)
-- [Rigging](docs/RIGGING.md) · [Animation](docs/ANIMATION.md) · [Sequencing](docs/SEQUENCING.md) · [Physics](docs/PHYSICS.md)
-- [Recovery](docs/RECOVERY.md) · [Acceptance checks](docs/ACCEPTANCE.md) · [Packaging](docs/PACKAGING.md)
+</details>
 
-Third-party notices are under [licenses](licenses/). They apply to the listed components. No project-wide reuse license has been selected.
+---
+
+## 📊 Performance & Renders
+
+<div align="center">
+
+<img src="evidence/Aurelia.png" alt="Vela CPU render of fluted vessels, metal and glass" width="90%" />
+
+<sub><b>Aurelia</b> · `1120 × 672` · `96 spp` · Standalone CPU path tracer in `229 s` during concurrent builds.</sub>
+
+</div>
+
+<br />
+
+| Metric | Measured Result | Notes |
+| :--- | :--- | :--- |
+| **1,000 Linked Copies Batch** | **`19.43 ms` at p95** | Across 100 runs on Linux x64 (9 visible CPUs). Covers one batch & reply; excludes startup, drawing, and GLB export. |
+| **Windows x64 Core Binary** | **`2.80 MiB`** | In the 0.22 distribution. Viewport and native renderer are separate executables. |
+| **Verification & Raw Data** | [benchmark-Linux.json](evidence/benchmark-Linux.json) | Benchmark harness in [`tests/bench.py`](tests/bench.py) · Full notes in [`docs/RESULTS.md`](docs/RESULTS.md). |
+
+> **Status Note:** Core and viewport retain their `0.21` version strings. The MCP tool `vela_render` calls the optional [Blender bridge](docs/STUDIO.md), while the standalone [`vela-render`](docs/RENDER.md) binary renders saved `.vela` files natively. Native Windows and physical GPU performance have yet to be verified.
+
+---
+
+## 📚 Documentation
+
+| Area | Guides |
+| :--- | :--- |
+| **Getting Started** | [Demos & Controls](demos/README.md) · [Tool Reference](docs/TOOLS.md) · [Measurements](docs/RESULTS.md) · [Release Notes](RELEASE_NOTES.md) · [Contributing](CONTRIBUTING.md) |
+| **Geometry & Detail** | [Mesh Editing](docs/EDITING.md) · [Modeling](docs/MODELING.md) · [Modifiers](docs/MODIFIERS.md) · [Profiles](docs/PROFILES.md) · [Sculpting](docs/SCULPT.md) · [Detail](docs/DETAIL.md) · [Retopology](docs/RETOPO.md) |
+| **Look & Rendering** | [Surfaces](docs/SURFACES.md) · [Lighting](docs/LIGHTING.md) · [Texture Painting](docs/PAINTING.md) · [Layers & UVs](docs/LAYERS.md) · [Native Renderer](docs/RENDER.md) · [Blender Bridge](docs/STUDIO.md) |
+| **Motion & Sim** | [Rigging](docs/RIGGING.md) · [Animation](docs/ANIMATION.md) · [Sequencing](docs/SEQUENCING.md) · [Physics](docs/PHYSICS.md) |
+| **Reliability & Ops** | [Recovery](docs/RECOVERY.md) · [Acceptance Checks](docs/ACCEPTANCE.md) · [Packaging](docs/PACKAGING.md) |
+
+---
+
+<div align="center">
+
+Third-party notices are located under [`licenses/`](licenses/) and apply to the listed components. No project-wide reuse license has been selected.
+
+**[↑ Back to Top](#vela)**
+
+</div>
