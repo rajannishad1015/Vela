@@ -1,0 +1,12 @@
+/target/
+/bin/
+/exports/
+/studio-output/
+/demos/field-frames/
+__pycache__/
+*.pyc
+*.part
+*.exe
+*.dll
+.env
+.DS_Store
