@@ -1,5 +1,31 @@
 # Package verification
 
+## Phase 28 · Geometry Nodes
+
+Follow the Phase 26 build order. Use python tools/phase28_proof.py /path/to/0.27/bin/vela-render-cpu for the current hashes and comparison. Collect the Phase 28 acceptance logs and validator reports under evidence/phase28. Save nodes.py, stack.py and nodes_preview.py output as nodes.txt, stack.txt and preview.txt respectively. Collect benchmark JSON in an isolated directory before copying it here. Preserve older evidence. Run tools/package.py with --out pointing at a new directory and --sdl pointing at SDL2.dll. Full editions include Helix.vela, Helix.glb, the guide and two images. Check G in the Windows viewport menu. CPU-only Windows ships the offline renderer.
+
+## Phase 27 · Modifier stack
+
+Build as in Phase 26. Run python tools/phase27_proof.py /path/to/0.26/bin/vela-render-cpu to record the current binaries and compare fixed Cala frames. Keep previous evidence unchanged. Use a temporary benchmark directory for the new B01–B09 records and copy the resulting JSON files into evidence/phase27. Run tests/stack.py and save stdout to stack.txt there. Include GL and integration evidence, the Finch validator report and independent import. Run tools/package.py with the same --out and --sdl parameters. The full Windows and Linux distributions include Finch and the modifier editor. The CPU Windows archive only renders.
+
+## Phase 26 · Advanced mesh editing
+
+Build the locked workspace for Linux and Windows GNU x64. First build vela-render with --no-default-features and copy that executable to vela-render-cpu with the matching extension. Then build --workspace. Record current hashes with python tools/phase26_proof.py /path/to/0.25.0/bin/vela-render-cpu. Keep old measurements tied to the original 0.25.0 hashes in evidence/phase26/baseline.json. Use the existing tools/package.py --out and --sdl options. Full editions include Facet. The CPU-only bundle remains a separate renderer. Run each release check on new binaries before replacing evidence.
+
+## Phase 25 · Outdoor rendering
+
+Build the 0.25 workers in both configurations as in Phase 23. Preserve 0.21 MCP and viewport hashes. Keep acceptance, adaptive, cpu-only, relief, relief-cpu, outdoor and outdoor-cpu logs as .txt under evidence/phase25. Save render_pair.py output as pair.json and outdoor_bench.py output as timing.json. Both packages require Cala.vela and Twilight.hdr. Regenerate Cala only in a disposable checkout with python tests/cala.py target/release/vela-mcp. Preserve the three camera IDs and water plane. Recheck P, G, H, W and F against the extracted launchers.
+
+## Phase 24 · Surface detail and reflections
+
+Follow the 0.23 build sequence below for 0.24.0. Save the new verification logs in evidence/phase24 as acceptance.txt, adaptive.txt, cpu-only.txt, relief.txt and relief-cpu.txt. Store the benchmark JSON as timing.json. Retain the unchanged core and viewer. The CPU package now includes SurfaceBoard. Both Windows launchers require M, the three prior choices and all sampling policies. Use a new output directory for each release.
+
+## Phase 23 · Adaptive rendering
+
+Use the 0.21 core and viewport binaries with matching evidence. Build vela-render alone in release mode with --locked --no-default-features, copy it as vela-render-cpu next to the release binary and rebuild with default features. Repeat for x86_64-pc-windows-gnu with the .exe suffix. The full Windows build requires the SDL2 import library. Preserve the previous worker separately for comparison. Follow [renderer checks](RENDER.md) and store their output in evidence/phase23. Regenerate view, surface and lighting benchmarks against the new lock file.
+
+Run python tools/package.py --out NEW_DIRECTORY --sdl PATH_TO_SDL2_DLL from the source root. It builds three archives twice, verifies manifests, checks the Windows import tables and launchers and exercises the extracted Linux binaries. The CPU Windows edition includes the worker, two scenes, license texts and a launcher. The full editions include demos and the existing application. Historical instructions below describe their original releases.
+
 ## Phase 22 · Native rendering
 
 Build vela-render 0.22 alongside the unchanged 0.21 core and viewer. Use the locked release workspace and the existing SDL2 path on both platforms. Follow [render checks](RENDER.md). Save acceptance output under evidence/phase22/acceptance.txt. Verify the optional renderer binary and Start-Render.cmd in the ZIP. Repeat the original package checks. The renderer, viewer and core are independently versioned.

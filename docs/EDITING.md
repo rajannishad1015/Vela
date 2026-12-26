@@ -1,4 +1,12 @@
-# Vela 0.17 · Interactive mesh editing
+# Vela 0.28 · Interactive mesh editing
+
+## Phase 28 · Geometry Nodes
+
+Use the [node guide](NODES.md) for the Helix example, socket types, limits and a complete vela_edit request. Add geometry_nodes through modify_mesh or press Tab, H and add a Geometry Nodes modifier. The graph is editable until applied. Update commits the draft. Use vela_inspect with the stack field to read the saved graph. This step requires schema 18 even when disabled.
+
+Read [the modifier stack guide](STACK.md) for mirror and array, the editable modifier panel, stack operations in modify_mesh and schema 17. In Edit mode press H to open or close Modifiers.
+
+See [Phase 26 mesh editing](REGIONS.md) for multi-face extrusion, inset and deletion, fill, bridge, dissolve and collapse. The commands use modify_mesh. Geometry using these steps requires schema 16.
 
 See [rigging](RIGGING.md) for armature, auto_weights, weight_paint, pose_bone, ik, clear_ik, reset_pose, unbind and rig inspection. Rig after modeling. Save .vela to keep live IK constraints. GLB and Studio transfer the solved pose and editable skin.
 
@@ -40,7 +48,7 @@ On Windows extract the entire archive to a writable local NTFS folder. Run Check
 | Local direction | Drag an arrow or its letter. X, Y or Z sets an axis. Repeat the key or click Free to unlock |
 | Measured movement | Select an axis and adjust the signed metre slider. Move + applies that value and Move − reverses it |
 | One face | E extrudes by the signed distance, I scales a new inner cap, Delete removes the face and opens the boundary |
-| Navigate | Right drag orbits in edit mode. In object mode left drag orbits and right drag pans. Middle drag pans in either mode. Wheel zooms, F frames the object, Home fits the scene |
+| Navigate | Right drag orbits in edit mode. In object mode left drag orbits and right drag pans. Middle drag pans in either mode. Wheel zooms, F frames the object outside edge mode, Home fits the scene |
 | Display | V cycles presets. Numpad 1, 3 and 7 select front, side and top. Entering edit mode clears a pinned comparison |
 | History | Ctrl+Z undoes. Ctrl+Shift+Z or Ctrl+Y redoes. History steps clear component selection |
 | Save | Ctrl+S writes a fresh .vela generation. The title-bar close button prompts for outstanding edits |

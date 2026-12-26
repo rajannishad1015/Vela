@@ -1,4 +1,28 @@
-# Phase 22 acceptance · 0.22.0
+# Release acceptance · Vela 0.28.0
+
+## Phase 28 · F01, F03, F05, F06, F07, F08, F09, F10 and F11
+
+Run tests/nodes.py, tests/nodes_replay.py, tests/nodes_preview.py and tests/editor.py with the release core. Verify all socket types, stable IDs, seed replay, field fan-out, rejected cycles, point and graph limits, atomic rollback, bake, undo and redo. Reopen all fixtures and check the documented example. Run cargo test --workspace and the ignored vela-view tests with a working GL context, one thread at a time. Check socket clicks, Update and one changed mesh on Helix. Undo must restore identical pixels. Validate Helix.glb and run tests/helix_import.py in Blender. Check the CPU Cala frame, old modifier tests and timing records before packaging.
+
+## Phase 27 · F01, F03, F05, F06, F07, F08, F09, F10 and F11
+
+Run tests/stack.py, tests/editor.py and tests/stack_preview.py with the release core and matching viewport. Confirm one changed resource on Finch, identical undo pixels, state after reload, correct winding and size limits. Run the seven ignored viewport tests with one thread and inspect the captured stack. Validate examples/Finch.glb with tests/validate.cjs and run tests/finch_import.py in Blender. Run previous release gates and update measurements separately for each platform.
+
+## Phase 26 · Polygon edits
+
+Run tests/regions.py and tests/editor.py against the release MCP binary. Exercise all seven operations, rejected inputs, UV protection, dry run, linked copies, history and stable export. Run the full workspace tests and the six ignored viewport tests with one test thread. Validate Facet.glb with tests/validate.cjs and run tests/region_import.py in Blender. Require nine closed keycaps with consistent winding and the expected signed volumes. Compare a fixed CPU frame with 0.25.0 and run both renderer configurations. Native Windows and physical graphics acceptance remain open.
+
+## Phase 25 · Outdoor rendering
+
+Run tests/outdoor.py for the CPU-only and full workers and use --compute on the latter. Check new camera settings, flat and refracted water, sun occlusion, caustic response, rotated HDR files, fallback, invalid settings, unsupported paths and no-overwrite. Retest all older worker behavior and compare the identical studio fixture with 0.24. Inspect the output at the pool edge and on the submerged steps. Test native Windows and physical GPU drivers separately.
+
+## Phase 24 · Surface detail and reflections
+
+Repeat the protected-output, sampling, fallback and compute suites. Run tests/detail_render.py with each worker and with --compute on the full build. Verify normal-only materials, zero strength, transformed UVs and absent maps. Unit tests exercise mirrored tangents, degenerate UVs, wrapped sampling, highlight shape and guide continuity. Compare 0.23 and 0.24 with tests/detail_bench_render.py. Inspect fine ridges and residual grain. Verify A, C, S and M on native Windows and record hardware separately.
+
+## Phase 23 · Adaptive rendering
+
+Run the historical renderer checks and tests/adaptive.py on both workers. Check default and explicit fixed output, caps below twelve, early stops on a nonmultiple of four, CPU fallback, invalid input, strict GPU failure on CPU-only builds and repeatable PNG bytes. Exercise partial bands and compare used paths and RGB error on both backends. Check nearest and shadow hits against exhaustive triangle scans. Report timings with image error. Keep physical GPU and native Windows validation separate.
 
 ## Phase 22 · Native rendering
 

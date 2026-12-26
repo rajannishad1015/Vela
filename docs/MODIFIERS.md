@@ -1,4 +1,12 @@
-# Phase 9 · Native polygon editing
+# Vela 0.28 · Native polygon editing
+
+## Phase 28 · Geometry Nodes
+
+Use the [node guide](NODES.md) for the Helix example, socket types, limits and a complete vela_edit request. Add geometry_nodes through modify_mesh or press Tab, H and add a Geometry Nodes modifier. The graph is editable until applied. Update commits the draft. Use vela_inspect with the stack field to read the saved graph. This step requires schema 18 even when disabled.
+
+Read [the modifier stack guide](STACK.md) for mirror and array, the editable modifier panel, stack operations in modify_mesh and schema 17. In Edit mode press H to open or close Modifiers.
+
+See [Phase 26 mesh editing](REGIONS.md) for multi-face extrusion, inset and deletion, fill, bridge, dissolve and collapse. The commands use modify_mesh. Geometry using these steps requires schema 16.
 
 See [rigging](RIGGING.md) for armature, auto_weights, weight_paint, pose_bone, ik, clear_ik, reset_pose, unbind and rig inspection. Rig after modeling. Save .vela to keep live IK constraints. GLB and Studio transfer the solved pose and editable skin.
 

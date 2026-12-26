@@ -1,5 +1,17 @@
 # Studio · Vela 0.21
 
+## Phase 25 · Outdoor rendering
+
+The sun, custom sky, ocean optics, lens and grading arguments in the [native worker](RENDER.md) are separate from Blender jobs. The Studio adapter keeps its existing lighting object and camera behavior.
+
+## Phase 24 · Surface detail and reflections
+
+The new shading and denoising apply to the native PNG renderer. Blender jobs continue to use their existing material conversion, settings and renderer.
+
+## Phase 23 · Adaptive rendering
+
+The separate native worker supports adaptive sampling with a CPU-only build. Its settings apply to native PNG jobs only. Blender Studio jobs continue to use their own renderer and sample controls.
+
 ## Phase 22 · Native rendering
 
 The standalone [native renderer](RENDER.md) can produce a PNG without Blender. Use the Studio bridge below for Blender-specific files and Cycles jobs.

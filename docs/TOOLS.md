@@ -1,4 +1,24 @@
-# Vela 0.21 · Tool reference
+# Vela 0.28 · Tool reference
+
+## Phase 28 · Geometry Nodes
+
+Use the [node guide](NODES.md) for the Helix example, socket types, limits and a complete vela_edit request. Add geometry_nodes through modify_mesh or press Tab, H and add a Geometry Nodes modifier. The graph is editable until applied. Update commits the draft. Use vela_inspect with the stack field to read the saved graph. This step requires schema 18 even when disabled.
+
+Read [the modifier stack guide](STACK.md) for mirror and array, the editable modifier panel, stack operations in modify_mesh and schema 17. In Edit mode press H to open or close Modifiers.
+
+See [Phase 26 mesh editing](REGIONS.md) for multi-face extrusion, inset and deletion, fill, bridge, dissolve and collapse. The commands use modify_mesh. Geometry using these steps requires schema 16.
+
+## Phase 25 · Outdoor rendering
+
+Use a saved .vela copy and the existing mesh ID for water. All additional key=value options belong to the standalone [render worker](RENDER.md). The nine MCP schemas and saved camera properties remain unchanged.
+
+## Phase 24 · Surface detail and reflections
+
+The same saved material slots drive the native renderer. Use base_map, normal_map, normal_strength, uv_scale and uv_offset on a material, then save_copy before launching the renderer. There are no new MCP arguments. See [surface inputs](SURFACES.md).
+
+## Phase 23 · Adaptive rendering
+
+Use the existing save_copy workflow below. Pass adaptive or fine as the final argument of the standalone renderer after the radius. Sampling and the reported path count are per render. Project history, MCP requests and schema versions stay unchanged.
 
 ## Phase 22 · Native rendering
 

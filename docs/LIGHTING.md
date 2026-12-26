@@ -1,5 +1,13 @@
 # Lighting · Vela 0.17
 
+## Phase 25 · Outdoor rendering
+
+For final PNGs in Vela 0.25, see [native lighting and lens settings](RENDER.md). Native HDR uses the same validated RGBE inputs as the viewport. The physical sky and directional sunlight are separate controls. The viewport controls below retain their existing meaning.
+
+## Phase 24 · Surface detail and reflections
+
+The [native renderer](RENDER.md) uses a GGX highlight for direct lights with a roughness adjustment for the light radius. Its studio environment is independent of the viewport lighting controls described below.
+
 ## Start with Solstice
 
 In a clean MCP session call vela_project with the current project and expected_revision. Use the actual revision returned by open. The included villa opens at revision 4. Avoid discarding unsaved work.

@@ -1,5 +1,13 @@
 # Materials · Vela 0.17
 
+## Phase 25 · Outdoor rendering
+
+For an optical water interface, select a horizontal plane by node ID in the [native renderer](RENDER.md). The command overrides the surface only during rendering. Existing transmission materials retain the 0.24 behavior. The caustic approximation is specific to one water surface.
+
+## Phase 24 · Surface detail and reflections
+
+The [native renderer](RENDER.md) now reads both base and OpenGL tangent-space normal maps. A normal map can be used alone. Set normal_strength to zero to disable relief. UV repeats use bilinear filtering. The effect changes shading and leaves the silhouette and collision mesh unchanged. Test the same material under the chosen final renderer because lighting differs across backends.
+
 See [Phase 16 retopology and baking](RETOPO.md) for retopology, quad_remesh, optimize_mesh, bake_normals and PNG normal export. Press T in Edit or Sculpt to open the panel.
 
 See [manual seams, UV editing and paint layers](LAYERS.md). Schema 7 preserves these edits. Previews, GLB and Studio receive the visible base color composite.

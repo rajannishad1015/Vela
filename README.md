@@ -9,6 +9,7 @@
 Create scenes, edit by stable object ID, simulate physics, path-trace locally, and export GLB — all without Blender.
 
 <p>
+  <a href="https://github.com/rajannishad1015/Vela/releases/tag/v0.28.0"><img alt="Release v0.28.0" src="https://img.shields.io/badge/Release-v0.28.0%20(Windows%20x64)-0969da" /></a>
   <img alt="Rust 1.90+" src="https://img.shields.io/badge/Rust-1.90%2B-orange?logo=rust&logoColor=white" />
   <img alt="MCP Server" src="https://img.shields.io/badge/MCP-9%20Tools-1f6feb?logo=modelcontextprotocol&logoColor=white" />
   <img alt="Core Size" src="https://img.shields.io/badge/Core-2.80%20MiB%20(Win%20x64)-2da44e" />
@@ -16,7 +17,7 @@ Create scenes, edit by stable object ID, simulate physics, path-trace locally, a
   <img alt="Export GLB" src="https://img.shields.io/badge/Export-GLB%20%7C%20PNG%20%7C%20.vela-d29922" />
 </p>
 
-**[Demo Samples](#-demo-samples)** · **[Three Projects](#-featured-projects)** · **[Quick Start](#-quick-start)** · **[MCP Tools](#-mcp-tool-reference)** · **[Performance](#-performance--renders)** · **[Docs](#-documentation)**
+**[Download v0.28.0](https://github.com/rajannishad1015/Vela/releases/tag/v0.28.0)** · **[Demo Samples](#-demo-samples)** · **[Three Projects](#-featured-projects)** · **[Quick Start](#-quick-start)** · **[MCP Tools](#-mcp-tool-reference)** · **[Performance](#-performance--renders)** · **[Docs](#-documentation)**
 
 <br />
 
@@ -165,7 +166,7 @@ Read the complete protocol contract and operation list in **[`docs/TOOLS.md`](do
 | **Windows x64 Core Binary** | **`2.80 MiB`** | In the 0.22 distribution. Viewport and native renderer are separate executables. |
 | **Verification & Raw Data** | [benchmark-Linux.json](evidence/benchmark-Linux.json) | Benchmark harness in [`tests/bench.py`](tests/bench.py) · Full notes in [`docs/RESULTS.md`](docs/RESULTS.md). |
 
-> **Status Note:** Core and viewport retain their `0.21` version strings. The MCP tool `vela_render` calls the optional [Blender bridge](docs/STUDIO.md), while the standalone [`vela-render`](docs/RENDER.md) binary renders saved `.vela` files natively. Native Windows and physical GPU performance have yet to be verified.
+> **Status Note:** Prebuilt **Vela 0.28.0** Windows x64 binaries (including Phases 23–28: adaptive & outdoor rendering, advanced mesh editing, modifier stack, and geometry nodes) are available under **[Releases](https://github.com/rajannishad1015/Vela/releases/tag/v0.28.0)**, along with updated docs and example GLBs in this repo. The Rust source tree on `main` (`src/`, `modules/`, `Cargo.toml`) remains at **0.22** until the 0.28 source is committed. Native Windows and physical GPU performance have yet to be verified.
 
 ---
 
@@ -174,7 +175,7 @@ Read the complete protocol contract and operation list in **[`docs/TOOLS.md`](do
 | Area | Guides |
 | :--- | :--- |
 | **Getting Started** | [Demos & Controls](demos/README.md) · [Tool Reference](docs/TOOLS.md) · [Measurements](docs/RESULTS.md) · [Release Notes](RELEASE_NOTES.md) · [Contributing](CONTRIBUTING.md) |
-| **Geometry & Detail** | [Mesh Editing](docs/EDITING.md) · [Modeling](docs/MODELING.md) · [Modifiers](docs/MODIFIERS.md) · [Profiles](docs/PROFILES.md) · [Sculpting](docs/SCULPT.md) · [Detail](docs/DETAIL.md) · [Retopology](docs/RETOPO.md) |
+| **Geometry & Detail** | [Geometry Nodes](docs/NODES.md) · [Modifier Stack](docs/STACK.md) · [Mesh Regions](docs/REGIONS.md) · [Mesh Editing](docs/EDITING.md) · [Modeling](docs/MODELING.md) · [Modifiers](docs/MODIFIERS.md) · [Profiles](docs/PROFILES.md) · [Sculpting](docs/SCULPT.md) · [Detail](docs/DETAIL.md) · [Retopology](docs/RETOPO.md) |
 | **Look & Rendering** | [Surfaces](docs/SURFACES.md) · [Lighting](docs/LIGHTING.md) · [Texture Painting](docs/PAINTING.md) · [Layers & UVs](docs/LAYERS.md) · [Native Renderer](docs/RENDER.md) · [Blender Bridge](docs/STUDIO.md) |
 | **Motion & Sim** | [Rigging](docs/RIGGING.md) · [Animation](docs/ANIMATION.md) · [Sequencing](docs/SEQUENCING.md) · [Physics](docs/PHYSICS.md) |
 | **Reliability & Ops** | [Recovery](docs/RECOVERY.md) · [Acceptance Checks](docs/ACCEPTANCE.md) · [Packaging](docs/PACKAGING.md) |
