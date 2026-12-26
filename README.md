@@ -1,8 +1,13 @@
+<a id="vela"></a>
 <div align="center">
 
-<img src="media/mark.svg" alt="Vela Logo" width="76" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/vela-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="media/vela-light.svg" />
+  <img src="media/vela-light.svg" alt="Vela" width="260" />
+</picture>
 
-# Vela
+<br /><br />
 
 **A local 3D engine in Rust for the Model Context Protocol (MCP)**
 
